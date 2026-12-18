@@ -20,7 +20,7 @@ export const ContactPageTemplate: React.FC = () => {
 
     return (
         <div className="page-banner-layout">
-            <PageBanner image="PrimaSubpages/contactUs/contactUs.png" />
+            <PageBanner image="SubPages/Contact Us.jpg" />
             <div className="page-banner-heading">
                 <h1 className="text-3xl font-bold text-slate-900">Contact Us</h1>
                 <p className="text-slate-600 mt-1">

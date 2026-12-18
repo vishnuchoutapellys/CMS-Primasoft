@@ -9,10 +9,10 @@ interface EditorialPageProps {
 }
 
 const HERO_IMAGES: Record<string, string | undefined> = {
-    "/about/company-profile": "PrimaSubpages/aboutUs/companyProfile.png",
-    "/about/mission-vision": "PrimaSubpages/aboutUs/ourMission.png",
-    "/about/culture": "PrimaSubpages/aboutUs/culture (2).png",
-    "/careers": "PrimaSubpages/careers/jobPostings.png",
+    "/about/company-profile": "SubPages/Cprofile.png",
+    "/about/mission-vision": "SubPages/mission.png",
+    "/about/culture": "SubPages/culture.png",
+    "/careers": "SubPages/Careers.jpg",
     "/careers/lca": "SubPages/LCA.jpg",
 };
 

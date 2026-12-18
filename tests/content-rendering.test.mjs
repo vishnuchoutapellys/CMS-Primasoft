@@ -112,27 +112,27 @@ test("saved marquee text appears on the homepage", () => {
     }
 });
 
-test("about pages use supplied banners and keep headings in content", () => {
+test("about pages use SubPages banners and keep headings in content", () => {
     const profile = render("/about/company-profile", "/about/company-profile",
         React.createElement(EditorialPage, { routeKey: "/about/company-profile" }));
     const mission = render("/about/mission-vision", "/about/mission-vision",
         React.createElement(EditorialPage, { routeKey: "/about/mission-vision" }));
     const culture = render("/about/culture", "/about/culture",
         React.createElement(EditorialPage, { routeKey: "/about/culture" }));
-    assert.ok(profile.includes("PrimaSubpages/aboutUs/companyProfile.png"));
+    assert.ok(profile.includes("SubPages/Cprofile.png"));
     assert.match(profile, /Saved company title/);
     assertHeadingBelowBanner(profile);
-    assert.ok(mission.includes("PrimaSubpages/aboutUs/ourMission.png"));
-    assert.ok(culture.includes("PrimaSubpages/aboutUs/culture (2).png"));
+    assert.ok(mission.includes("SubPages/mission.png"));
+    assert.ok(culture.includes("SubPages/culture.png"));
 });
 
-test("careers pages use supplied banners and keep headings in content", () => {
+test("careers pages use SubPages banners and keep headings in content", () => {
     const jobs = render("/careers", "/careers",
         React.createElement(EditorialPage, { routeKey: "/careers" }));
     const lca = render("/careers/lca", "/careers/lca",
         React.createElement(EditorialPage, { routeKey: "/careers/lca" }));
 
-    assert.ok(jobs.includes("PrimaSubpages/careers/jobPostings.png"));
+    assert.ok(jobs.includes("SubPages/Careers.jpg"));
     assert.match(jobs, /Job Postings/);
     assertHeadingBelowBanner(jobs);
     assert.match(lca, /src="\/SubPages\/LCA\.jpg"/);
@@ -158,7 +158,7 @@ test("main catalog pages and contact keep headings below their banners", () => {
     }
 
     const contact = render("/contact", "/contact", React.createElement(ContactPage));
-    assert.ok(contact.includes("PrimaSubpages/contactUs/contactUs.png"));
+    assert.ok(contact.includes("SubPages/Contact Us.jpg"));
     assert.match(contact, /Reach out to Saved company name/);
     assert.match(contact, /Submit Inquiry/);
     assertHeadingBelowBanner(contact);
@@ -166,10 +166,10 @@ test("main catalog pages and contact keep headings below their banners", () => {
 
 test("service pages use their corresponding banner images", () => {
     const services = {
-        "application-development": "PrimaSubpages/services/applicationDevelopement.png",
-        "business-intelligence": "PrimaSubpages/services/businessIntelligence.png",
-        "product-development": "PrimaSubpages/services/productDevelopment.png",
-        "corporate-training": "PrimaSubpages/services/corporateTrainings.png",
+        "application-development": "SubPages/Application_Development.jpg",
+        "business-intelligence": "SubPages/Business_Intelligence.jpg",
+        "product-development": "SubPages/Product_Development.jpg",
+        "corporate-training": "SubPages/Corporate_Training.jpg",
         "testing-services": "SubPages/Testing_Services.jpg",
         consulting: "SubPages/Consulting.jpg",
         "data-warehousing": "SubPages/Data_Warehousing.jpg",
@@ -191,14 +191,14 @@ test("service pages use their corresponding banner images", () => {
 
 test("solution pages use their corresponding banner images", () => {
     const solutions = {
-        "erp-solutions": "PrimaSubpages/solutions/ERP.png",
-        "microsoft-practice": "PrimaSubpages/solutions/microsoftPractice.png",
-        "cloud-solutions": "PrimaSubpages/solutions/cloudSolutions.png",
-        "portals-and-collaboration": "PrimaSubpages/solutions/portalsCollaboration.png",
-        "big-data-hadoop": "PrimaSubpages/solutions/bigDataHadoop.png",
-        "content-management": "PrimaSubpages/solutions/contentManagement.png",
-        "value-chain-management": "PrimaSubpages/solutions/valueChainManagement.png",
-        "customer-relationship-management": "PrimaSubpages/solutions/customerRelationshipManagement.png",
+        "erp-solutions": "SubPages/ERP Solutions.jpg",
+        "microsoft-practice": "SubPages/Microsoft Practice.jpg",
+        "cloud-solutions": "SubPages/Cloud Solutions.jpg",
+        "portals-and-collaboration": "SubPages/Portals and Collaboration.jpg",
+        "big-data-hadoop": "SubPages/Big Data - Hadoop.jpg",
+        "content-management": "SubPages/Content Management.jpg",
+        "value-chain-management": "SubPages/Value Chain Management.jpg",
+        "customer-relationship-management": "SubPages/Customer Relationship Management.jpg",
     };
     for (const [slug, image] of Object.entries(solutions)) {
         const detail = render(`/solutions/${slug}`, "/solutions/:slug", React.createElement(DetailPage, {
@@ -215,17 +215,17 @@ test("solution pages use their corresponding banner images", () => {
 
 test("industry pages use their corresponding banner images", () => {
     const industries = {
-        "banking-financial-services": "PrimaSubpages/industries/buildingBankableFuture.png",
-        "health-care": "PrimaSubpages/industries/healthCare.png",
-        insurance: "PrimaSubpages/industries/insurance.png",
-        media: "PrimaSubpages/industries/media.png",
-        "pharmaceutical-life-sciences": "PrimaSubpages/industries/pharmaceuticalsLifeSciences.png",
-        retail: "PrimaSubpages/industries/retail.png",
-        technology: "PrimaSubpages/industries/technology.png",
-        "public-sector": "PrimaSubpages/industries/publicSector.png",
-        manufacturing: "PrimaSubpages/industries/manufacturing.png",
-        government: "PrimaSubpages/industries/government.png",
-        telecom: "PrimaSubpages/industries/telecom.png",
+        "banking-financial-services": "SubPages/Banking & Financial Services.jpg",
+        "health-care": "SubPages/Health Care.jpg",
+        insurance: "SubPages/Insurance.jpg",
+        media: "SubPages/Media.jpg",
+        "pharmaceutical-life-sciences": "SubPages/Pharmaceutical & Life Sciences.jpg",
+        retail: "SubPages/Retail.jpg",
+        technology: "SubPages/Technology.jpg",
+        "public-sector": "SubPages/Public Sector.jpg",
+        manufacturing: "SubPages/Manufacturing.jpg",
+        government: "SubPages/Government.jpg",
+        telecom: "SubPages/Telecom.jpg",
     };
     for (const [slug, image] of Object.entries(industries)) {
         const detail = render(`/industries/${slug}`, "/industries/:slug", React.createElement(DetailPage, {
