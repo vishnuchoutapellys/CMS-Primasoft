@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readdirSync } from "node:fs";
+import { existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { after, before, test } from "node:test";
 import React from "react";
@@ -110,10 +110,10 @@ test("about pages display their heading backgrounds while retaining saved conten
         React.createElement(EditorialPage, { routeKey: "/about/mission-vision" }));
     const culture = render("/about/culture", "/about/culture",
         React.createElement(EditorialPage, { routeKey: "/about/culture" }));
-    assert.match(profile, /page-banner[^"]*"[^>]*SubPages\/Cprofile\.png/);
+    assert.ok(profile.includes("PrimaSubpages/aboutUs/companyProfile.png"));
     assert.match(profile, /Saved company title/);
-    assert.match(mission, /page-banner[^"]*"[^>]*SubPages\/mission\.png/);
-    assert.match(culture, /page-banner[^"]*"[^>]*SubPages\/culture\.png/);
+    assert.ok(mission.includes("PrimaSubpages/aboutUs/ourMission.png"));
+    assert.ok(culture.includes("PrimaSubpages/aboutUs/culture (2).png"));
 });
 
 test("careers pages use their corresponding heading backgrounds", () => {
@@ -122,7 +122,7 @@ test("careers pages use their corresponding heading backgrounds", () => {
     const lca = render("/careers/lca", "/careers/lca",
         React.createElement(EditorialPage, { routeKey: "/careers/lca" }));
 
-    assert.match(jobs, /page-banner[^"]*"[^>]*SubPages\/Careers\.jpg/);
+    assert.ok(jobs.includes("PrimaSubpages/careers/jobPostings.png"));
     assert.match(jobs, /Job Postings/);
     assert.match(lca, /page-banner[^"]*"[^>]*SubPages\/LCA\.jpg/);
     assert.match(lca, /Labor Condition Application Information/);
@@ -145,30 +145,29 @@ test("main catalog pages and contact use their heading backgrounds", () => {
     }
 
     const contact = render("/contact", "/contact", React.createElement(ContactPage));
-    assert.match(contact, /SubPages\/Contact Us\.jpg/);
+    assert.ok(contact.includes("PrimaSubpages/contactUs/contactUs.png"));
     assert.match(contact, /Reach out to Saved company name/);
     assert.match(contact, /Submit Inquiry/);
 });
 
 test("service pages use their corresponding banner images", () => {
     const services = {
-        "application-development": "Application_Development.jpg",
-        "business-intelligence": "Business_Intelligence.jpg",
-        "product-development": "Product_Development.jpg",
-        "corporate-training": "Corporate_Training.jpg",
-        "testing-services": "Testing_Services.jpg",
-        consulting: "Consulting.jpg",
-        "data-warehousing": "Data_Warehousing.jpg",
-        staffing: "Staffing.jpg",
-        "mobile-services": "Mobile_Services.jpg",
+        "application-development": "PrimaSubpages/services/applicationDevelopement.png",
+        "business-intelligence": "PrimaSubpages/services/businessIntelligence.png",
+        "product-development": "PrimaSubpages/services/productDevelopment.png",
+        "corporate-training": "PrimaSubpages/services/corporateTrainings.png",
+        "testing-services": "SubPages/Testing_Services.jpg",
+        consulting: "SubPages/Consulting.jpg",
+        "data-warehousing": "SubPages/Data_Warehousing.jpg",
+        staffing: "SubPages/Staffing.jpg",
+        "mobile-services": "SubPages/Mobile_Services.jpg",
     };
-    const images = readdirSync(join(process.cwd(), "public", "SubPages"));
     for (const [slug, image] of Object.entries(services)) {
         const detail = render(`/services/${slug}`, "/services/:slug", React.createElement(DetailPage, {
             category: "services", backPath: "/services",
         }));
-        assert.ok(images.includes(image));
-        assert.ok(detail.includes(`SubPages/${image}`));
+        assert.ok(existsSync(join(process.cwd(), "public", ...image.split("/"))));
+        assert.ok(detail.includes(image));
         assert.equal((detail.match(/<h1\b/g) ?? []).length, 1);
         assert.match(detail, /Get in Touch/);
     }
@@ -177,22 +176,21 @@ test("service pages use their corresponding banner images", () => {
 
 test("solution pages use their corresponding banner images", () => {
     const solutions = {
-        "erp-solutions": "ERP Solutions.jpg",
-        "microsoft-practice": "Microsoft Practice.jpg",
-        "cloud-solutions": "Cloud Solutions.jpg",
-        "portals-and-collaboration": "Portals and Collaboration.jpg",
-        "big-data-hadoop": "Big Data - Hadoop.jpg",
-        "content-management": "Content Management.jpg",
-        "value-chain-management": "Value Chain Management.jpg",
-        "customer-relationship-management": "Customer Relationship Management.jpg",
+        "erp-solutions": "PrimaSubpages/solutions/ERP.png",
+        "microsoft-practice": "PrimaSubpages/solutions/microsoftPractice.png",
+        "cloud-solutions": "PrimaSubpages/solutions/cloudSolutions.png",
+        "portals-and-collaboration": "PrimaSubpages/solutions/portalsCollaboration.png",
+        "big-data-hadoop": "PrimaSubpages/solutions/bigDataHadoop.png",
+        "content-management": "PrimaSubpages/solutions/contentManagement.png",
+        "value-chain-management": "PrimaSubpages/solutions/valueChainManagement.png",
+        "customer-relationship-management": "PrimaSubpages/solutions/customerRelationshipManagement.png",
     };
-    const images = readdirSync(join(process.cwd(), "public", "SubPages"));
     for (const [slug, image] of Object.entries(solutions)) {
         const detail = render(`/solutions/${slug}`, "/solutions/:slug", React.createElement(DetailPage, {
             category: "solutions", backPath: "/solutions",
         }));
-        assert.ok(images.includes(image));
-        assert.ok(detail.includes(`SubPages/${image}`));
+        assert.ok(existsSync(join(process.cwd(), "public", ...image.split("/"))));
+        assert.ok(detail.includes(image));
         assert.equal((detail.match(/<h1\b/g) ?? []).length, 1);
         assert.match(detail, /Get in Touch/);
     }
@@ -201,25 +199,24 @@ test("solution pages use their corresponding banner images", () => {
 
 test("industry pages use their corresponding banner images", () => {
     const industries = {
-        "banking-financial-services": "Banking & Financial Services.jpg",
-        "health-care": "Health Care.jpg",
-        insurance: "Insurance.jpg",
-        media: "Media.jpg",
-        "pharmaceutical-life-sciences": "Pharmaceutical & Life Sciences.jpg",
-        retail: "Retail.jpg",
-        technology: "Technology.jpg",
-        "public-sector": "Public Sector.jpg",
-        manufacturing: "Manufacturing.jpg",
-        government: "Government.jpg",
-        telecom: "Telecom.jpg",
+        "banking-financial-services": "PrimaSubpages/industries/buildingBankableFuture.png",
+        "health-care": "PrimaSubpages/industries/healthCare.png",
+        insurance: "PrimaSubpages/industries/insurance.png",
+        media: "PrimaSubpages/industries/media.png",
+        "pharmaceutical-life-sciences": "PrimaSubpages/industries/pharmaceuticalsLifeSciences.png",
+        retail: "PrimaSubpages/industries/retail.png",
+        technology: "PrimaSubpages/industries/technology.png",
+        "public-sector": "PrimaSubpages/industries/publicSector.png",
+        manufacturing: "PrimaSubpages/industries/manufacturing.png",
+        government: "PrimaSubpages/industries/government.png",
+        telecom: "PrimaSubpages/industries/telecom.png",
     };
-    const images = readdirSync(join(process.cwd(), "public", "SubPages"));
     for (const [slug, image] of Object.entries(industries)) {
         const detail = render(`/industries/${slug}`, "/industries/:slug", React.createElement(DetailPage, {
             category: "industries", backPath: "/industries",
         }));
-        assert.ok(images.includes(image));
-        assert.ok(detail.includes(`SubPages/${image.replaceAll("&", "&amp;")}`));
+        assert.ok(existsSync(join(process.cwd(), "public", ...image.split("/"))));
+        assert.ok(detail.includes(image));
         assert.equal((detail.match(/<h1\b/g) ?? []).length, 1);
         assert.match(detail, /Get in Touch/);
     }

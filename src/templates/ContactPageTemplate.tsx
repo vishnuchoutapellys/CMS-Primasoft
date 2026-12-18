@@ -21,7 +21,7 @@ export const ContactPageTemplate: React.FC = () => {
     return (
         <div className="page-banner-layout">
             <PageBanner
-                image="SubPages/Contact Us.jpg"
+                image="PrimaSubpages/contactUs/contactUs.png"
                 title="Contact Us"
                 subtitle={`Reach out to ${contactInfo.companyName} for IT consulting, solutions, and staffing inquiries.`}
             />
