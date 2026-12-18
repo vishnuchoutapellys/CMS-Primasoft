@@ -24,8 +24,12 @@ export const CatalogHubTemplate: React.FC<CatalogHubTemplateProps> = ({
 }) => {
     return (
         <div className="page-banner-layout">
-            <PageBanner image={HERO_IMAGES[basePath]} title={title} subtitle={subtitle} />
-            <div className="max-w-7xl mx-auto px-6 pt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <PageBanner image={HERO_IMAGES[basePath]} />
+            <div className="page-banner-heading">
+                <h1 className="text-3xl font-bold text-slate-900">{title}</h1>
+                <p className="text-slate-600 mt-1">{subtitle}</p>
+            </div>
+            <div className="max-w-7xl mx-auto px-6 pt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {items.map((item) => (
                     <div
                         key={item.slug}

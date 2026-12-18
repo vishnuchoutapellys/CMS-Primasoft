@@ -67,4 +67,5 @@ export const NAV_GROUPS: NavGroupItem[] = [
     },
     { label: "Contact Us", to: "/contact" },
     { label: "Login", to: "/login" },
+    { label: "Dashboard", to: "/dashboard" },
 ];

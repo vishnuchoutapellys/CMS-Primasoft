@@ -17,7 +17,16 @@ export const EditorialPageTemplate: React.FC<EditorialPageTemplateProps> = ({
             style={heroImage ? undefined : { marginLeft: "1%" }}
         >
             {heroImage ? (
-                <PageBanner image={heroImage} eyebrow={page.menuGroup} title={page.title} subtitle={page.subtitle} />
+                <>
+                    <PageBanner image={heroImage} />
+                    <div className="border-b border-slate-200 pb-5 editorial-banner-content page-banner-heading">
+                        <span className="text-xs font-bold uppercase tracking-wider text-sky-700">
+                            {page.menuGroup}
+                        </span>
+                        <h1 className="text-3xl font-bold text-slate-900 mt-1">{page.title}</h1>
+                        <p className="text-slate-600 mt-1">{page.subtitle}</p>
+                    </div>
+                </>
             ) : (
                 <div className="border-b border-slate-200 pb-5">
                     <span className="text-xs font-bold uppercase tracking-wider text-sky-700">

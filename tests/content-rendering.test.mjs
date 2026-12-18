@@ -75,6 +75,15 @@ function render(path, route, element) {
     );
 }
 
+function assertHeadingBelowBanner(markup) {
+    const bannerStart = markup.indexOf('class="page-banner"');
+    const bannerEnd = markup.indexOf("</div>", bannerStart);
+    const headingStart = markup.indexOf("<h1", bannerEnd);
+
+    assert.ok(bannerStart >= 0 && bannerEnd > bannerStart && headingStart > bannerEnd);
+    assert.doesNotMatch(markup.slice(bannerStart, bannerEnd), /<h1|linear-gradient/);
+}
+
 test("saved catalog changes appear on the home, catalog and detail pages", () => {
     const home = render("/", "/", React.createElement(HomePage));
     const catalog = render("/services", "/services", React.createElement(CatalogPage, {
@@ -103,7 +112,7 @@ test("saved marquee text appears on the homepage", () => {
     }
 });
 
-test("about pages display their heading backgrounds while retaining saved content", () => {
+test("about pages use supplied banners and keep headings in content", () => {
     const profile = render("/about/company-profile", "/about/company-profile",
         React.createElement(EditorialPage, { routeKey: "/about/company-profile" }));
     const mission = render("/about/mission-vision", "/about/mission-vision",
@@ -112,11 +121,12 @@ test("about pages display their heading backgrounds while retaining saved conten
         React.createElement(EditorialPage, { routeKey: "/about/culture" }));
     assert.ok(profile.includes("PrimaSubpages/aboutUs/companyProfile.png"));
     assert.match(profile, /Saved company title/);
+    assertHeadingBelowBanner(profile);
     assert.ok(mission.includes("PrimaSubpages/aboutUs/ourMission.png"));
     assert.ok(culture.includes("PrimaSubpages/aboutUs/culture (2).png"));
 });
 
-test("careers pages use their corresponding heading backgrounds", () => {
+test("careers pages use supplied banners and keep headings in content", () => {
     const jobs = render("/careers", "/careers",
         React.createElement(EditorialPage, { routeKey: "/careers" }));
     const lca = render("/careers/lca", "/careers/lca",
@@ -124,11 +134,12 @@ test("careers pages use their corresponding heading backgrounds", () => {
 
     assert.ok(jobs.includes("PrimaSubpages/careers/jobPostings.png"));
     assert.match(jobs, /Job Postings/);
+    assertHeadingBelowBanner(jobs);
     assert.match(lca, /page-banner[^"]*"[^>]*SubPages\/LCA\.jpg/);
     assert.match(lca, /Labor Condition Application Information/);
 });
 
-test("main catalog pages and contact use their heading backgrounds", () => {
+test("main catalog pages and contact keep headings below their banners", () => {
     const categories = [
         ["services", "Services.jpg"],
         ["solutions", "Solutions.jpg"],
@@ -142,12 +153,14 @@ test("main catalog pages and contact use their heading backgrounds", () => {
         assert.ok(markup.includes(`SubPages/${image}`));
         assert.match(markup, /Catalog subtitle/);
         assert.match(markup, /more\.\./);
+        assertHeadingBelowBanner(markup);
     }
 
     const contact = render("/contact", "/contact", React.createElement(ContactPage));
     assert.ok(contact.includes("PrimaSubpages/contactUs/contactUs.png"));
     assert.match(contact, /Reach out to Saved company name/);
     assert.match(contact, /Submit Inquiry/);
+    assertHeadingBelowBanner(contact);
 });
 
 test("service pages use their corresponding banner images", () => {
@@ -167,8 +180,9 @@ test("service pages use their corresponding banner images", () => {
             category: "services", backPath: "/services",
         }));
         assert.ok(existsSync(join(process.cwd(), "public", ...image.split("/"))));
-        assert.ok(detail.includes(image));
+        assert.ok(detail.includes(image.replaceAll("&", "&amp;")));
         assert.equal((detail.match(/<h1\b/g) ?? []).length, 1);
+        assertHeadingBelowBanner(detail);
         assert.match(detail, /Get in Touch/);
     }
 
@@ -190,8 +204,9 @@ test("solution pages use their corresponding banner images", () => {
             category: "solutions", backPath: "/solutions",
         }));
         assert.ok(existsSync(join(process.cwd(), "public", ...image.split("/"))));
-        assert.ok(detail.includes(image));
+        assert.ok(detail.includes(image.replaceAll("&", "&amp;")));
         assert.equal((detail.match(/<h1\b/g) ?? []).length, 1);
+        assertHeadingBelowBanner(detail);
         assert.match(detail, /Get in Touch/);
     }
 
@@ -216,8 +231,9 @@ test("industry pages use their corresponding banner images", () => {
             category: "industries", backPath: "/industries",
         }));
         assert.ok(existsSync(join(process.cwd(), "public", ...image.split("/"))));
-        assert.ok(detail.includes(image));
+        assert.ok(detail.includes(image.replaceAll("&", "&amp;")));
         assert.equal((detail.match(/<h1\b/g) ?? []).length, 1);
+        assertHeadingBelowBanner(detail);
         assert.match(detail, /Get in Touch/);
     }
 });
@@ -276,6 +292,7 @@ test("mobile navigation exposes collapsed menu and submenu controls", () => {
     assert.match(markup, /aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-navigation"/);
     assert.match(markup, /aria-label="Show Services submenu" aria-expanded="false" aria-controls="submenu-services"/);
     assert.match(markup, /id="submenu-services"[^>]*>.*href="\/services\/consulting"/);
+    assert.match(markup, /href="\/dashboard"[^>]*>Dashboard<\/a>/);
 });
 
 test("footer preserves saved copyright and links alongside developer credit", () => {

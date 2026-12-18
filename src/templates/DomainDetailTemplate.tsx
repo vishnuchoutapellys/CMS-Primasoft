@@ -53,14 +53,14 @@ export const DomainDetailTemplate: React.FC<DomainDetailTemplateProps> = ({
     const detailContent = (
         <div className={`max-w-7xl mx-auto px-6 ${heroImage ? "pt-12" : "py-12"} grid grid-cols-1 lg:grid-cols-12 gap-8`}>
             <div className="lg:col-span-8 space-y-6">
-                {!heroImage && <div className="border-b border-slate-200 pb-4">
+                <div className="border-b border-slate-200 pb-4">
                     <span className="text-xs font-bold uppercase tracking-wider text-sky-700">
                         {entry.category}
                     </span>
                     <h1 className="text-3xl font-bold text-slate-900 mt-1">
                         {entry.title}
                     </h1>
-                </div>}
+                </div>
 
                 <p className="text-slate-700 leading-relaxed">{entry.overview}</p>
 
@@ -114,7 +114,7 @@ export const DomainDetailTemplate: React.FC<DomainDetailTemplateProps> = ({
 
     return heroImage ? (
         <div className="page-banner-layout">
-            <PageBanner image={heroImage} eyebrow={entry.category} title={entry.title} />
+            <PageBanner image={heroImage} />
             {detailContent}
         </div>
     ) : detailContent;

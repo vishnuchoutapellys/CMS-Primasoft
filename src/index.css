@@ -247,33 +247,29 @@ main.flex-1 > div.page-banner-layout {
   padding-inline: 1.5rem;
 }
 
-.page-banner-layout > .page-banner + .editorial-banner-content {
+.page-banner-layout > .page-banner + .page-banner-heading {
   margin-top: clamp(1.5rem, 3vw, 2rem);
 }
 
 .page-banner {
-  display: flex;
   min-height: clamp(14rem, 25vw, 20rem);
-  flex-direction: column;
-  justify-content: flex-end;
-  padding: clamp(1.5rem, 4vw, 3rem);
   border: 0;
-  background-color: #102b43;
+  background-color: #eaf3fa;
   background-position: center 58%;
   background-size: cover;
   box-shadow: 0 16px 36px rgba(8, 24, 47, 0.16);
 }
 
-.page-banner span {
-  color: #a5e8ff;
+.page-banner-heading {
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
 }
 
-.page-banner h1 {
-  color: #fff;
-}
-
-.page-banner p {
-  color: #e0f2fe;
+.editorial-banner-content.page-banner-heading {
+  max-width: 64rem;
+  margin-left: 1%;
+  margin-right: 0;
 }
 
 main.flex-1 .grid > .rounded-xl,
@@ -1349,7 +1345,7 @@ footer a:hover {
 
 #root > .min-h-screen.bg-slate-950 .max-w-md > .bg-slate-900 {
   border-color: rgba(125, 211, 252, 0.2);
-  background: rgba(15, 35, 57, 0.92);
+  background: rgb(102 137 174 / 92%);
   box-shadow: 0 28px 70px rgba(0, 0, 0, 0.3);
 }
 
