@@ -1,11 +1,9 @@
 import React, { useRef, useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 import { NAV_GROUPS } from "../data/navigation";
-import { useSiteContent } from "../context/SiteContentContext";
 import { PrimaSoftBrandMark } from "./PrimaSoftBrandMark";
 
 export const Navbar: React.FC = () => {
-    const { content: { contactInfo } } = useSiteContent();
     const [menuOpen, setMenuOpen] = useState(false);
     const [openGroup, setOpenGroup] = useState<string | null>(null);
     const menuButtonRef = useRef<HTMLButtonElement>(null);
