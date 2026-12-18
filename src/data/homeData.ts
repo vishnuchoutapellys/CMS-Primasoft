@@ -1,5 +1,8 @@
 import type { ContactInfo, SliderSlide, TestimonialEntry } from "../types/site";
 
+export const HERO_MARQUEE_MESSAGE =
+    "IT Consulting & Staffing  •  Application Development  •  Cloud & Data Solutions  •  Partner with PrimaSoft to build what's next";
+
 export const HERO_SLIDES: SliderSlide[] = [
     {
         id: "slide-1",
@@ -65,7 +68,7 @@ export const HERO_SLIDES: SliderSlide[] = [
 ];
 
 export const WELCOME_SECTION = {
-    heading: "Welcome to primAsoft inc",
+    heading: "Welcome to PrimaSoft inc",
     paragraphs: [
         "PRIMASOFT is an IT and Management consulting firm that offers a broad portfolio of technology and manpower staffing solutions. PRIMASOFT is differentiated by its tradition of unsurpassed technology expertise; its strong track record of delivery; and its experienced, enthusiastic people. PRIMASOFT's leadership in client and employee satisfaction has been recognized nationwide today.",
         "A leader in partnering with clients to deliver right manpower and technology solutions. Just give a call and see what makes us one of the most successful and fastest-growing IT Staffing and Management Consultancies. PRIMASOFT's indepth knowledge of various technology and services domain enables us to provide the best end-to-end solutions and services to our clients. With our tried and tested problem solving approach we maximize the benefits of our clients.",
@@ -124,5 +127,5 @@ export const CONTACT_INFO: ContactInfo = {
     phone: "281-940-2800",
     fax: "281-940-2810",
     email: "info@primasoftus.com",
-    copyright: "© 2013 PRIMASOFTUS | Privacy | Terms of Use",
+    copyright: "© 2013 PrimaSoftUS | Privacy | Terms of Use",
 };

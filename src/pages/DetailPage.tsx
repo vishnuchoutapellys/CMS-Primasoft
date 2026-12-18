@@ -1,8 +1,10 @@
 import React from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, Navigate, useLocation, useParams } from "react-router-dom";
 import { PageLayout } from "../templates/PageLayout";
 import { DomainDetailTemplate } from "../templates/DomainDetailTemplate";
-import { CATALOG_ENTRIES } from "../data/catalogData";
+import { LEGACY_CATALOG_ROUTES } from "../data/catalogData";
+import { FooterPageView } from "../components/FooterPageView";
+import { useSiteContent } from "../context/SiteContentContext";
 
 interface DetailPageProps {
     category: "services" | "solutions" | "industries";
@@ -14,9 +16,19 @@ export const DetailPage: React.FC<DetailPageProps> = ({
     backPath,
 }) => {
     const { slug } = useParams<{ slug: string }>();
-    const entry = CATALOG_ENTRIES.find(
+    const { pathname } = useLocation();
+    const { content } = useSiteContent();
+    const entry = content.catalogEntries.find(
         (item) => item.category === category && item.slug === slug
     );
+
+    if (!entry && (content.footerPages[pathname] || content.editorialPages[pathname])) {
+        return <FooterPageView />;
+    }
+
+    if (!entry && LEGACY_CATALOG_ROUTES[pathname]) {
+        return <Navigate to={LEGACY_CATALOG_ROUTES[pathname]} replace />;
+    }
 
     return (
         <PageLayout>

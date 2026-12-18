@@ -1,7 +1,7 @@
 import React from "react";
 import { PageLayout } from "../templates/PageLayout";
 import { CatalogHubTemplate } from "../templates/CatalogHubTemplate";
-import { CATALOG_ENTRIES } from "../data/catalogData";
+import { useSiteContent } from "../context/SiteContentContext";
 
 interface CatalogPageProps {
     category: "services" | "solutions" | "industries";
@@ -16,7 +16,8 @@ export const CatalogPage: React.FC<CatalogPageProps> = ({
     subtitle,
     basePath,
 }) => {
-    const filtered = CATALOG_ENTRIES.filter((entry) => entry.category === category);
+    const { content } = useSiteContent();
+    const filtered = content.catalogEntries.filter((entry) => entry.category === category);
 
     return (
         <PageLayout>

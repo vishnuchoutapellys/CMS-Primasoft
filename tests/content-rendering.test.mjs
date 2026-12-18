@@ -1,0 +1,300 @@
+import assert from "node:assert/strict";
+import { readdirSync } from "node:fs";
+import { join } from "node:path";
+import { after, before, test } from "node:test";
+import React from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { MemoryRouter, Route, Routes } from "react-router-dom";
+import { createServer } from "vite";
+
+let server;
+let SiteContentProvider;
+let CatalogPage;
+let DetailPage;
+let EditorialPage;
+let HomePage;
+let ContactPage;
+let TestimonialsSection;
+let Navbar;
+let Footer;
+let LoginPage;
+let savedContent;
+const originalWindow = globalThis.window;
+
+before(async () => {
+    server = await createServer({ server: { middlewareMode: true, hmr: false, ws: false }, appType: "custom" });
+    ({ SiteContentProvider } = await server.ssrLoadModule("/src/context/SiteContentContext.tsx"));
+    ({ CatalogPage } = await server.ssrLoadModule("/src/pages/CatalogPage.tsx"));
+    ({ DetailPage } = await server.ssrLoadModule("/src/pages/DetailPage.tsx"));
+    ({ EditorialPage } = await server.ssrLoadModule("/src/pages/EditorialPage.tsx"));
+    ({ HomePage } = await server.ssrLoadModule("/src/pages/HomePage.tsx"));
+    ({ ContactPage } = await server.ssrLoadModule("/src/pages/ContactPage.tsx"));
+    ({ TestimonialsSection } = await server.ssrLoadModule("/src/components/TestimonialsSection.tsx"));
+    ({ Navbar } = await server.ssrLoadModule("/src/components/Navbar.tsx"));
+    ({ Footer } = await server.ssrLoadModule("/src/components/Footer.tsx"));
+    ({ LoginPage } = await server.ssrLoadModule("/src/pages/LoginPage.tsx"));
+    const { CATALOG_ENTRIES } = await server.ssrLoadModule("/src/data/catalogData.ts");
+    const { EDITORIAL_PAGES } = await server.ssrLoadModule("/src/data/pagesData.ts");
+
+    savedContent = {
+        catalogEntries: CATALOG_ENTRIES.map((entry) => entry.slug === "consulting"
+            ? { ...entry, title: "Saved consulting title", summary: "Saved card summary", overview: "Saved detail overview" }
+            : entry),
+        editorialPages: {
+            "/about/company-profile": {
+                ...EDITORIAL_PAGES["/about/company-profile"],
+                title: "Saved company title",
+            },
+        },
+        contactInfo: {
+            companyName: "Saved company name",
+            phone: "555-0101",
+            email: "saved@example.test",
+            copyright: "Saved copyright",
+        },
+    };
+    globalThis.window = {
+        localStorage: { getItem: () => JSON.stringify(savedContent) },
+    };
+});
+
+after(async () => {
+    globalThis.window = originalWindow;
+    await server?.close();
+});
+
+function render(path, route, element) {
+    return renderToStaticMarkup(
+        React.createElement(MemoryRouter, { initialEntries: [path] },
+            React.createElement(SiteContentProvider, null,
+                React.createElement(Routes, null,
+                    React.createElement(Route, { path: route, element })
+                )
+            )
+        )
+    );
+}
+
+test("saved catalog changes appear on the home, catalog and detail pages", () => {
+    const home = render("/", "/", React.createElement(HomePage));
+    const catalog = render("/services", "/services", React.createElement(CatalogPage, {
+        category: "services", title: "Services", subtitle: "", basePath: "/services",
+    }));
+    const detail = render("/services/consulting", "/services/:slug", React.createElement(DetailPage, {
+        category: "services", backPath: "/services",
+    }));
+
+    assert.match(home, /Saved consulting title/);
+    assert.match(home, /IT Consulting &amp; Staffing/);
+    assert.match(catalog, /Saved consulting title/);
+    assert.match(catalog, /Saved card summary/);
+    assert.match(detail, /Saved consulting title/);
+    assert.match(detail, /Saved detail overview/);
+});
+
+test("saved marquee text appears on the homepage", () => {
+    savedContent.marqueeMessage = "A custom client announcement";
+    try {
+        const home = render("/", "/", React.createElement(HomePage));
+        assert.match(home, /A custom client announcement/);
+        assert.doesNotMatch(home, /IT Consulting &amp; Staffing/);
+    } finally {
+        delete savedContent.marqueeMessage;
+    }
+});
+
+test("about pages display their heading backgrounds while retaining saved content", () => {
+    const profile = render("/about/company-profile", "/about/company-profile",
+        React.createElement(EditorialPage, { routeKey: "/about/company-profile" }));
+    const mission = render("/about/mission-vision", "/about/mission-vision",
+        React.createElement(EditorialPage, { routeKey: "/about/mission-vision" }));
+    const culture = render("/about/culture", "/about/culture",
+        React.createElement(EditorialPage, { routeKey: "/about/culture" }));
+    assert.match(profile, /page-banner[^"]*"[^>]*SubPages\/Cprofile\.png/);
+    assert.match(profile, /Saved company title/);
+    assert.match(mission, /page-banner[^"]*"[^>]*SubPages\/mission\.png/);
+    assert.match(culture, /page-banner[^"]*"[^>]*SubPages\/culture\.png/);
+});
+
+test("careers pages use their corresponding heading backgrounds", () => {
+    const jobs = render("/careers", "/careers",
+        React.createElement(EditorialPage, { routeKey: "/careers" }));
+    const lca = render("/careers/lca", "/careers/lca",
+        React.createElement(EditorialPage, { routeKey: "/careers/lca" }));
+
+    assert.match(jobs, /page-banner[^"]*"[^>]*SubPages\/Careers\.jpg/);
+    assert.match(jobs, /Job Postings/);
+    assert.match(lca, /page-banner[^"]*"[^>]*SubPages\/LCA\.jpg/);
+    assert.match(lca, /Labor Condition Application Information/);
+});
+
+test("main catalog pages and contact use their heading backgrounds", () => {
+    const categories = [
+        ["services", "Services.jpg"],
+        ["solutions", "Solutions.jpg"],
+        ["industries", "Industries.jpg"],
+    ];
+    for (const [category, image] of categories) {
+        const path = `/${category}`;
+        const markup = render(path, path, React.createElement(CatalogPage, {
+            category, title: category, subtitle: "Catalog subtitle", basePath: path,
+        }));
+        assert.ok(markup.includes(`SubPages/${image}`));
+        assert.match(markup, /Catalog subtitle/);
+        assert.match(markup, /more\.\./);
+    }
+
+    const contact = render("/contact", "/contact", React.createElement(ContactPage));
+    assert.match(contact, /SubPages\/Contact Us\.jpg/);
+    assert.match(contact, /Reach out to Saved company name/);
+    assert.match(contact, /Submit Inquiry/);
+});
+
+test("service pages use their corresponding banner images", () => {
+    const services = {
+        "application-development": "Application_Development.jpg",
+        "business-intelligence": "Business_Intelligence.jpg",
+        "product-development": "Product_Development.jpg",
+        "corporate-training": "Corporate_Training.jpg",
+        "testing-services": "Testing_Services.jpg",
+        consulting: "Consulting.jpg",
+        "data-warehousing": "Data_Warehousing.jpg",
+        staffing: "Staffing.jpg",
+        "mobile-services": "Mobile_Services.jpg",
+    };
+    const images = readdirSync(join(process.cwd(), "public", "SubPages"));
+    for (const [slug, image] of Object.entries(services)) {
+        const detail = render(`/services/${slug}`, "/services/:slug", React.createElement(DetailPage, {
+            category: "services", backPath: "/services",
+        }));
+        assert.ok(images.includes(image));
+        assert.ok(detail.includes(`SubPages/${image}`));
+        assert.equal((detail.match(/<h1\b/g) ?? []).length, 1);
+        assert.match(detail, /Get in Touch/);
+    }
+
+});
+
+test("solution pages use their corresponding banner images", () => {
+    const solutions = {
+        "erp-solutions": "ERP Solutions.jpg",
+        "microsoft-practice": "Microsoft Practice.jpg",
+        "cloud-solutions": "Cloud Solutions.jpg",
+        "portals-and-collaboration": "Portals and Collaboration.jpg",
+        "big-data-hadoop": "Big Data - Hadoop.jpg",
+        "content-management": "Content Management.jpg",
+        "value-chain-management": "Value Chain Management.jpg",
+        "customer-relationship-management": "Customer Relationship Management.jpg",
+    };
+    const images = readdirSync(join(process.cwd(), "public", "SubPages"));
+    for (const [slug, image] of Object.entries(solutions)) {
+        const detail = render(`/solutions/${slug}`, "/solutions/:slug", React.createElement(DetailPage, {
+            category: "solutions", backPath: "/solutions",
+        }));
+        assert.ok(images.includes(image));
+        assert.ok(detail.includes(`SubPages/${image}`));
+        assert.equal((detail.match(/<h1\b/g) ?? []).length, 1);
+        assert.match(detail, /Get in Touch/);
+    }
+
+});
+
+test("industry pages use their corresponding banner images", () => {
+    const industries = {
+        "banking-financial-services": "Banking & Financial Services.jpg",
+        "health-care": "Health Care.jpg",
+        insurance: "Insurance.jpg",
+        media: "Media.jpg",
+        "pharmaceutical-life-sciences": "Pharmaceutical & Life Sciences.jpg",
+        retail: "Retail.jpg",
+        technology: "Technology.jpg",
+        "public-sector": "Public Sector.jpg",
+        manufacturing: "Manufacturing.jpg",
+        government: "Government.jpg",
+        telecom: "Telecom.jpg",
+    };
+    const images = readdirSync(join(process.cwd(), "public", "SubPages"));
+    for (const [slug, image] of Object.entries(industries)) {
+        const detail = render(`/industries/${slug}`, "/industries/:slug", React.createElement(DetailPage, {
+            category: "industries", backPath: "/industries",
+        }));
+        assert.ok(images.includes(image));
+        assert.ok(detail.includes(`SubPages/${image.replaceAll("&", "&amp;")}`));
+        assert.equal((detail.match(/<h1\b/g) ?? []).length, 1);
+        assert.match(detail, /Get in Touch/);
+    }
+});
+
+test("homepage shows all supplied client logos once to assistive technology", () => {
+    const home = render("/", "/", React.createElement(HomePage));
+    const clients = home.match(/<section class="clients-section".*?<\/section>/)?.[0];
+    const everify = home.match(/<section class="everify-section".*?<\/section>/)?.[0];
+    assert.ok(clients);
+    assert.ok(everify);
+    assert.ok(home.indexOf(clients) < home.indexOf(everify));
+    assert.match(clients, /<h2 id="clients-heading">Our Clients<\/h2>/);
+    assert.match(clients, /aria-label="Pause client logo scrolling"><svg aria-hidden="true"/);
+    const visibleImages = [...clients.matchAll(/src="\/clients\/([^"]+)" alt="([^"]*)"/g)]
+        .filter((match) => match[2]);
+    assert.deepEqual(
+        visibleImages.map((match) => match[1]).sort(),
+        readdirSync(join(process.cwd(), "public", "clients")).filter((name) => name.endsWith(".png")).sort()
+    );
+    assert.equal(visibleImages.length, 15);
+    assert.match(everify, /aria-label="E-Verify"/);
+    assert.match(everify, /src="\/everify\.gif" alt="E-Verify" width="240" height="150"/);
+});
+
+test("saved editorial and contact changes appear on public pages", () => {
+    const editorial = render("/about/company-profile", "/about/company-profile",
+        React.createElement(EditorialPage, { routeKey: "/about/company-profile" }));
+    const contact = render("/contact", "/contact", React.createElement(ContactPage));
+
+    assert.match(editorial, /Saved company title/);
+    assert.match(contact, /Saved company name/);
+    assert.match(contact, /555-0101/);
+    assert.match(contact, /saved@example\.test/);
+    assert.match(contact, /Saved copyright/);
+});
+
+test("testimonials show audience headings without numbered controls", () => {
+    const markup = renderToStaticMarkup(React.createElement(TestimonialsSection, {
+        testimonials: [
+            { id: "one", audience: "Client feedback", quote: "A thoughtful response." },
+            { id: "two", audience: "Consultant feedback", quote: "A helpful team." },
+        ],
+    }));
+
+    assert.match(markup, /<h3 class="testimonial-card__heading">Client feedback<\/h3>/);
+    assert.match(markup, /Consultant feedback/);
+    assert.match(markup, /A thoughtful response\./);
+    assert.doesNotMatch(markup, /testimonials-controls|testimonial-card__quote-mark|#1|#2/);
+    assert.equal((markup.match(/aria-pressed="false"/g) ?? []).length, 2);
+});
+
+test("mobile navigation exposes collapsed menu and submenu controls", () => {
+    const markup = render("/", "/", React.createElement(Navbar));
+
+    assert.match(markup, /href="\/"[^>]*><img[^>]*src="\/pslogo\.png"[^>]*alt="PrimaSoft"/);
+    assert.match(markup, /aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-navigation"/);
+    assert.match(markup, /aria-label="Show Services submenu" aria-expanded="false" aria-controls="submenu-services"/);
+    assert.match(markup, /id="submenu-services"[^>]*>.*href="\/services\/consulting"/);
+});
+
+test("footer preserves saved copyright and links alongside developer credit", () => {
+    const markup = render("/", "/", React.createElement(Footer));
+
+    assert.match(markup, /<img[^>]*src="\/pslogo\.png"[^>]*alt="PrimaSoft"/);
+    assert.match(markup, /Saved copyright/);
+    assert.match(markup, /href="\/privacy-policy"/);
+    assert.match(markup, /href="\/terms-of-use"/);
+    assert.match(markup, /href="https:\/\/www\.vrcoders\.in\/"[^>]*>VRCoders<\/a>/);
+});
+
+test("login displays the same PrimaSoft logo and retains the home link", () => {
+    const markup = render("/login", "/login", React.createElement(LoginPage));
+
+    assert.match(markup, /<img[^>]*src="\/pslogo\.png"[^>]*alt="PrimaSoft"/);
+    assert.match(markup, /href="\/"[^>]*>← Back to Website<\/a>/);
+    assert.match(markup, /SubPages\/Login\.jpg/);
+});

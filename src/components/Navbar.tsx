@@ -1,29 +1,67 @@
-import React from "react";
+import React, { useRef, useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 import { NAV_GROUPS } from "../data/navigation";
-import { CONTACT_INFO } from "../data/homeData";
+import { useSiteContent } from "../context/SiteContentContext";
+import { PrimaSoftBrandMark } from "./PrimaSoftBrandMark";
 
 export const Navbar: React.FC = () => {
+    const { content: { contactInfo } } = useSiteContent();
+    const [menuOpen, setMenuOpen] = useState(false);
+    const [openGroup, setOpenGroup] = useState<string | null>(null);
+    const menuButtonRef = useRef<HTMLButtonElement>(null);
+
+    const closeMenu = () => {
+        setMenuOpen(false);
+        setOpenGroup(null);
+    };
+
     return (
-        <header className="bg-slate-900 text-white border-b border-slate-800">
+        <header
+            className="bg-slate-900 text-white border-b border-slate-800"
+            onKeyDown={(event) => {
+                if (event.key === "Escape" && menuOpen) {
+                    closeMenu();
+                    menuButtonRef.current?.focus();
+                }
+            }}
+        >
             <div className="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-4">
-                <Link to="/" className="flex flex-col">
-                    <span className="text-xl font-extrabold tracking-wide text-white">
-                        PRIMASOFT
-                    </span>
-                    <span className="text-[11px] text-sky-300">
+                <Link to="/" className="site-brand flex flex-col" onClick={closeMenu}>
+                    <PrimaSoftBrandMark className="site-brand__logo" />
+                    <span className="site-brand__tagline text-[10px] ml-2">
                         IT Consulting & Manpower Staffing
                     </span>
                 </Link>
 
-                <nav className="flex flex-wrap items-center gap-1 md:gap-2 text-sm">
+                <button
+                    ref={menuButtonRef}
+                    type="button"
+                    className="site-menu-toggle"
+                    aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+                    aria-expanded={menuOpen}
+                    aria-controls="primary-navigation"
+                    onClick={() => {
+                        if (menuOpen) closeMenu();
+                        else setMenuOpen(true);
+                    }}
+                >
+                    <span aria-hidden="true">{menuOpen ? "✕" : "☰"}</span>
+                </button>
+
+                <nav
+                    id="primary-navigation"
+                    className="site-nav text-sm"
+                    aria-label="Main navigation"
+                    data-open={menuOpen}
+                >
                     {NAV_GROUPS.map((group) => (
-                        <div key={group.label} className="relative group">
+                        <div key={group.label} className="site-nav__group">
                             <NavLink
                                 to={group.to}
                                 end={group.to === "/"}
+                                onClick={closeMenu}
                                 className={({ isActive }) =>
-                                    `px-3 py-2 rounded-md font-medium transition inline-block ${isActive
+                                    `site-nav__link px-3 py-2 rounded-md font-medium transition inline-block ${isActive
                                         ? "bg-sky-600 text-white"
                                         : "text-slate-200 hover:bg-slate-800 hover:text-white"
                                     }`
@@ -33,25 +71,38 @@ export const Navbar: React.FC = () => {
                             </NavLink>
 
                             {group.children && group.children.length > 0 && (
-                                <div className="hidden group-hover:block focus-within:block absolute left-0 top-full z-30 min-w-60 rounded-lg bg-white text-slate-800 shadow-lg border border-slate-200 py-1.5">
-                                    {group.children.map((sub) => (
-                                        <Link
-                                            key={sub.to}
-                                            to={sub.to}
-                                            className="block px-4 py-2 text-xs font-medium hover:bg-slate-100 hover:text-sky-700"
-                                        >
-                                            {sub.label}
-                                        </Link>
-                                    ))}
-                                </div>
+                                <>
+                                    <button
+                                        type="button"
+                                        className="site-nav__expand"
+                                        aria-label={`${openGroup === group.label ? "Hide" : "Show"} ${group.label} submenu`}
+                                        aria-expanded={openGroup === group.label}
+                                        aria-controls={`submenu-${group.label.replace(/\s+/g, "-").toLowerCase()}`}
+                                        onClick={() => setOpenGroup(openGroup === group.label ? null : group.label)}
+                                    >
+                                        <span aria-hidden="true">{openGroup === group.label ? "−" : "+"}</span>
+                                    </button>
+                                    <div
+                                        id={`submenu-${group.label.replace(/\s+/g, "-").toLowerCase()}`}
+                                        className="site-nav__dropdown"
+                                        data-open={openGroup === group.label}
+                                    >
+                                        {group.children.map((sub) => (
+                                            <Link
+                                                key={sub.to}
+                                                to={sub.to}
+                                                onClick={closeMenu}
+                                                className="site-nav__sublink block px-4 py-2 text-xs font-medium"
+                                            >
+                                                {sub.label}
+                                            </Link>
+                                        ))}
+                                    </div>
+                                </>
                             )}
                         </div>
                     ))}
                 </nav>
-
-                <div className="text-xs text-slate-300 hidden xl:block">
-                    <span>{CONTACT_INFO.phone}</span> • <span>{CONTACT_INFO.email}</span>
-                </div>
             </div>
         </header>
     );

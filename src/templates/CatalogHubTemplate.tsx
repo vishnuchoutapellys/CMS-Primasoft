@@ -1,6 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import type { CatalogEntry } from "../types/site";
+import { PageBanner } from "../components/PageBanner";
 
 interface CatalogHubTemplateProps {
     title: string;
@@ -9,6 +10,12 @@ interface CatalogHubTemplateProps {
     items: CatalogEntry[];
 }
 
+const HERO_IMAGES: Record<CatalogHubTemplateProps["basePath"], string> = {
+    "/services": "SubPages/Services.jpg",
+    "/solutions": "SubPages/Solutions.jpg",
+    "/industries": "SubPages/Industries.jpg",
+};
+
 export const CatalogHubTemplate: React.FC<CatalogHubTemplateProps> = ({
     title,
     subtitle,
@@ -16,13 +23,9 @@ export const CatalogHubTemplate: React.FC<CatalogHubTemplateProps> = ({
     items,
 }) => {
     return (
-        <div className="max-w-7xl mx-auto px-6 py-12">
-            <div className="border-b border-slate-200 pb-6 mb-8">
-                <h1 className="text-3xl font-bold text-slate-900">{title}</h1>
-                <p className="text-slate-600 mt-2 max-w-3xl">{subtitle}</p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="page-banner-layout">
+            <PageBanner image={HERO_IMAGES[basePath]} title={title} subtitle={subtitle} />
+            <div className="max-w-7xl mx-auto px-6 pt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {items.map((item) => (
                     <div
                         key={item.slug}

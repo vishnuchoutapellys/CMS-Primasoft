@@ -1,8 +1,10 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { PrimaSoftBrandMark } from "../components/PrimaSoftBrandMark";
+import { useSiteContent } from "../context/SiteContentContext";
 
 export const LoginPage: React.FC = () => {
+    const { content: { contactInfo } } = useSiteContent();
     const [username, setUsername] = useState("");
     const [password, setPassword] = useState("");
     const [statusMessage, setStatusMessage] = useState<string | null>(null);
@@ -19,7 +21,14 @@ export const LoginPage: React.FC = () => {
     };
 
     return (
-        <div className="min-h-screen bg-slate-950 text-white flex flex-col justify-between px-4 py-8">
+        <div
+            className="min-h-screen bg-slate-950 text-white flex flex-col justify-between px-4 py-8"
+            style={{
+                backgroundImage: `linear-gradient(rgba(4, 18, 35, 0.8), rgba(4, 18, 35, 0.88)), url("${import.meta.env.BASE_URL}SubPages/Login.jpg")`,
+                backgroundSize: "cover",
+                backgroundPosition: "center",
+            }}
+        >
             <div className="max-w-7xl w-full mx-auto flex items-center justify-between">
                 <span className="text-xs font-semibold uppercase tracking-wider text-sky-400">
                     PRIMASOFT • Client & Admin Access
@@ -34,8 +43,8 @@ export const LoginPage: React.FC = () => {
 
             <div className="w-full max-w-md mx-auto my-auto">
                 <div className="bg-slate-900 rounded-2xl border border-slate-800 shadow-2xl shadow-black/50 px-7 py-8">
-                    <div className="rounded-xl bg-white/95 px-4 py-3 border border-slate-700/60">
-                        <PrimaSoftBrandMark />
+                    <div className="flex justify-center">
+                        <PrimaSoftBrandMark className="block h-auto w-full max-w-[280px]" />
                     </div>
 
                     <h1 className="mt-6 text-center text-xl font-bold text-white tracking-wide">
@@ -90,7 +99,7 @@ export const LoginPage: React.FC = () => {
             </div>
 
             <p className="text-center text-xs text-slate-400">
-                © 2013 PRIMASOFTUS | Privacy | Terms of Use
+                {contactInfo.copyright}
             </p>
         </div>
     );

@@ -29,10 +29,16 @@ export const EDITORIAL_PAGES: Record<string, PageRecord> = {
         menuGroup: "About Us",
         sections: [
             {
-                heading: "Client & Consultant Partnership",
+                heading: "Mission",
                 paragraphs: [
-                    "Our strategy is to form long-term relationships with our clients and offer quality end-to-end complete lifecycle solutions.",
+                    "Deliver innovative technology solutions that enable our customers to achieve and sustain business value.",
                     "We combine technical depth with responsive support so both client teams and placed consultants succeed throughout every engagement.",
+                ],
+            },
+            {
+                heading: "Vision",
+                paragraphs: [
+                    "PRIMASOFT’s, vision is to continuously improve on our skills, in our specialized areas of expertise, and embrace our clients to accelerate the knowledge transfer rate and insure successful implementations of projects we engage. It is this Trusted Adviser role that will allow us to act as a true partner throughout these initiatives.",
                 ],
             },
         ],

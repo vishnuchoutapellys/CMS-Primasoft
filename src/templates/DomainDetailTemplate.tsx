@@ -1,25 +1,66 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import type { CatalogEntry } from "../types/site";
+import { useSiteContent } from "../context/SiteContentContext";
+import { PageBanner } from "../components/PageBanner";
 
 interface DomainDetailTemplateProps {
     entry: CatalogEntry;
 }
 
+const HERO_IMAGES: Partial<Record<CatalogEntry["category"], Record<string, string | undefined>>> = {
+    services: {
+        "application-development": "SubPages/Application_Development.jpg",
+        "business-intelligence": "SubPages/Business_Intelligence.jpg",
+        "product-development": "SubPages/Product_Development.jpg",
+        "corporate-training": "SubPages/Corporate_Training.jpg",
+        "testing-services": "SubPages/Testing_Services.jpg",
+        consulting: "SubPages/Consulting.jpg",
+        "data-warehousing": "SubPages/Data_Warehousing.jpg",
+        staffing: "SubPages/Staffing.jpg",
+        "mobile-services": "SubPages/Mobile_Services.jpg",
+    },
+    solutions: {
+        "erp-solutions": "SubPages/ERP Solutions.jpg",
+        "microsoft-practice": "SubPages/Microsoft Practice.jpg",
+        "cloud-solutions": "SubPages/Cloud Solutions.jpg",
+        "portals-and-collaboration": "SubPages/Portals and Collaboration.jpg",
+        "big-data-hadoop": "SubPages/Big Data - Hadoop.jpg",
+        "content-management": "SubPages/Content Management.jpg",
+        "value-chain-management": "SubPages/Value Chain Management.jpg",
+        "customer-relationship-management": "SubPages/Customer Relationship Management.jpg",
+    },
+    industries: {
+        "banking-financial-services": "SubPages/Banking & Financial Services.jpg",
+        "health-care": "SubPages/Health Care.jpg",
+        insurance: "SubPages/Insurance.jpg",
+        media: "SubPages/Media.jpg",
+        "pharmaceutical-life-sciences": "SubPages/Pharmaceutical & Life Sciences.jpg",
+        retail: "SubPages/Retail.jpg",
+        technology: "SubPages/Technology.jpg",
+        "public-sector": "SubPages/Public Sector.jpg",
+        manufacturing: "SubPages/Manufacturing.jpg",
+        government: "SubPages/Government.jpg",
+        telecom: "SubPages/Telecom.jpg",
+    },
+};
+
 export const DomainDetailTemplate: React.FC<DomainDetailTemplateProps> = ({
     entry,
 }) => {
-    return (
-        <div className="max-w-7xl mx-auto px-6 py-12 grid grid-cols-1 lg:grid-cols-12 gap-8">
+    const { content: { contactInfo } } = useSiteContent();
+    const heroImage = HERO_IMAGES[entry.category]?.[entry.slug];
+    const detailContent = (
+        <div className={`max-w-7xl mx-auto px-6 ${heroImage ? "pt-12" : "py-12"} grid grid-cols-1 lg:grid-cols-12 gap-8`}>
             <div className="lg:col-span-8 space-y-6">
-                <div className="border-b border-slate-200 pb-4">
+                {!heroImage && <div className="border-b border-slate-200 pb-4">
                     <span className="text-xs font-bold uppercase tracking-wider text-sky-700">
                         {entry.category}
                     </span>
                     <h1 className="text-3xl font-bold text-slate-900 mt-1">
                         {entry.title}
                     </h1>
-                </div>
+                </div>}
 
                 <p className="text-slate-700 leading-relaxed">{entry.overview}</p>
 
@@ -57,7 +98,7 @@ export const DomainDetailTemplate: React.FC<DomainDetailTemplateProps> = ({
                 <div className="rounded-xl border border-slate-200 p-5 bg-slate-50">
                     <h3 className="font-bold text-slate-900">Get in Touch</h3>
                     <p className="text-xs text-slate-600 mt-2 leading-relaxed">
-                        Connect with PrimaSoft Inc regarding {entry.title.toLowerCase()},
+                        Connect with {contactInfo.companyName} regarding {entry.title.toLowerCase()},
                         consulting engagements, or staffing requirements.
                     </p>
                     <Link
@@ -70,4 +111,11 @@ export const DomainDetailTemplate: React.FC<DomainDetailTemplateProps> = ({
             </aside>
         </div>
     );
+
+    return heroImage ? (
+        <div className="page-banner-layout">
+            <PageBanner image={heroImage} eyebrow={entry.category} title={entry.title} />
+            {detailContent}
+        </div>
+    ) : detailContent;
 };

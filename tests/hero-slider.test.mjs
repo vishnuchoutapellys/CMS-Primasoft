@@ -1,0 +1,62 @@
+import assert from "node:assert/strict";
+import { after, before, test } from "node:test";
+import React from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { MemoryRouter } from "react-router-dom";
+import { createServer } from "vite";
+
+let server;
+let HeroSlider;
+let slides;
+let marqueeMessage;
+const originalWindow = globalThis.window;
+
+before(async () => {
+    server = await createServer({ server: { middlewareMode: true, hmr: false, ws: false }, appType: "custom" });
+    ({ HeroSlider } = await server.ssrLoadModule("/src/components/HeroSlider.tsx"));
+    const { HERO_SLIDES, HERO_MARQUEE_MESSAGE } = await server.ssrLoadModule("/src/data/homeData.ts");
+    slides = HERO_SLIDES.slice(0, 2);
+    marqueeMessage = HERO_MARQUEE_MESSAGE;
+});
+
+after(async () => {
+    globalThis.window = originalWindow;
+    await server?.close();
+});
+
+function render(slideList, reducedMotion) {
+    globalThis.window = { matchMedia: () => ({ matches: reducedMotion }) };
+    return renderToStaticMarkup(
+        React.createElement(MemoryRouter, null,
+            React.createElement(HeroSlider, { slides: slideList, marqueeMessage })
+        )
+    );
+}
+
+test("carousel starts paused and announces slides for reduced motion", () => {
+    const html = render(slides, true);
+    assert.match(html, /aria-label="Play slideshow" class="hero-carousel__play"><svg aria-hidden="true"[^>]*><path/);
+    assert.match(html, /aria-live="polite"/);
+    assert.match(html, /aria-current="true"/);
+});
+
+test("carousel starts playing normally and handles an empty slide list", () => {
+    const html = render(slides, false);
+    assert.match(html, /aria-label="Pause slideshow" class="hero-carousel__play"><svg aria-hidden="true"[^>]*><rect/);
+    assert.match(html, /aria-live="off"/);
+    assert.equal(render([], false), "");
+});
+
+test("a single slide does not show controls that cannot change slides", () => {
+    const html = render(slides.slice(0, 1), false);
+    assert.match(html, /aria-label="1 of 1"/);
+    assert.doesNotMatch(html, /aria-label="(?:Pause slideshow|Next slide|Choose a slide)"/);
+});
+
+test("carousel includes a pausable services message without repeating it to assistive technology", () => {
+    const html = render(slides, false);
+
+    assert.match(html, /IT Consulting &amp; Staffing/);
+    assert.match(html, /hero-marquee__message hero-marquee__copy" aria-hidden="true"/);
+    assert.match(html, /aria-label="Pause scrolling message"><svg aria-hidden="true"[^>]*><rect[^>]*><\/rect><rect[^>]*><\/rect><\/svg><\/button>/);
+});

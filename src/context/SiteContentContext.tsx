@@ -1,11 +1,12 @@
 import React, { createContext, useContext, useEffect, useState } from "react";
 import {
     CONTACT_INFO,
+    HERO_MARQUEE_MESSAGE,
     HERO_SLIDES,
     TESTIMONIALS_LIST,
     WELCOME_SECTION,
 } from "../data/homeData";
-import { CATALOG_ENTRIES } from "../data/catalogData";
+import { CATALOG_ENTRIES, LEGACY_CATALOG_ROUTES } from "../data/catalogData";
 import { EDITORIAL_PAGES } from "../data/pagesData";
 import type {
     CatalogEntry,
@@ -53,6 +54,7 @@ export interface SiteContentState {
         ctaTo: string;
     };
     slides: SliderSlide[];
+    marqueeMessage: string;
     mediaBlocks: MediaBlock[];
     widgets: SiteWidgetsState;
     testimonials: TestimonialEntry[];
@@ -65,7 +67,9 @@ export interface SiteContentState {
 
 interface SiteContentContextValue {
     content: SiteContentState;
+    storageError: string | null;
     updateWelcome: (heading: string, paragraphs: string[]) => void;
+    updateMarqueeMessage: (message: string) => void;
     updateSlide: (id: string, updated: Partial<SliderSlide>) => void;
     addSlide: (slide: Omit<SliderSlide, "id" | "badge">) => void;
     removeSlide: (id: string) => void;
@@ -94,7 +98,7 @@ const DEFAULT_FOOTER_MENUS: FooterMenuGroup[] = [
         id: "footer-services",
         heading: "SERVICES",
         links: [
-            { id: "fs-1", label: "App Development", to: "/services/app-development" },
+            { id: "fs-1", label: "App Development", to: "/services/application-development" },
             { id: "fs-2", label: "Intelligence", to: "/services/business-intelligence" },
             { id: "fs-3", label: "Prod Development", to: "/services/product-development" },
             { id: "fs-4", label: "Corp Training", to: "/services/corporate-training" },
@@ -112,23 +116,23 @@ const DEFAULT_FOOTER_MENUS: FooterMenuGroup[] = [
             { id: "fsol-1", label: "ERP Solutions", to: "/solutions/erp-solutions" },
             { id: "fsol-2", label: "Microsoft Practice", to: "/solutions/microsoft-practice" },
             { id: "fsol-3", label: "Cloud Solutions", to: "/solutions/cloud-solutions" },
-            { id: "fsol-4", label: "Portals", to: "/solutions/portals" },
-            { id: "fsol-5", label: "Big Data", to: "/solutions/big-data" },
-            { id: "fsol-6", label: "CMS", to: "/solutions/cms" },
-            { id: "fsol-7", label: "V C Management", to: "/solutions/vc-management" },
-            { id: "fsol-8", label: "CRM", to: "/solutions/crm" },
+            { id: "fsol-4", label: "Portals", to: "/solutions/portals-and-collaboration" },
+            { id: "fsol-5", label: "Big Data", to: "/solutions/big-data-hadoop" },
+            { id: "fsol-6", label: "CMS", to: "/solutions/content-management" },
+            { id: "fsol-7", label: "V C Management", to: "/solutions/value-chain-management" },
+            { id: "fsol-8", label: "CRM", to: "/solutions/customer-relationship-management" },
         ],
     },
     {
         id: "footer-industries",
         heading: "INDUSTRIES",
         links: [
-            { id: "find-1", label: "Banking & Financial", to: "/industries/banking-financial" },
-            { id: "find-2", label: "Services", to: "/industries/financial-services" },
-            { id: "find-3", label: "Health Care", to: "/industries/healthcare" },
+            { id: "find-1", label: "Banking & Financial", to: "/industries/banking-financial-services" },
+            { id: "find-2", label: "Services", to: "/industries/banking-financial-services" },
+            { id: "find-3", label: "Health Care", to: "/industries/health-care" },
             { id: "find-4", label: "Insurance", to: "/industries/insurance" },
             { id: "find-5", label: "Media", to: "/industries/media" },
-            { id: "find-6", label: "Pharmaceutical", to: "/industries/pharmaceutical" },
+            { id: "find-6", label: "Pharmaceutical", to: "/industries/pharmaceutical-life-sciences" },
             { id: "find-7", label: "Retail", to: "/industries/retail" },
             { id: "find-8", label: "Technology", to: "/industries/technology" },
             { id: "find-9", label: "Public Sector", to: "/industries/public-sector" },
@@ -192,6 +196,7 @@ const DEFAULT_FOOTER_PAGES: Record<string, PageRecord> = {
 const DEFAULT_CONTENT: SiteContentState = {
     welcome: { ...WELCOME_SECTION },
     slides: HERO_SLIDES,
+    marqueeMessage: HERO_MARQUEE_MESSAGE,
     mediaBlocks: [],
     widgets: {
         testimonialsEnabled: true,
@@ -216,54 +221,65 @@ function normalizeRoutePath(rawTo: string): string {
     return trimmed.startsWith("/") ? trimmed : `/${trimmed}`;
 }
 
-function loadInitialContent(): SiteContentState {
+function loadInitialContent(): { content: SiteContentState; error: string | null } {
     try {
         const saved = window.localStorage.getItem(CONTENT_STORAGE_KEY);
-        if (!saved) return DEFAULT_CONTENT;
+        if (!saved) return { content: DEFAULT_CONTENT, error: null };
         const parsed = JSON.parse(saved) as Partial<SiteContentState>;
         return {
-            ...DEFAULT_CONTENT,
-            ...parsed,
-            editorialPages: {
-                ...DEFAULT_CONTENT.editorialPages,
-                ...(parsed.editorialPages ?? {}),
+            content: {
+                ...DEFAULT_CONTENT,
+                ...parsed,
+                editorialPages: {
+                    ...DEFAULT_CONTENT.editorialPages,
+                    ...(parsed.editorialPages ?? {}),
+                },
+                catalogEntries:
+                    parsed.catalogEntries && parsed.catalogEntries.length > 0
+                        ? parsed.catalogEntries
+                        : DEFAULT_CONTENT.catalogEntries,
+                contactInfo: {
+                    ...DEFAULT_CONTENT.contactInfo,
+                    ...(parsed.contactInfo ?? {}),
+                },
+                footerMenus:
+                    parsed.footerMenus && parsed.footerMenus.length > 0
+                        ? parsed.footerMenus
+                        : DEFAULT_CONTENT.footerMenus,
+                footerPages: {
+                    ...DEFAULT_CONTENT.footerPages,
+                    ...(parsed.footerPages ?? {}),
+                },
             },
-            catalogEntries:
-                parsed.catalogEntries && parsed.catalogEntries.length > 0
-                    ? parsed.catalogEntries
-                    : DEFAULT_CONTENT.catalogEntries,
-            contactInfo: {
-                ...DEFAULT_CONTENT.contactInfo,
-                ...(parsed.contactInfo ?? {}),
-            },
-            footerMenus:
-                parsed.footerMenus && parsed.footerMenus.length > 0
-                    ? parsed.footerMenus
-                    : DEFAULT_CONTENT.footerMenus,
-            footerPages: {
-                ...DEFAULT_CONTENT.footerPages,
-                ...(parsed.footerPages ?? {}),
-            },
+            error: null,
         };
     } catch {
-        return DEFAULT_CONTENT;
+        return {
+            content: DEFAULT_CONTENT,
+            error: "Saved content could not be read. Changes will not be saved until storage is accessible or you reset to defaults.",
+        };
     }
 }
 
 export const SiteContentProvider: React.FC<{ children: React.ReactNode }> = ({
     children,
 }) => {
-    const [content, setContent] = useState<SiteContentState>(() =>
-        loadInitialContent()
-    );
+    const [initialContent] = useState(loadInitialContent);
+    const [content, setContent] = useState<SiteContentState>(initialContent.content);
+    const [storageError, setStorageError] = useState<string | null>(initialContent.error);
+    const [canPersist, setCanPersist] = useState(!initialContent.error);
 
     useEffect(() => {
+        if (!canPersist) return;
         try {
             window.localStorage.setItem(CONTENT_STORAGE_KEY, JSON.stringify(content));
+            // Report the result of synchronizing with browser storage.
+            // eslint-disable-next-line react-hooks/set-state-in-effect
+            setStorageError(null);
         } catch {
-            // Ignore storage quota/privacy mode errors
+            setStorageError("Changes could not be saved in this browser. Check storage permissions or available space.");
         }
-    }, [content]);
+    }, [content, canPersist]);
 
     const updateWelcome = (heading: string, paragraphs: string[]) => {
         setContent((prev) => ({
@@ -281,6 +297,10 @@ export const SiteContentProvider: React.FC<{ children: React.ReactNode }> = ({
             ...prev,
             slides: prev.slides.map((s) => (s.id === id ? { ...s, ...updated } : s)),
         }));
+    };
+
+    const updateMarqueeMessage = (message: string) => {
+        setContent((prev) => ({ ...prev, marqueeMessage: message }));
     };
 
     const addSlide = (slide: Omit<SliderSlide, "id" | "badge">) => {
@@ -409,6 +429,10 @@ export const SiteContentProvider: React.FC<{ children: React.ReactNode }> = ({
         setContent((prev) => {
             const existsInEditorial = Boolean(prev.editorialPages[cleanRoute]);
             const existsInFooter = Boolean(prev.footerPages[cleanRoute]);
+            const catalogRoute = LEGACY_CATALOG_ROUTES[cleanRoute] ?? cleanRoute;
+            const existsInCatalog = prev.catalogEntries.some(
+                (entry) => `/${entry.category}/${entry.slug}` === catalogRoute
+            );
             const slug = cleanRoute.replace(/^\//, "") || "page";
 
             const createdPage: PageRecord = {
@@ -427,7 +451,7 @@ export const SiteContentProvider: React.FC<{ children: React.ReactNode }> = ({
             };
 
             const nextFooterPages: Record<string, PageRecord> =
-                existsInEditorial || existsInFooter
+                existsInEditorial || existsInFooter || existsInCatalog
                     ? prev.footerPages
                     : {
                         ...prev.footerPages,
@@ -521,18 +545,16 @@ export const SiteContentProvider: React.FC<{ children: React.ReactNode }> = ({
 
     const resetToDefaults = () => {
         setContent(DEFAULT_CONTENT);
-        try {
-            window.localStorage.removeItem(CONTENT_STORAGE_KEY);
-        } catch {
-            // Ignore storage errors
-        }
+        setCanPersist(true);
     };
 
     return (
         <SiteContentContext.Provider
             value={{
                 content,
+                storageError,
                 updateWelcome,
+                updateMarqueeMessage,
                 updateSlide,
                 addSlide,
                 removeSlide,

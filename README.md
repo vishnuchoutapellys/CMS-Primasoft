@@ -1,5 +1,18 @@
 # React + TypeScript + Vite
 
+## Content dashboard
+
+The `/dashboard` is a frontend preview: its login does not verify credentials,
+and content changes are saved in the current browser's local storage only. They
+are not published to a server or shared with other browsers or devices. Reopen
+or refresh the public site in the same browser to see saved changes. Clearing
+browser storage removes them. Production publishing and authentication require
+a backend. The homepage scrolling message can be edited in the Hero Slider &
+Marquee section of the dashboard.
+
+Run the regression tests with
+`node --test tests/content-rendering.test.mjs tests/hero-slider.test.mjs`.
+
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
 Currently, two official plugins are available:

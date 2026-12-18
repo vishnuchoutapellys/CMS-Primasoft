@@ -1,21 +1,34 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { useSiteContent } from "../context/SiteContentContext";
+import { PrimaSoftBrandMark } from "./PrimaSoftBrandMark";
 
 export const Footer: React.FC = () => {
     const { content } = useSiteContent();
     const { footerMenus, contactInfo } = content;
 
+    const scrollToTop = (event: React.MouseEvent<HTMLAnchorElement>) => {
+        if (
+            !event.defaultPrevented &&
+            event.button === 0 &&
+            !event.metaKey &&
+            !event.ctrlKey &&
+            !event.shiftKey &&
+            !event.altKey
+        ) {
+            window.scrollTo({ top: 0, behavior: "instant" });
+        }
+    };
+
     return (
         <footer className="bg-slate-950 text-slate-300 border-t border-slate-800">
-            <div className="max-w-7xl mx-auto px-6 py-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-8">
-                {/* Columns 1–3: SERVICES, SOLUTIONS, INDUSTRIES (live from SiteContentContext) */}
+            <div className="site-footer__grid max-w-7xl mx-auto px-6 py-12 grid grid-cols-2 gap-8">
                 {footerMenus.map((group) => (
-                    <div key={group.id}>
-                        <h3 className="text-sm font-bold uppercase tracking-wider text-white">
+                    <div className="site-footer__menu" key={group.id}>
+                        <h3 className="text-sm font-bold uppercase tracking-wider text-white footer-links">
                             {group.heading}
                         </h3>
-                        <ul className="mt-3.5 space-y-1.5 text-xs sm:text-sm">
+                        <ul className="mt-3.5 sm:space-y-1.5 text-xs sm:text-sm">
                             {group.links.map((link) => (
                                 <li key={link.id}>
                                     {link.to.startsWith("http") ? (
@@ -30,6 +43,7 @@ export const Footer: React.FC = () => {
                                     ) : (
                                         <Link
                                             to={link.to}
+                                            onClick={scrollToTop}
                                             className="text-slate-300 hover:text-sky-400 transition"
                                         >
                                             {link.label}
@@ -41,125 +55,108 @@ export const Footer: React.FC = () => {
                     </div>
                 ))}
 
-                {/* Column 4: SOCIAL MEDIA */}
-                <div>
-                    <h3 className="text-sm font-bold uppercase tracking-wider text-white">
-                        SOCIAL MEDIA
-                    </h3>
-                    <div className="mt-3.5 flex items-center gap-2.5">
-                        <a
-                            href="https://www.facebook.com"
-                            target="_blank"
-                            rel="noreferrer"
-                            aria-label="PrimaSoft on Facebook"
-                            className="h-9 w-9 rounded-md bg-blue-700 hover:bg-blue-600 text-white font-bold text-sm flex items-center justify-center shadow-xs transition"
-                        >
-                            f
-                        </a>
-                        <a
-                            href="https://twitter.com"
-                            target="_blank"
-                            rel="noreferrer"
-                            aria-label="PrimaSoft on Twitter"
-                            className="h-9 w-9 rounded-md bg-sky-500 hover:bg-sky-400 text-white font-bold text-sm flex items-center justify-center shadow-xs transition"
-                        >
-                            t
-                        </a>
-                        <a
-                            href="https://www.linkedin.com"
-                            target="_blank"
-                            rel="noreferrer"
-                            aria-label="PrimaSoft on LinkedIn"
-                            className="h-9 w-9 rounded-md bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm flex items-center justify-center shadow-xs transition"
-                        >
-                            in
-                        </a>
-                    </div>
-                </div>
-
-                {/* Column 5: CONTACT (Address) */}
-                <div>
-                    <h3 className="text-sm font-bold uppercase tracking-wider text-white">
-                        CONTACT
-                    </h3>
-                    <address className="not-italic mt-3.5 text-xs sm:text-sm text-slate-300 space-y-1 leading-relaxed">
-                        <p className="font-medium text-white">{contactInfo.companyName}</p>
-                        {contactInfo.addressLines.map((line, idx) => (
-                            <p key={idx}>{line}</p>
-                        ))}
-                    </address>
-                </div>
-
-                {/* Column 6: Brand Mark + Phone / Fax / Email */}
-                <div className="space-y-3">
-                    <div className="inline-flex items-center gap-2 rounded-md bg-white px-3 py-2 border border-slate-200 shadow-xs">
-                        <span className="inline-flex items-center justify-center rounded-xs bg-lime-500 text-white font-extrabold text-sm px-1.5 py-0.5">
-                            P
-                        </span>
-                        <span className="inline-flex items-center justify-center rounded-xs bg-sky-600 text-white font-extrabold text-sm px-1.5 py-0.5 -ml-1.5">
-                            S
-                        </span>
-                        <div className="leading-none">
-                            <p className="text-xs font-extrabold tracking-tight text-slate-900">
-                                PRIMASOFT
-                            </p>
-                            <p className="text-[9px] text-slate-500">
-                                continuing excellence in serving customers
-                            </p>
+                <div className="site-footer__details">
+                    <div className="site-footer__social">
+                        <h3 className=" text-sm font-bold uppercase tracking-wider text-white footer-links">
+                            FOLLOW US
+                        </h3>
+                        <div className="mt-3.5 flex flex-wrap items-center gap-2.5">
+                            <a
+                                href="https://www.facebook.com"
+                                target="_blank"
+                                rel="noreferrer"
+                                aria-label="PrimaSoft on Facebook"
+                                className="h-9 w-9 rounded-md bg-blue-700 hover:bg-blue-600 text-white font-bold text-sm flex items-center justify-center shadow-xs transition"
+                            >
+                                f
+                            </a>
+                            <a
+                                href="https://twitter.com"
+                                target="_blank"
+                                rel="noreferrer"
+                                aria-label="PrimaSoft on Twitter"
+                                className="h-9 w-9 rounded-md bg-sky-500 hover:bg-sky-400 text-white font-bold text-sm flex items-center justify-center shadow-xs transition"
+                            >
+                                t
+                            </a>
+                            <a
+                                href="https://www.linkedin.com/company/primasoftinc/posts/"
+                                target="_blank"
+                                rel="noreferrer"
+                                aria-label="PrimaSoft on LinkedIn"
+                                className="h-9 w-9 rounded-md bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm flex items-center justify-center shadow-xs transition"
+                            >
+                                in
+                            </a>
                         </div>
                     </div>
 
-                    <div className="text-xs sm:text-sm text-slate-300 space-y-1">
-                        {contactInfo.phone && (
-                            <p>
-                                <span>Phone : </span>
-                                <a
-                                    href={`tel:${contactInfo.phone}`}
-                                    className="hover:text-sky-400 transition"
-                                >
-                                    {contactInfo.phone}
-                                </a>
-                            </p>
-                        )}
-                        {contactInfo.fax && (
-                            <p>
-                                <span>Fax : </span>
-                                <span>{contactInfo.fax}</span>
-                            </p>
-                        )}
-                        {contactInfo.email && (
-                            <p>
-                                <span>email : </span>
-                                <a
-                                    href={`mailto:${contactInfo.email}`}
-                                    className="text-sky-400 hover:underline"
-                                >
-                                    {contactInfo.email}
-                                </a>
-                            </p>
-                        )}
+                    <div className="site-footer__contact">
+                        <h3 className="text-sm font-bold uppercase tracking-wider text-white footer-links">
+                            CONTACT
+                        </h3>
+                        <address className="not-italic mt-3.5 text-xs sm:text-sm text-slate-300 space-y-1 leading-relaxed">
+                            <p className="font-medium text-white">{contactInfo.companyName}</p>
+                            {contactInfo.addressLines.map((line, idx) => (
+                                <p key={idx}>{line}</p>
+                            ))}
+                        </address>
+                    </div>
+
+                    <div className="site-footer__brand col-span-2 sm:col-span-1 space-y-3">
+                        <PrimaSoftBrandMark className="block h-auto w-full max-w-[180px] footer-logo" />
+
+                        <div className="text-xs sm:text-sm text-slate-300 space-y-1">
+                            {contactInfo.phone && (
+                                <p>
+                                    <span>Phone : </span>
+                                    <a
+                                        href={`tel:${contactInfo.phone}`}
+                                        className="hover:text-sky-400 transition"
+                                    >
+                                        {contactInfo.phone}
+                                    </a>
+                                </p>
+                            )}
+                            {contactInfo.fax && (
+                                <p>
+                                    <span>Fax : </span>
+                                    <span>{contactInfo.fax}</span>
+                                </p>
+                            )}
+                            {contactInfo.email && (
+                                <p>
+                                    <span>email : </span>
+                                    <a
+                                        href={`mailto:${contactInfo.email}`}
+                                        className="text-sky-400 hover:underline"
+                                    >
+                                        {contactInfo.email}
+                                    </a>
+                                </p>
+                            )}
+                        </div>
                     </div>
                 </div>
             </div>
 
-            {/* Centered Bottom Copyright + Privacy | Terms of Use (No Dashboard Link) */}
-            <div className="border-t border-slate-800/90">
-                <div className="max-w-7xl mx-auto px-6 py-4 text-center text-xs text-slate-400">
-                    <span>© 2013 PRIMASOFTUS</span>
-                    <span className="mx-2">|</span>
-                    <Link
-                        to="/privacy-policy"
-                        className="hover:text-sky-400 transition"
-                    >
-                        Privacy
-                    </Link>
-                    <span className="mx-2">|</span>
-                    <Link
-                        to="/terms-of-use"
-                        className="hover:text-sky-400 transition"
-                    >
-                        Terms of Use
-                    </Link>
+            <div className="site-footer__bottom border-t border-slate-800/90">
+                <div className="site-footer__bottom-inner max-w-7xl mx-auto px-6 py-4 text-xs text-slate-400">
+                    <div className="site-footer__legal">
+                        <span>{contactInfo.copyright.replace(/\s*\|\s*Privacy\s*\|\s*Terms of Use\s*$/i, "")}</span>
+                        <Link to="/privacy-policy" onClick={scrollToTop} className="hover:text-sky-400 transition">
+                            Privacy
+                        </Link>
+                        <Link to="/terms-of-use" onClick={scrollToTop} className="hover:text-sky-400 transition">
+                            Terms of Use
+                        </Link>
+                    </div>
+                    <span>
+                        Developed By: {" "}
+                        <a href="https://www.vrcoders.in/" target="_blank" rel="noreferrer" className="site-footer__credit">
+                            VRCoders
+                        </a>
+                    </span>
                 </div>
             </div>
         </footer>

@@ -1,24 +1,34 @@
 import React from "react";
 import type { PageRecord } from "../types/site";
+import { PageBanner } from "../components/PageBanner";
 
 interface EditorialPageTemplateProps {
     page: PageRecord;
+    heroImage?: string;
 }
 
 export const EditorialPageTemplate: React.FC<EditorialPageTemplateProps> = ({
     page,
+    heroImage,
 }) => {
     return (
-        <div className="max-w-5xl mx-auto px-6 py-12 space-y-8">
-            <div className="border-b border-slate-200 pb-5">
-                <span className="text-xs font-bold uppercase tracking-wider text-sky-700">
-                    {page.menuGroup}
-                </span>
-                <h1 className="text-3xl font-bold text-slate-900 mt-1">{page.title}</h1>
-                <p className="text-slate-600 mt-1">{page.subtitle}</p>
-            </div>
+        <div
+            className={`max-w-5xl mx-auto px-6 py-12 space-y-8${heroImage ? " page-banner-layout" : ""}`}
+            style={heroImage ? undefined : { marginLeft: "1%" }}
+        >
+            {heroImage ? (
+                <PageBanner image={heroImage} eyebrow={page.menuGroup} title={page.title} subtitle={page.subtitle} />
+            ) : (
+                <div className="border-b border-slate-200 pb-5">
+                    <span className="text-xs font-bold uppercase tracking-wider text-sky-700">
+                        {page.menuGroup}
+                    </span>
+                    <h1 className="text-3xl font-bold text-slate-900 mt-1">{page.title}</h1>
+                    <p className="text-slate-600 mt-1">{page.subtitle}</p>
+                </div>
+            )}
 
-            <div className="space-y-8">
+            <div className={`space-y-8${heroImage ? " editorial-banner-content" : ""}`}>
                 {page.sections.map((sec) => (
                     <section key={sec.heading} className="space-y-3">
                         <h2 className="text-xl font-bold text-slate-900">{sec.heading}</h2>

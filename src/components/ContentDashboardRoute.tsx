@@ -2,6 +2,8 @@ import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { useSiteContent } from "../context/SiteContentContext";
 import { extractYouTubeId } from "../utils/youtube";
+import { LEGACY_CATALOG_ROUTES } from "../data/catalogData";
+import { HERO_MARQUEE_MESSAGE, WELCOME_SECTION } from "../data/homeData";
 import type { CatalogEntry } from "../types/site";
 
 const CONTENT_AUTH_KEY = "primasoft_site_content_auth";
@@ -32,7 +34,9 @@ export const ContentDashboardRoute: React.FC = () => {
 
     const {
         content,
+        storageError,
         updateWelcome,
+        updateMarqueeMessage,
         updateSlide,
         addSlide,
         removeSlide,
@@ -143,14 +147,6 @@ export const ContentDashboardRoute: React.FC = () => {
     const editableRouteOptions: EditableRouteOption[] = React.useMemo(() => {
         const map = new Map<string, EditableRouteOption>();
 
-        Object.entries(content.footerPages).forEach(([route, page]) => {
-            map.set(route, {
-                route,
-                label: `${page.title} (${route})`,
-                kind: "footer",
-            });
-        });
-
         content.catalogEntries.forEach((item) => {
             const route = `/${item.category}/${item.slug}`;
             if (!map.has(route)) {
@@ -173,13 +169,28 @@ export const ContentDashboardRoute: React.FC = () => {
             }
         });
 
+        Object.entries(content.footerPages).forEach(([route, page]) => {
+            if (!map.has(route)) {
+                map.set(route, {
+                    route,
+                    label: `${page.title} (${route})`,
+                    kind: "footer",
+                });
+            }
+        });
+
         content.footerMenus.forEach((group) => {
             group.links.forEach((link) => {
                 if (link.to.startsWith("/") && !map.has(link.to)) {
+                    const catalogRoute = LEGACY_CATALOG_ROUTES[link.to] ?? link.to;
+                    const item = content.catalogEntries.find(
+                        (entry) => `/${entry.category}/${entry.slug}` === catalogRoute
+                    );
                     map.set(link.to, {
                         route: link.to,
                         label: `${link.label} (${link.to})`,
-                        kind: "footer",
+                        kind: item ? "catalog" : "footer",
+                        catalogSlug: item?.slug,
                     });
                 }
             });
@@ -194,7 +205,7 @@ export const ContentDashboardRoute: React.FC = () => {
     ]);
 
     const [selectedFooterPageKey, setSelectedFooterPageKey] = useState<string>(
-        editableRouteOptions[0]?.route ?? "/privacy-policy"
+        content.footerPages["/privacy-policy"] ? "/privacy-policy" : editableRouteOptions[0]?.route ?? ""
     );
 
     const activeRouteMeta = editableRouteOptions.find(
@@ -269,6 +280,8 @@ export const ContentDashboardRoute: React.FC = () => {
     ]);
 
     // 5. New slider slide state
+    const [marqueeMessage, setMarqueeMessage] = useState(content.marqueeMessage);
+    const [marqueeError, setMarqueeError] = useState("");
     const [newHeadline, setNewHeadline] = useState("");
     const [newCaption, setNewCaption] = useState("");
     const [newImageUrl, setNewImageUrl] = useState("");
@@ -335,8 +348,8 @@ export const ContentDashboardRoute: React.FC = () => {
         e.preventDefault();
         const cleaned = [paraOne.trim(), paraTwo.trim()].filter(Boolean);
         updateWelcome(
-            welcomeHeading.trim() || "Welcome to primAsoft inc",
-            cleaned.length > 0 ? cleaned : content.welcome.paragraphs
+            welcomeHeading.trim(),
+            cleaned
         );
         notifySaved("Homepage welcome text updated.");
     };
@@ -354,14 +367,15 @@ export const ContentDashboardRoute: React.FC = () => {
             updatedSections[0] = {
                 ...updatedSections[0],
                 heading: sectionHeading.trim(),
-                paragraphs:
-                    paragraphs.length > 0 ? paragraphs : updatedSections[0].paragraphs,
+                paragraphs,
             };
+        } else {
+            updatedSections.push({ heading: sectionHeading.trim(), paragraphs });
         }
 
         updateEditorialPage(selectedPageKey, {
-            title: pageTitle.trim() || currentEditorial.title,
-            subtitle: pageSubtitle.trim() || currentEditorial.subtitle,
+            title: pageTitle.trim(),
+            subtitle: pageSubtitle.trim(),
             sections: updatedSections,
         });
         notifySaved(`Updated page "${pageTitle.trim() || selectedPageKey}".`);
@@ -372,9 +386,9 @@ export const ContentDashboardRoute: React.FC = () => {
         if (!currentCatalogItem) return;
 
         updateCatalogEntry(currentCatalogItem.slug, {
-            title: catalogTitle.trim() || currentCatalogItem.title,
-            summary: catalogSummary.trim() || currentCatalogItem.summary,
-            overview: catalogOverview.trim() || currentCatalogItem.overview,
+            title: catalogTitle.trim(),
+            summary: catalogSummary.trim(),
+            overview: catalogOverview.trim(),
         });
         notifySaved(`Updated "${catalogTitle.trim() || currentCatalogItem.title}".`);
     };
@@ -401,7 +415,7 @@ export const ContentDashboardRoute: React.FC = () => {
 
     const handleSaveFooterPage = (e: React.FormEvent) => {
         e.preventDefault();
-        if (!currentFooterPage) return;
+        if (!activeRouteMeta) return;
 
         const paragraphs = fpParagraphs
             .split(/\n{2,}|\n/)
@@ -413,23 +427,58 @@ export const ContentDashboardRoute: React.FC = () => {
             .map((b) => b.trim())
             .filter(Boolean);
 
-        const updatedSections = [...currentFooterPage.sections];
-        if (updatedSections.length > 0) {
-            updatedSections[0] = {
+        if (activeRouteMeta.kind === "catalog" && activeRouteMeta.catalogSlug) {
+            updateCatalogEntry(activeRouteMeta.catalogSlug, {
+                title: fpTitle.trim(),
+                summary: fpSubtitle.trim(),
+                overview: fpParagraphs.trim(),
+                highlights: bullets,
+            });
+        } else {
+            const page = activeRouteMeta.kind === "editorial"
+                ? content.editorialPages[selectedFooterPageKey]
+                : currentFooterPage;
+            if (!page) {
+                setSavedBanner("No editable page exists for this route. Add a footer page first.");
+                return;
+            }
+            const updatedSections = [...page.sections];
+            const firstSection = {
                 ...updatedSections[0],
                 heading: fpSectionHeading.trim(),
-                paragraphs:
-                    paragraphs.length > 0 ? paragraphs : updatedSections[0].paragraphs,
+                paragraphs,
                 bullets: bullets.length > 0 ? bullets : undefined,
             };
+            if (updatedSections.length > 0) {
+                updatedSections[0] = firstSection;
+            } else {
+                updatedSections.push(firstSection);
+            }
+            const updated = {
+                title: fpTitle.trim(),
+                subtitle: fpSubtitle.trim(),
+                sections: updatedSections,
+            };
+            if (activeRouteMeta.kind === "editorial") {
+                updateEditorialPage(selectedFooterPageKey, updated);
+            } else {
+                updateFooterPage(selectedFooterPageKey, updated);
+            }
         }
-
-        updateFooterPage(selectedFooterPageKey, {
-            title: fpTitle.trim() || currentFooterPage.title,
-            subtitle: fpSubtitle.trim() || currentFooterPage.subtitle,
-            sections: updatedSections,
-        });
         notifySaved(`Saved footer page "${fpTitle.trim() || selectedFooterPageKey}".`);
+    };
+
+    const handleSaveMarquee = (e: React.FormEvent) => {
+        e.preventDefault();
+        const message = marqueeMessage.trim();
+        if (!message) {
+            setMarqueeError("Please enter a scrolling message.");
+            return;
+        }
+        setMarqueeError("");
+        setMarqueeMessage(message);
+        updateMarqueeMessage(message);
+        notifySaved("Homepage scrolling message updated.");
     };
 
     const handleCreateSlide = (e: React.FormEvent) => {
@@ -490,20 +539,19 @@ export const ContentDashboardRoute: React.FC = () => {
             .filter(Boolean);
 
         updateContactInfo({
-            companyName: companyName.trim() || content.contactInfo.companyName,
-            addressLines:
-                lines.length > 0 ? lines : content.contactInfo.addressLines,
-            phone: phone.trim() || content.contactInfo.phone,
-            fax: fax.trim() || content.contactInfo.fax,
-            email: email.trim() || content.contactInfo.email,
-            copyright: copyright.trim() || content.contactInfo.copyright,
+            companyName: companyName.trim(),
+            addressLines: lines,
+            phone: phone.trim(),
+            fax: fax.trim(),
+            email: email.trim(),
+            copyright: copyright.trim(),
         });
         notifySaved("Contact details updated across Footer and Contact page.");
     };
 
     if (!isContentAuthed) {
         return (
-            <div className="min-h-screen bg-slate-950 text-white flex flex-col justify-between px-4 py-8">
+            <div className="dashboard-login min-h-screen bg-slate-950 text-white flex flex-col justify-between px-4 py-8">
                 <div className="max-w-7xl w-full mx-auto flex items-center justify-between">
                     <span className="text-xs font-semibold uppercase tracking-wider text-sky-400">
                         /dashboard • Site Content Access Only
@@ -530,6 +578,9 @@ export const ContentDashboardRoute: React.FC = () => {
                         <p className="text-xs text-slate-400 mt-1">
                             Sign in to update static text, pages, footer menus, catalog items,
                             images, videos, and site widgets.
+                        </p>
+                        <p className="text-xs text-slate-400 mt-2">
+                            Preview access only: credentials are not verified. Changes are stored in this browser, not published to a server.
                         </p>
                     </div>
 
@@ -571,7 +622,7 @@ export const ContentDashboardRoute: React.FC = () => {
     }
 
     return (
-        <div className="min-h-screen bg-slate-50 text-slate-900">
+        <div className="content-dashboard min-h-screen bg-slate-50 text-slate-900">
             <header className="bg-slate-900 text-white border-b border-slate-800 px-6 py-4 flex flex-wrap items-center justify-between gap-4">
                 <div>
                     <span className="text-xs font-semibold uppercase tracking-wider text-sky-400">
@@ -585,6 +636,11 @@ export const ContentDashboardRoute: React.FC = () => {
                         type="button"
                         onClick={() => {
                             resetToDefaults();
+                            setWelcomeHeading(WELCOME_SECTION.heading);
+                            setParaOne(WELCOME_SECTION.paragraphs[0] ?? "");
+                            setParaTwo(WELCOME_SECTION.paragraphs[1] ?? "");
+                            setMarqueeMessage(HERO_MARQUEE_MESSAGE);
+                            setMarqueeError("");
                             notifySaved("Reset all pages, footer menus, and media to defaults.");
                         }}
                         className="rounded-lg border border-slate-700 bg-slate-800 px-3 py-1.5 text-xs font-semibold text-slate-200 hover:bg-slate-700 cursor-pointer"
@@ -608,8 +664,16 @@ export const ContentDashboardRoute: React.FC = () => {
             </header>
 
             <main className="max-w-7xl mx-auto p-6 space-y-6">
-                {savedBanner && (
-                    <div className="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-xs font-semibold text-emerald-800">
+                <p className="dashboard-storage-note">
+                    Preview mode: changes are saved only in this browser and are not published to other devices.
+                </p>
+                {storageError && (
+                    <div role="alert" className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800">
+                        {storageError}
+                    </div>
+                )}
+                {savedBanner && !storageError && (
+                    <div role="status" className="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-xs font-semibold text-emerald-800">
                         {savedBanner}
                     </div>
                 )}
@@ -622,7 +686,7 @@ export const ContentDashboardRoute: React.FC = () => {
                             { id: "editorial", label: "About & Careers" },
                             { id: "catalog", label: "Services / Solutions / Industries" },
                             { id: "footer", label: "Footer Menus & Pages" },
-                            { id: "slider", label: `Hero Slider (${content.slides.length})` },
+                            { id: "slider", label: `Hero Slider & Marquee (${content.slides.length})` },
                             {
                                 id: "media",
                                 label: `Images & YouTube (${content.mediaBlocks.length})`,
@@ -985,7 +1049,10 @@ export const ContentDashboardRoute: React.FC = () => {
                                                 </div>
 
                                                 <div className="flex items-center justify-between text-xs">
-                                                    {content.footerPages[link.to] ? (
+                                                    {editableRouteOptions.some(
+                                                        (option) => option.route === link.to &&
+                                                            (option.kind !== "footer" || Boolean(content.footerPages[link.to]))
+                                                    ) ? (
                                                         <button
                                                             type="button"
                                                             onClick={() => setSelectedFooterPageKey(link.to)}
@@ -1061,7 +1128,7 @@ export const ContentDashboardRoute: React.FC = () => {
                                         Edit the content shown when a visitor clicks a footer link.
                                     </p>
                                 </div>
-                                {currentFooterPage && (
+                                {activeRouteMeta && (
                                     <Link
                                         to={selectedFooterPageKey}
                                         className="text-xs font-semibold text-sky-700 hover:underline"
@@ -1103,7 +1170,7 @@ export const ContentDashboardRoute: React.FC = () => {
 
                                 <div>
                                     <label className="block text-xs font-semibold text-slate-700 mb-1">
-                                        Page Subtitle
+                                        {activeRouteMeta?.kind === "catalog" ? "Card Summary" : "Page Subtitle"}
                                     </label>
                                     <input
                                         type="text"
@@ -1114,7 +1181,7 @@ export const ContentDashboardRoute: React.FC = () => {
                                 </div>
                             </div>
 
-                            <div>
+                            {activeRouteMeta?.kind !== "catalog" && <div>
                                 <label className="block text-xs font-semibold text-slate-700 mb-1">
                                     Section Heading
                                 </label>
@@ -1124,11 +1191,11 @@ export const ContentDashboardRoute: React.FC = () => {
                                     onChange={(e) => setFpSectionHeading(e.target.value)}
                                     className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
                                 />
-                            </div>
+                            </div>}
 
                             <div>
                                 <label className="block text-xs font-semibold text-slate-700 mb-1">
-                                    Section Paragraphs (one paragraph per line)
+                                    {activeRouteMeta?.kind === "catalog" ? "Detail Page Overview" : "Section Paragraphs (one paragraph per line)"}
                                 </label>
                                 <textarea
                                     rows={5}
@@ -1140,7 +1207,7 @@ export const ContentDashboardRoute: React.FC = () => {
 
                             <div>
                                 <label className="block text-xs font-semibold text-slate-700 mb-1">
-                                    Optional Bullet Points (one bullet per line)
+                                    {activeRouteMeta?.kind === "catalog" ? "Key Focus Areas (one per line)" : "Optional Bullet Points (one bullet per line)"}
                                 </label>
                                 <textarea
                                     rows={3}
@@ -1163,6 +1230,43 @@ export const ContentDashboardRoute: React.FC = () => {
                 {/* TAB 5: HERO SLIDER */}
                 {activeTab === "slider" && (
                     <div className="space-y-6">
+                        <form
+                            onSubmit={handleSaveMarquee}
+                            className="rounded-2xl bg-white border border-slate-200 p-6 space-y-4 shadow-2xs"
+                        >
+                            <h2 className="text-base font-bold text-slate-900">
+                                Homepage Scrolling Message
+                            </h2>
+                            <div>
+                                <label htmlFor="marquee-message" className="block text-xs font-semibold text-slate-700 mb-1">
+                                    Message
+                                </label>
+                                <input
+                                    id="marquee-message"
+                                    type="text"
+                                    value={marqueeMessage}
+                                    onChange={(e) => {
+                                        setMarqueeMessage(e.target.value);
+                                        setMarqueeError("");
+                                    }}
+                                    aria-invalid={Boolean(marqueeError)}
+                                    aria-describedby={marqueeError ? "marquee-error" : undefined}
+                                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                                />
+                            </div>
+                            {marqueeError && (
+                                <p id="marquee-error" role="alert" className="text-xs text-rose-700">
+                                    {marqueeError}
+                                </p>
+                            )}
+                            <button
+                                type="submit"
+                                className="rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-semibold px-5 py-2.5 cursor-pointer"
+                            >
+                                Save Scrolling Message
+                            </button>
+                        </form>
+
                         <form
                             onSubmit={handleCreateSlide}
                             className="rounded-2xl bg-white border border-slate-200 p-6 space-y-4 shadow-2xs"
@@ -1439,12 +1543,12 @@ export const ContentDashboardRoute: React.FC = () => {
                                 {
                                     key: "newsEnabled",
                                     title: "Update News Widget",
-                                    desc: "Toggle company announcements and press highlights.",
+                                    desc: "Reserved for company announcements; no news section is currently available.",
                                 },
                                 {
                                     key: "eventsEnabled",
                                     title: "Events Widget",
-                                    desc: "Toggle upcoming recruitment drives and webinars.",
+                                    desc: "Reserved for upcoming events; no events section is currently available.",
                                 },
                             ] as const
                         ).map((w) => {
@@ -1471,7 +1575,9 @@ export const ContentDashboardRoute: React.FC = () => {
                                             : "bg-slate-200 text-slate-700"
                                             }`}
                                     >
-                                        {enabled ? "Visible on Site" : "Hidden"}
+                                        {w.key === "testimonialsEnabled"
+                                            ? enabled ? "Visible on Site" : "Hidden"
+                                            : enabled ? "Enabled (not displayed)" : "Disabled"}
                                     </button>
                                 </div>
                             );
