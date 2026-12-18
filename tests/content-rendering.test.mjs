@@ -135,7 +135,8 @@ test("careers pages use supplied banners and keep headings in content", () => {
     assert.ok(jobs.includes("PrimaSubpages/careers/jobPostings.png"));
     assert.match(jobs, /Job Postings/);
     assertHeadingBelowBanner(jobs);
-    assert.match(lca, /page-banner[^"]*"[^>]*SubPages\/LCA\.jpg/);
+    assert.match(lca, /src="\/SubPages\/LCA\.jpg"/);
+    assert.match(lca, /class="page-banner__image"/);
     assert.match(lca, /Labor Condition Application Information/);
 });
 
