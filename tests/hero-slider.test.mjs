@@ -9,12 +9,15 @@ let server;
 let HeroSlider;
 let slides;
 let marqueeMessage;
+let resolveHeroSlides;
 const originalWindow = globalThis.window;
 
 before(async () => {
     server = await createServer({ server: { middlewareMode: true, hmr: false, ws: false }, appType: "custom" });
     ({ HeroSlider } = await server.ssrLoadModule("/src/components/HeroSlider.tsx"));
-    const { HERO_SLIDES, HERO_MARQUEE_MESSAGE } = await server.ssrLoadModule("/src/data/homeData.ts");
+    const homeData = await server.ssrLoadModule("/src/data/homeData.ts");
+    const { HERO_SLIDES, HERO_MARQUEE_MESSAGE } = homeData;
+    resolveHeroSlides = homeData.resolveHeroSlides;
     slides = HERO_SLIDES.slice(0, 2);
     marqueeMessage = HERO_MARQUEE_MESSAGE;
 });
@@ -59,4 +62,18 @@ test("carousel includes a pausable services message without repeating it to assi
     assert.match(html, /IT Consulting &amp; Staffing/);
     assert.match(html, /hero-marquee__message hero-marquee__copy" aria-hidden="true"/);
     assert.match(html, /aria-label="Pause scrolling message"><svg aria-hidden="true"[^>]*><rect[^>]*><\/rect><rect[^>]*><\/rect><\/svg><\/button>/);
+});
+
+test("uploaded slide images override existing URLs without losing the fallback", () => {
+    const original = slides[0];
+    const resolved = resolveHeroSlides([
+        original,
+        { ...original, imageUpload: "/uploads/replacement.jpg" },
+        { ...original, imageUpload: "" },
+    ]);
+
+    assert.equal(resolved[0].imageUrl, original.imageUrl);
+    assert.equal(resolved[1].imageUrl, "/uploads/replacement.jpg");
+    assert.equal(resolved[2].imageUrl, original.imageUrl);
+    assert.match(render([resolved[1]], false), /\/uploads\/replacement\.jpg/);
 });

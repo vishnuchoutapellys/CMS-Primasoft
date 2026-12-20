@@ -21,6 +21,11 @@ Repository owner setup:
    is a Git commit. The site's existing deployment provider should publish the
    resulting commit when its normal branch build completes.
 
+For a hero slide, leave **Existing image URL** unchanged to keep the current
+image. To replace it, choose **Replacement slide image** and upload an image;
+that upload takes precedence. Remove the replacement to return to the existing
+URL. Uploads are stored in `public/uploads` and served from `/uploads`.
+
 This repository had no checked-in GitHub Actions or hosting configuration, so
 the owner must confirm the existing external host is connected to the `main`
 branch. No hosting provider was changed here.

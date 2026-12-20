@@ -36,7 +36,12 @@ content:
             type: string
             readonly: true
           - name: imageUrl
-            label: Slide image
+            label: Existing image URL
+            description: Used when no replacement image is uploaded.
+            type: string
+          - name: imageUpload
+            label: Replacement slide image
+            description: Optional. Upload an image to replace the existing image URL.
             type: image
           - name: alt
             label: Image description
