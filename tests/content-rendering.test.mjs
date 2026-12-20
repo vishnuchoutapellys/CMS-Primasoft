@@ -18,7 +18,6 @@ let TestimonialsSection;
 let Navbar;
 let Footer;
 let LoginPage;
-let savedContent;
 const originalWindow = globalThis.window;
 
 before(async () => {
@@ -33,29 +32,7 @@ before(async () => {
     ({ Navbar } = await server.ssrLoadModule("/src/components/Navbar.tsx"));
     ({ Footer } = await server.ssrLoadModule("/src/components/Footer.tsx"));
     ({ LoginPage } = await server.ssrLoadModule("/src/pages/LoginPage.tsx"));
-    const { CATALOG_ENTRIES } = await server.ssrLoadModule("/src/data/catalogData.ts");
-    const { EDITORIAL_PAGES } = await server.ssrLoadModule("/src/data/pagesData.ts");
-
-    savedContent = {
-        catalogEntries: CATALOG_ENTRIES.map((entry) => entry.slug === "consulting"
-            ? { ...entry, title: "Saved consulting title", summary: "Saved card summary", overview: "Saved detail overview" }
-            : entry),
-        editorialPages: {
-            "/about/company-profile": {
-                ...EDITORIAL_PAGES["/about/company-profile"],
-                title: "Saved company title",
-            },
-        },
-        contactInfo: {
-            companyName: "Saved company name",
-            phone: "555-0101",
-            email: "saved@example.test",
-            copyright: "Saved copyright",
-        },
-    };
-    globalThis.window = {
-        localStorage: { getItem: () => JSON.stringify(savedContent) },
-    };
+    globalThis.window = {};
 });
 
 after(async () => {
@@ -84,7 +61,7 @@ function assertHeadingBelowBanner(markup) {
     assert.doesNotMatch(markup.slice(bannerStart, bannerEnd), /<h1|linear-gradient/);
 }
 
-test("saved catalog changes appear on the home, catalog and detail pages", () => {
+test("committed catalog JSON appears on the home, catalog and detail pages", () => {
     const home = render("/", "/", React.createElement(HomePage));
     const catalog = render("/services", "/services", React.createElement(CatalogPage, {
         category: "services", title: "Services", subtitle: "", basePath: "/services",
@@ -93,23 +70,17 @@ test("saved catalog changes appear on the home, catalog and detail pages", () =>
         category: "services", backPath: "/services",
     }));
 
-    assert.match(home, /Saved consulting title/);
+    assert.match(home, /Consulting/);
     assert.match(home, /IT Consulting &amp; Staffing/);
-    assert.match(catalog, /Saved consulting title/);
-    assert.match(catalog, /Saved card summary/);
-    assert.match(detail, /Saved consulting title/);
-    assert.match(detail, /Saved detail overview/);
+    assert.match(catalog, /Consulting/);
+    assert.match(catalog, /Transforming technology infrastructure/);
+    assert.match(detail, /Consulting/);
+    assert.match(detail, /The e-World has created innumerable opportunities/);
 });
 
-test("saved marquee text appears on the homepage", () => {
-    savedContent.marqueeMessage = "A custom client announcement";
-    try {
-        const home = render("/", "/", React.createElement(HomePage));
-        assert.match(home, /A custom client announcement/);
-        assert.doesNotMatch(home, /IT Consulting &amp; Staffing/);
-    } finally {
-        delete savedContent.marqueeMessage;
-    }
+test("committed home JSON supplies the marquee text", () => {
+    const home = render("/", "/", React.createElement(HomePage));
+    assert.match(home, /IT Consulting &amp; Staffing/);
 });
 
 test("about pages use SubPages banners and keep headings in content", () => {
@@ -120,7 +91,7 @@ test("about pages use SubPages banners and keep headings in content", () => {
     const culture = render("/about/culture", "/about/culture",
         React.createElement(EditorialPage, { routeKey: "/about/culture" }));
     assert.ok(profile.includes("SubPages/Cprofile.png"));
-    assert.match(profile, /Saved company title/);
+    assert.match(profile, /Company Profile/);
     assertHeadingBelowBanner(profile);
     assert.ok(mission.includes("SubPages/mission.png"));
     assert.ok(culture.includes("SubPages/culture.png"));
@@ -159,7 +130,7 @@ test("main catalog pages and contact keep headings below their banners", () => {
 
     const contact = render("/contact", "/contact", React.createElement(ContactPage));
     assert.ok(contact.includes("SubPages/Contact Us.jpg"));
-    assert.match(contact, /Reach out to Saved company name/);
+    assert.match(contact, /Reach out to PrimaSoft Inc/);
     assert.match(contact, /Submit Inquiry/);
     assertHeadingBelowBanner(contact);
 });
@@ -259,16 +230,16 @@ test("homepage shows all supplied client logos once to assistive technology", ()
     assert.match(everify, /src="\/everify\.gif" alt="E-Verify" width="240" height="150"/);
 });
 
-test("saved editorial and contact changes appear on public pages", () => {
+test("committed editorial and contact JSON appear on public pages", () => {
     const editorial = render("/about/company-profile", "/about/company-profile",
         React.createElement(EditorialPage, { routeKey: "/about/company-profile" }));
     const contact = render("/contact", "/contact", React.createElement(ContactPage));
 
-    assert.match(editorial, /Saved company title/);
-    assert.match(contact, /Saved company name/);
-    assert.match(contact, /555-0101/);
-    assert.match(contact, /saved@example\.test/);
-    assert.match(contact, /Saved copyright/);
+    assert.match(editorial, /Company Profile/);
+    assert.match(contact, /PrimaSoft Inc/);
+    assert.match(contact, /281-940-2800/);
+    assert.match(contact, /info@primasoftus\.com/);
+    assert.match(contact, /© 2013 PrimaSoftUS/);
 });
 
 test("testimonials show audience headings without numbered controls", () => {
@@ -296,11 +267,11 @@ test("mobile navigation exposes collapsed menu and submenu controls", () => {
     assert.match(markup, /href="\/dashboard"[^>]*>Dashboard<\/a>/);
 });
 
-test("footer preserves saved copyright and links alongside developer credit", () => {
+test("footer preserves committed copyright and links alongside developer credit", () => {
     const markup = render("/", "/", React.createElement(Footer));
 
     assert.match(markup, /<img[^>]*src="\/pslogo\.png"[^>]*alt="PrimaSoft"/);
-    assert.match(markup, /Saved copyright/);
+    assert.match(markup, /© 2013 PrimaSoftUS/);
     assert.match(markup, /href="\/privacy-policy"/);
     assert.match(markup, /href="\/terms-of-use"/);
     assert.match(markup, /href="https:\/\/www\.vrcoders\.in\/"[^>]*>VRCoders<\/a>/);

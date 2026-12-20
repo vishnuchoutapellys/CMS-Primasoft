@@ -1,0 +1,217 @@
+{
+  "menus": [
+    {
+      "id": "footer-services",
+      "heading": "SERVICES",
+      "links": [
+        {
+          "id": "fs-1",
+          "label": "App Development",
+          "to": "/services/application-development"
+        },
+        {
+          "id": "fs-2",
+          "label": "Intelligence",
+          "to": "/services/business-intelligence"
+        },
+        {
+          "id": "fs-3",
+          "label": "Prod Development",
+          "to": "/services/product-development"
+        },
+        {
+          "id": "fs-4",
+          "label": "Corp Training",
+          "to": "/services/corporate-training"
+        },
+        {
+          "id": "fs-5",
+          "label": "Testing Services",
+          "to": "/services/testing-services"
+        },
+        {
+          "id": "fs-6",
+          "label": "Consulting",
+          "to": "/services/consulting"
+        },
+        {
+          "id": "fs-7",
+          "label": "Data Warehousing",
+          "to": "/services/data-warehousing"
+        },
+        {
+          "id": "fs-8",
+          "label": "Staffing",
+          "to": "/services/staffing"
+        },
+        {
+          "id": "fs-9",
+          "label": "Mobile Services",
+          "to": "/services/mobile-services"
+        }
+      ]
+    },
+    {
+      "id": "footer-solutions",
+      "heading": "SOLUTIONS",
+      "links": [
+        {
+          "id": "fsol-1",
+          "label": "ERP Solutions",
+          "to": "/solutions/erp-solutions"
+        },
+        {
+          "id": "fsol-2",
+          "label": "Microsoft Practice",
+          "to": "/solutions/microsoft-practice"
+        },
+        {
+          "id": "fsol-3",
+          "label": "Cloud Solutions",
+          "to": "/solutions/cloud-solutions"
+        },
+        {
+          "id": "fsol-4",
+          "label": "Portals",
+          "to": "/solutions/portals-and-collaboration"
+        },
+        {
+          "id": "fsol-5",
+          "label": "Big Data",
+          "to": "/solutions/big-data-hadoop"
+        },
+        {
+          "id": "fsol-6",
+          "label": "CMS",
+          "to": "/solutions/content-management"
+        },
+        {
+          "id": "fsol-7",
+          "label": "V C Management",
+          "to": "/solutions/value-chain-management"
+        },
+        {
+          "id": "fsol-8",
+          "label": "CRM",
+          "to": "/solutions/customer-relationship-management"
+        }
+      ]
+    },
+    {
+      "id": "footer-industries",
+      "heading": "INDUSTRIES",
+      "links": [
+        {
+          "id": "find-1",
+          "label": "Banking & Financial",
+          "to": "/industries/banking-financial-services"
+        },
+        {
+          "id": "find-2",
+          "label": "Services",
+          "to": "/industries/banking-financial-services"
+        },
+        {
+          "id": "find-3",
+          "label": "Health Care",
+          "to": "/industries/health-care"
+        },
+        {
+          "id": "find-4",
+          "label": "Insurance",
+          "to": "/industries/insurance"
+        },
+        {
+          "id": "find-5",
+          "label": "Media",
+          "to": "/industries/media"
+        },
+        {
+          "id": "find-6",
+          "label": "Pharmaceutical",
+          "to": "/industries/pharmaceutical-life-sciences"
+        },
+        {
+          "id": "find-7",
+          "label": "Retail",
+          "to": "/industries/retail"
+        },
+        {
+          "id": "find-8",
+          "label": "Technology",
+          "to": "/industries/technology"
+        },
+        {
+          "id": "find-9",
+          "label": "Public Sector",
+          "to": "/industries/public-sector"
+        },
+        {
+          "id": "find-10",
+          "label": "Manufacturing",
+          "to": "/industries/manufacturing"
+        },
+        {
+          "id": "find-11",
+          "label": "Government",
+          "to": "/industries/government"
+        },
+        {
+          "id": "find-12",
+          "label": "Telecom",
+          "to": "/industries/telecom"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "slug": "privacy-policy",
+      "title": "Privacy Policy",
+      "subtitle": "How PrimaSoft Inc collects, uses, and safeguards visitor and applicant information.",
+      "menuGroup": "About Us",
+      "sections": [
+        {
+          "heading": "Information Collection & Use",
+          "paragraphs": [
+            "PRIMASOFT Inc respects your privacy and is committed to protecting personal information submitted through our website, career portals, and client inquiry forms.",
+            "Information shared with PRIMASOFT Inc is used solely to respond to business inquiries, evaluate employment applications, and deliver consulting and staffing services."
+          ],
+          "bullets": [
+            "We do not sell or rent personal contact details to third parties.",
+            "Resume and candidate submissions are handled confidentially by our recruiting team."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "terms-of-use",
+      "title": "Terms of Use",
+      "subtitle": "Terms governing access to primasoftus.com and its published materials.",
+      "menuGroup": "About Us",
+      "sections": [
+        {
+          "heading": "Website Content & Intellectual Property",
+          "paragraphs": [
+            "All text, service descriptions, trademarks, and materials published on primasoftus.com are the property of PRIMASOFT Inc unless otherwise noted.",
+            "Visitors may view and download materials strictly for informational and non-commercial evaluation purposes."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "equal-opportunity",
+      "title": "Equal Opportunity Employer",
+      "subtitle": "Commitment to fair employment and workplace inclusion at PrimaSoft Inc.",
+      "menuGroup": "Careers",
+      "sections": [
+        {
+          "heading": "Non-Discrimination Policy",
+          "paragraphs": [
+            "PRIMASOFT Inc is an Equal Opportunity Employer. Employment decisions are based on merit, qualifications, and business needs without regard to race, color, religion, gender, national origin, age, disability, or veteran status."
+          ]
+        }
+      ]
+    }
+  ]
+}

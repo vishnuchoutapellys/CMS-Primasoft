@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useEffect, useState } from "react";
+import React, { createContext, useContext, useState } from "react";
 import {
     CONTACT_INFO,
     HERO_MARQUEE_MESSAGE,
@@ -8,6 +8,8 @@ import {
 } from "../data/homeData";
 import { CATALOG_ENTRIES, LEGACY_CATALOG_ROUTES } from "../data/catalogData";
 import { EDITORIAL_PAGES } from "../data/pagesData";
+import footerContent from "../data/content/footer.json";
+import siteSettings from "../data/content/site-settings.json";
 import type {
     CatalogEntry,
     ContactInfo,
@@ -91,124 +93,20 @@ interface SiteContentContextValue {
     resetToDefaults: () => void;
 }
 
-const CONTENT_STORAGE_KEY = "primasoft_live_site_content_v3";
-
-const DEFAULT_FOOTER_MENUS: FooterMenuGroup[] = [
-    {
-        id: "footer-services",
-        heading: "SERVICES",
-        links: [
-            { id: "fs-1", label: "App Development", to: "/services/application-development" },
-            { id: "fs-2", label: "Intelligence", to: "/services/business-intelligence" },
-            { id: "fs-3", label: "Prod Development", to: "/services/product-development" },
-            { id: "fs-4", label: "Corp Training", to: "/services/corporate-training" },
-            { id: "fs-5", label: "Testing Services", to: "/services/testing-services" },
-            { id: "fs-6", label: "Consulting", to: "/services/consulting" },
-            { id: "fs-7", label: "Data Warehousing", to: "/services/data-warehousing" },
-            { id: "fs-8", label: "Staffing", to: "/services/staffing" },
-            { id: "fs-9", label: "Mobile Services", to: "/services/mobile-services" },
-        ],
-    },
-    {
-        id: "footer-solutions",
-        heading: "SOLUTIONS",
-        links: [
-            { id: "fsol-1", label: "ERP Solutions", to: "/solutions/erp-solutions" },
-            { id: "fsol-2", label: "Microsoft Practice", to: "/solutions/microsoft-practice" },
-            { id: "fsol-3", label: "Cloud Solutions", to: "/solutions/cloud-solutions" },
-            { id: "fsol-4", label: "Portals", to: "/solutions/portals-and-collaboration" },
-            { id: "fsol-5", label: "Big Data", to: "/solutions/big-data-hadoop" },
-            { id: "fsol-6", label: "CMS", to: "/solutions/content-management" },
-            { id: "fsol-7", label: "V C Management", to: "/solutions/value-chain-management" },
-            { id: "fsol-8", label: "CRM", to: "/solutions/customer-relationship-management" },
-        ],
-    },
-    {
-        id: "footer-industries",
-        heading: "INDUSTRIES",
-        links: [
-            { id: "find-1", label: "Banking & Financial", to: "/industries/banking-financial-services" },
-            { id: "find-2", label: "Services", to: "/industries/banking-financial-services" },
-            { id: "find-3", label: "Health Care", to: "/industries/health-care" },
-            { id: "find-4", label: "Insurance", to: "/industries/insurance" },
-            { id: "find-5", label: "Media", to: "/industries/media" },
-            { id: "find-6", label: "Pharmaceutical", to: "/industries/pharmaceutical-life-sciences" },
-            { id: "find-7", label: "Retail", to: "/industries/retail" },
-            { id: "find-8", label: "Technology", to: "/industries/technology" },
-            { id: "find-9", label: "Public Sector", to: "/industries/public-sector" },
-            { id: "find-10", label: "Manufacturing", to: "/industries/manufacturing" },
-            { id: "find-11", label: "Government", to: "/industries/government" },
-            { id: "find-12", label: "Telecom", to: "/industries/telecom" },
-        ],
-    },
-];
-const DEFAULT_FOOTER_PAGES: Record<string, PageRecord> = {
-    "/privacy-policy": {
-        slug: "privacy-policy",
-        title: "Privacy Policy",
-        subtitle: "How PrimaSoft Inc collects, uses, and safeguards visitor and applicant information.",
-        menuGroup: "About Us",
-        sections: [
-            {
-                heading: "Information Collection & Use",
-                paragraphs: [
-                    "PRIMASOFT Inc respects your privacy and is committed to protecting personal information submitted through our website, career portals, and client inquiry forms.",
-                    "Information shared with PRIMASOFT Inc is used solely to respond to business inquiries, evaluate employment applications, and deliver consulting and staffing services.",
-                ],
-                bullets: [
-                    "We do not sell or rent personal contact details to third parties.",
-                    "Resume and candidate submissions are handled confidentially by our recruiting team.",
-                ],
-            },
-        ],
-    },
-    "/terms-of-use": {
-        slug: "terms-of-use",
-        title: "Terms of Use",
-        subtitle: "Terms governing access to primasoftus.com and its published materials.",
-        menuGroup: "About Us",
-        sections: [
-            {
-                heading: "Website Content & Intellectual Property",
-                paragraphs: [
-                    "All text, service descriptions, trademarks, and materials published on primasoftus.com are the property of PRIMASOFT Inc unless otherwise noted.",
-                    "Visitors may view and download materials strictly for informational and non-commercial evaluation purposes.",
-                ],
-            },
-        ],
-    },
-    "/equal-opportunity": {
-        slug: "equal-opportunity",
-        title: "Equal Opportunity Employer",
-        subtitle: "Commitment to fair employment and workplace inclusion at PrimaSoft Inc.",
-        menuGroup: "Careers",
-        sections: [
-            {
-                heading: "Non-Discrimination Policy",
-                paragraphs: [
-                    "PRIMASOFT Inc is an Equal Opportunity Employer. Employment decisions are based on merit, qualifications, and business needs without regard to race, color, religion, gender, national origin, age, disability, or veteran status.",
-                ],
-            },
-        ],
-    },
-};
-
 const DEFAULT_CONTENT: SiteContentState = {
     welcome: { ...WELCOME_SECTION },
     slides: HERO_SLIDES,
     marqueeMessage: HERO_MARQUEE_MESSAGE,
-    mediaBlocks: [],
-    widgets: {
-        testimonialsEnabled: true,
-        newsEnabled: true,
-        eventsEnabled: false,
-    },
+    mediaBlocks: siteSettings.mediaBlocks,
+    widgets: siteSettings.widgets,
     testimonials: TESTIMONIALS_LIST,
     editorialPages: EDITORIAL_PAGES,
     catalogEntries: CATALOG_ENTRIES,
     contactInfo: CONTACT_INFO,
-    footerMenus: DEFAULT_FOOTER_MENUS,
-    footerPages: DEFAULT_FOOTER_PAGES,
+    footerMenus: footerContent.menus as FooterMenuGroup[],
+    footerPages: Object.fromEntries(
+        footerContent.pages.map((page) => [page.slug.startsWith("/") ? page.slug : `/${page.slug}`, page])
+    ) as Record<string, PageRecord>,
 };
 
 const SiteContentContext = createContext<SiteContentContextValue | undefined>(
@@ -222,43 +120,7 @@ function normalizeRoutePath(rawTo: string): string {
 }
 
 function loadInitialContent(): { content: SiteContentState; error: string | null } {
-    try {
-        const saved = window.localStorage.getItem(CONTENT_STORAGE_KEY);
-        if (!saved) return { content: DEFAULT_CONTENT, error: null };
-        const parsed = JSON.parse(saved) as Partial<SiteContentState>;
-        return {
-            content: {
-                ...DEFAULT_CONTENT,
-                ...parsed,
-                editorialPages: {
-                    ...DEFAULT_CONTENT.editorialPages,
-                    ...(parsed.editorialPages ?? {}),
-                },
-                catalogEntries:
-                    parsed.catalogEntries && parsed.catalogEntries.length > 0
-                        ? parsed.catalogEntries
-                        : DEFAULT_CONTENT.catalogEntries,
-                contactInfo: {
-                    ...DEFAULT_CONTENT.contactInfo,
-                    ...(parsed.contactInfo ?? {}),
-                },
-                footerMenus:
-                    parsed.footerMenus && parsed.footerMenus.length > 0
-                        ? parsed.footerMenus
-                        : DEFAULT_CONTENT.footerMenus,
-                footerPages: {
-                    ...DEFAULT_CONTENT.footerPages,
-                    ...(parsed.footerPages ?? {}),
-                },
-            },
-            error: null,
-        };
-    } catch {
-        return {
-            content: DEFAULT_CONTENT,
-            error: "Saved content could not be read. Changes will not be saved until storage is accessible or you reset to defaults.",
-        };
-    }
+    return { content: DEFAULT_CONTENT, error: null };
 }
 
 export const SiteContentProvider: React.FC<{ children: React.ReactNode }> = ({
@@ -266,20 +128,7 @@ export const SiteContentProvider: React.FC<{ children: React.ReactNode }> = ({
 }) => {
     const [initialContent] = useState(loadInitialContent);
     const [content, setContent] = useState<SiteContentState>(initialContent.content);
-    const [storageError, setStorageError] = useState<string | null>(initialContent.error);
-    const [canPersist, setCanPersist] = useState(!initialContent.error);
-
-    useEffect(() => {
-        if (!canPersist) return;
-        try {
-            window.localStorage.setItem(CONTENT_STORAGE_KEY, JSON.stringify(content));
-            // Report the result of synchronizing with browser storage.
-            // eslint-disable-next-line react-hooks/set-state-in-effect
-            setStorageError(null);
-        } catch {
-            setStorageError("Changes could not be saved in this browser. Check storage permissions or available space.");
-        }
-    }, [content, canPersist]);
+    const [storageError] = useState<string | null>(initialContent.error);
 
     const updateWelcome = (heading: string, paragraphs: string[]) => {
         setContent((prev) => ({
@@ -545,7 +394,6 @@ export const SiteContentProvider: React.FC<{ children: React.ReactNode }> = ({
 
     const resetToDefaults = () => {
         setContent(DEFAULT_CONTENT);
-        setCanPersist(true);
     };
 
     return (
@@ -577,6 +425,8 @@ export const SiteContentProvider: React.FC<{ children: React.ReactNode }> = ({
     );
 };
 
+// This module intentionally exports the context hook alongside its provider.
+// eslint-disable-next-line react-refresh/only-export-components
 export function useSiteContent(): SiteContentContextValue {
     const ctx = useContext(SiteContentContext);
     if (!ctx) {

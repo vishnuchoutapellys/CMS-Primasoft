@@ -1,0 +1,295 @@
+media:
+  input: public/uploads
+  output: /uploads
+
+content:
+  - name: home-content
+    label: Home page content
+    type: file
+    path: src/data/content/home.json
+    format: json
+    fields:
+      - name: welcome
+        label: Welcome section
+        type: object
+        fields:
+          - name: heading
+            label: Heading
+            type: string
+          - name: paragraphs
+            label: Paragraphs
+            type: text
+            list: true
+          - name: ctaLabel
+            label: Button label
+            type: string
+          - name: ctaTo
+            label: Button route
+            type: string
+      - name: slides
+        label: Hero slides
+        type: object
+        list: true
+        fields:
+          - name: id
+            label: Stable ID
+            type: string
+            readonly: true
+          - name: imageUrl
+            label: Slide image
+            type: image
+          - name: alt
+            label: Image description
+            type: string
+          - name: badge
+            label: Slide number
+            type: string
+          - name: headline
+            label: Headline
+            type: string
+          - name: caption
+            label: Caption
+            type: text
+          - name: ctaLabel
+            label: Button label
+            type: string
+          - name: ctaTo
+            label: Button route
+            type: string
+      - name: marqueeMessage
+        label: Scrolling announcement
+        type: text
+      - name: testimonials
+        label: Testimonials
+        type: object
+        list: true
+        fields:
+          - name: id
+            label: Stable ID
+            type: string
+            readonly: true
+          - name: quote
+            label: Quote
+            type: text
+          - name: audience
+            label: Audience
+            type: string
+      - name: contactInfo
+        label: Contact details
+        type: object
+        fields:
+          - name: companyName
+            label: Company name
+            type: string
+          - name: addressLines
+            label: Address lines
+            type: string
+            list: true
+          - name: phone
+            label: Phone
+            type: string
+          - name: fax
+            label: Fax
+            type: string
+          - name: email
+            label: Email
+            type: string
+          - name: copyright
+            label: Copyright text
+            type: string
+
+  - name: catalog-content
+    label: Services, Solutions & Industries
+    type: file
+    path: src/data/content/catalog.json
+    format: json
+    fields:
+      - name: entries
+        label: Catalog entries
+        type: object
+        list: true
+        fields:
+          - name: slug
+            label: URL slug
+            type: string
+            readonly: true
+          - name: category
+            label: Section
+            type: select
+            options:
+              values: [services, solutions, industries]
+          - name: title
+            label: Page title
+            type: string
+          - name: shortLabel
+            label: Short card label
+            type: string
+          - name: summary
+            label: Card summary
+            type: text
+          - name: overview
+            label: Detail page overview
+            type: rich-text
+          - name: highlights
+            label: Key highlights
+            type: text
+            list: true
+          - name: rolesOrFocus
+            label: Roles or focus areas
+            type: string
+            list: true
+
+  - name: editorial-content
+    label: Editorial & careers pages
+    type: file
+    path: src/data/content/editorial-pages.json
+    format: json
+    fields:
+      - name: pages
+        label: Pages
+        type: object
+        list: true
+        fields:
+          - name: slug
+            label: Route
+            type: string
+            readonly: true
+          - name: title
+            label: Page title
+            type: string
+          - name: subtitle
+            label: Subtitle
+            type: text
+          - name: menuGroup
+            label: Navigation group
+            type: select
+            options:
+              values: [About Us, Services, Solutions, Industries, Careers, Contact Us]
+          - name: sections
+            label: Content sections
+            type: object
+            list: true
+            fields:
+              - name: heading
+                label: Section heading
+                type: string
+              - name: paragraphs
+                label: Paragraphs
+                type: rich-text
+                list: true
+              - name: bullets
+                label: Optional bullet points
+                type: string
+                list: true
+
+  - name: footer-content
+    label: Footer menus & pages
+    type: file
+    path: src/data/content/footer.json
+    format: json
+    fields:
+      - name: menus
+        label: Footer menu groups
+        type: object
+        list: true
+        fields:
+          - name: id
+            label: Stable ID
+            type: string
+            readonly: true
+          - name: heading
+            label: Menu heading
+            type: string
+          - name: links
+            label: Menu links
+            type: object
+            list: true
+            fields:
+              - name: id
+                label: Stable ID
+                type: string
+                readonly: true
+              - name: label
+                label: Link label
+                type: string
+              - name: to
+                label: Link route
+                type: string
+      - name: pages
+        label: Footer pages
+        type: object
+        list: true
+        fields:
+          - name: slug
+            label: Route
+            type: string
+          - name: title
+            label: Page title
+            type: string
+          - name: subtitle
+            label: Subtitle
+            type: text
+          - name: menuGroup
+            label: Navigation group
+            type: select
+            options:
+              values: [About Us, Services, Solutions, Industries, Careers, Contact Us]
+          - name: sections
+            label: Content sections
+            type: object
+            list: true
+            fields:
+              - name: heading
+                label: Section heading
+                type: string
+              - name: paragraphs
+                label: Paragraphs
+                type: rich-text
+                list: true
+              - name: bullets
+                label: Optional bullet points
+                type: string
+                list: true
+
+  - name: site-settings
+    label: Media blocks & widgets
+    type: file
+    path: src/data/content/site-settings.json
+    format: json
+    fields:
+      - name: mediaBlocks
+        label: Media blocks
+        type: object
+        list: true
+        fields:
+          - name: id
+            label: Stable ID
+            type: string
+            readonly: true
+          - name: type
+            label: Media type
+            type: select
+            options:
+              values: [image, youtube]
+          - name: title
+            label: Title
+            type: string
+          - name: url
+            label: Media URL
+            type: string
+          - name: youtubeId
+            label: YouTube video ID
+            type: string
+      - name: widgets
+        label: Widget visibility
+        type: object
+        fields:
+          - name: testimonialsEnabled
+            label: Show testimonials
+            type: boolean
+          - name: newsEnabled
+            label: Show news widget
+            type: boolean
+          - name: eventsEnabled
+            label: Show events widget
+            type: boolean

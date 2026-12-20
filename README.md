@@ -1,14 +1,40 @@
 # React + TypeScript + Vite
 
-## Content dashboard
+## Content editing with Pages CMS
 
-The `/dashboard` is a frontend preview: its login does not verify credentials,
-and content changes are saved in the current browser's local storage only. They
-are not published to a server or shared with other browsers or devices. Reopen
-or refresh the public site in the same browser to see saved changes. Clearing
-browser storage removes them. Production publishing and authentication require
-a backend. The homepage scrolling message can be edited in the Hero Slider &
-Marquee section of the dashboard.
+The deployed `/dashboard` redirects to the Pages CMS project for this repository:
+<https://app.pagescms.org/github/vishnuchoutapellys/CMS-Primasoft>. Pages CMS is
+the free hosted Git-backed editor. It edits the committed JSON files under
+`src/data/content/`, commits changes to GitHub, and the existing hosting
+integration can rebuild the Vite site from those commits.
+
+Repository owner setup:
+
+1. Sign in at <https://app.pagescms.org> with GitHub.
+2. Install the Pages CMS GitHub App for the account that owns
+   `vishnuchoutapellys/CMS-Primasoft`, then open that repository.
+3. Review `.pages.yml` and make the first test edit. Do not enable billing.
+4. In the Pages CMS project, open **Collaborators → Invite collaborator** and
+   enter the client's email address. The client does not need a GitHub account;
+   they must sign in using the invited email address.
+5. The client edits the labeled content fields and chooses **Save**. Each save
+   is a Git commit. The site's existing deployment provider should publish the
+   resulting commit when its normal branch build completes.
+
+This repository had no checked-in GitHub Actions or hosting configuration, so
+the owner must confirm the existing external host is connected to the `main`
+branch. No hosting provider was changed here.
+
+### Preserving old local preview edits
+
+Before deploying this migration, export any valuable old preview changes from
+the browser that used the old dashboard: open browser developer tools on the
+site, run
+`copy(localStorage.getItem("primasoft_live_site_content_v3"))` in the Console,
+and save the copied JSON privately. Compare it with the committed files under
+`src/data/content/`, then apply any desired values through Pages CMS (or ask a
+repository manager to merge them). The old localStorage editor is no longer a
+publishing path and is not read by the deployed app.
 
 Run the regression tests with
 `node --test tests/content-rendering.test.mjs tests/hero-slider.test.mjs`.
