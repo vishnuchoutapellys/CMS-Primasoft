@@ -1,3 +1,4 @@
+import websiteText from "../data/content/website-text.json";
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { PrimaSoftBrandMark } from "../components/PrimaSoftBrandMark";
@@ -12,11 +13,11 @@ export const LoginPage: React.FC = () => {
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
         if (!username.trim() || !password.trim()) {
-            setStatusMessage("Please enter both Username and Password.");
+            setStatusMessage(websiteText.login.missingCredentials);
             return;
         }
         setStatusMessage(
-            `Login request captured for "${username.trim()}" (frontend preview ready for auth/dashboard wiring).`
+            websiteText.login.previewMessage.replace("{username}", username.trim())
         );
     };
 
@@ -31,13 +32,13 @@ export const LoginPage: React.FC = () => {
         >
             <div className="max-w-7xl w-full mx-auto flex items-center justify-between">
                 <span className="text-xs font-semibold uppercase tracking-wider text-sky-400">
-                    PRIMASOFT • Client & Admin Access
+                    {websiteText.login.eyebrow}
                 </span>
                 <Link
                     to="/"
                     className="text-xs font-semibold text-slate-300 hover:text-sky-400 transition"
                 >
-                    ← Back to Website
+                    {websiteText.login.backLink}
                 </Link>
             </div>
 
@@ -48,7 +49,7 @@ export const LoginPage: React.FC = () => {
                     </div>
 
                     <h1 className="mt-6 text-center text-xl font-bold text-white tracking-wide">
-                        LogIn
+                        {websiteText.login.heading}
                     </h1>
 
                     {statusMessage && (
@@ -60,12 +61,12 @@ export const LoginPage: React.FC = () => {
                     <form onSubmit={handleSubmit} className="mt-5 space-y-4">
                         <div>
                             <label htmlFor="login-username" className="sr-only">
-                                Username
+                                {websiteText.login.usernameLabel}
                             </label>
                             <input
                                 id="login-username"
                                 type="text"
-                                placeholder="Enter Username"
+                                placeholder={websiteText.login.usernamePlaceholder}
                                 value={username}
                                 onChange={(e) => setUsername(e.target.value)}
                                 className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white placeholder:text-slate-400 focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/30"
@@ -74,12 +75,12 @@ export const LoginPage: React.FC = () => {
 
                         <div>
                             <label htmlFor="login-password" className="sr-only">
-                                Password
+                                {websiteText.login.passwordLabel}
                             </label>
                             <input
                                 id="login-password"
                                 type="password"
-                                placeholder="Enter Password"
+                                placeholder={websiteText.login.passwordPlaceholder}
                                 value={password}
                                 onChange={(e) => setPassword(e.target.value)}
                                 className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white placeholder:text-slate-400 focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/30"
@@ -91,7 +92,7 @@ export const LoginPage: React.FC = () => {
                                 type="submit"
                                 className="w-full sm:w-auto rounded-lg bg-cyan-600 hover:bg-cyan-500 active:bg-cyan-700 text-white text-sm font-semibold px-6 py-2.5 shadow-sm transition cursor-pointer"
                             >
-                                LogIn
+                                {websiteText.login.submitLabel}
                             </button>
                         </div>
                     </form>

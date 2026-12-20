@@ -1,3 +1,4 @@
+import websiteText from "../data/content/website-text.json";
 import React from "react";
 import { Link } from "react-router-dom";
 import type { CatalogEntry } from "../types/site";
@@ -45,7 +46,7 @@ export const CatalogHubTemplate: React.FC<CatalogHubTemplateProps> = ({
                             to={`${basePath}/${item.slug}`}
                             className="mt-4 inline-block text-sm font-semibold text-sky-700 hover:underline"
                         >
-                            more..
+                            {websiteText.catalog.moreLink}
                         </Link>
                     </div>
                 ))}

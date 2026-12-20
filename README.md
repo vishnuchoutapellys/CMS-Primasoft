@@ -26,6 +26,18 @@ image. To replace it, choose **Replacement slide image** and upload an image;
 that upload takes precedence. Remove the replacement to return to the existing
 URL. Uploads are stored in `public/uploads` and served from `/uploads`.
 
+Use **Main navigation** for menu labels and **Page headings, buttons & labels**
+for shared headings, page introductions, contact form labels, and button text.
+Use **Home page content**, **Editorial & careers pages**, and the catalog and
+footer sections for their respective paragraphs and entries. Fields containing
+tokens such as `{companyName}` or `{title}` use those tokens to insert the
+current name; retain them when editing if that information should appear.
+Editorial and catalog text is plain text, not Markdown.
+Text embedded inside existing images, including logos and the E-Verify graphic,
+is part of the image rather than editable text. Replacing such artwork requires
+an appropriate replacement image. The contact and login forms remain frontend
+previews; editing their labels does not add message delivery or authentication.
+
 This repository had no checked-in GitHub Actions or hosting configuration, so
 the owner must confirm the existing external host is connected to the `main`
 branch. No hosting provider was changed here.

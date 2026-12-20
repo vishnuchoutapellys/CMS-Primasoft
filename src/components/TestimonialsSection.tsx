@@ -1,3 +1,4 @@
+import websiteText from "../data/content/website-text.json";
 import React, { useState } from "react";
 import type { TestimonialEntry } from "../types/site";
 
@@ -17,10 +18,10 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({
             <div className="max-w-7xl mx-auto px-6">
                 <div className="mb-7">
                     <span className="text-xs font-semibold uppercase tracking-wider text-sky-700">
-                        Client & Consultant Voices
+                        {websiteText.home.testimonialsEyebrow}
                     </span>
                     <h2 className="text-2xl font-bold text-slate-900 mt-0.5">
-                        Testimonials
+                        {websiteText.home.testimonialsHeading}
                     </h2>
                 </div>
 

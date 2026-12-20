@@ -8,6 +8,7 @@ import { LoginPage } from "./pages/LoginPage";
 import { ContentDashboardRoute } from "./components/ContentDashboardRoute";
 import { FooterPageView } from "./components/FooterPageView";
 import { SiteContentProvider } from "./context/SiteContentContext";
+import websiteText from "./data/content/website-text.json";
 
 export function App() {
   return (
@@ -40,8 +41,8 @@ export function App() {
             element={
               <CatalogPage
                 category="services"
-                title="Services"
-                subtitle="Comprehensive IT consulting, application delivery, testing, data, and staffing solutions."
+                title={websiteText.catalog.servicesTitle}
+                subtitle={websiteText.catalog.servicesSubtitle}
                 basePath="/services"
               />
             }
@@ -57,8 +58,8 @@ export function App() {
             element={
               <CatalogPage
                 category="solutions"
-                title="Solutions"
-                subtitle="Enterprise platforms, portals, collaboration, data, and business management solutions."
+                title={websiteText.catalog.solutionsTitle}
+                subtitle={websiteText.catalog.solutionsSubtitle}
                 basePath="/solutions"
               />
             }
@@ -74,8 +75,8 @@ export function App() {
             element={
               <CatalogPage
                 category="industries"
-                title="Industries"
-                subtitle="Domain-focused IT consulting and staffing across global business verticals."
+                title={websiteText.catalog.industriesTitle}
+                subtitle={websiteText.catalog.industriesSubtitle}
                 basePath="/industries"
               />
             }

@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { existsSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { after, before, test } from "node:test";
 import React from "react";
@@ -18,6 +18,8 @@ let TestimonialsSection;
 let Navbar;
 let Footer;
 let LoginPage;
+let websiteText;
+let navigation;
 const originalWindow = globalThis.window;
 
 before(async () => {
@@ -32,6 +34,8 @@ before(async () => {
     ({ Navbar } = await server.ssrLoadModule("/src/components/Navbar.tsx"));
     ({ Footer } = await server.ssrLoadModule("/src/components/Footer.tsx"));
     ({ LoginPage } = await server.ssrLoadModule("/src/pages/LoginPage.tsx"));
+    ({ default: websiteText } = await server.ssrLoadModule("/src/data/content/website-text.json"));
+    ({ default: navigation } = await server.ssrLoadModule("/src/data/content/navigation.json"));
     globalThis.window = {};
 });
 
@@ -81,6 +85,88 @@ test("committed catalog JSON appears on the home, catalog and detail pages", () 
 test("committed home JSON supplies the marquee text", () => {
     const home = render("/", "/", React.createElement(HomePage));
     assert.match(home, /IT Consulting &amp; Staffing/);
+});
+
+test("the HTML browser title comes from the editable content", async () => {
+    const source = readFileSync(join(process.cwd(), "index.html"), "utf8");
+    const html = await server.transformIndexHtml("/", source);
+    const escapedTitle = websiteText.header.browserTitle.replace(/[&<>"']/g, (character) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+    })[character]);
+    assert.ok(html.includes(`<title>${escapedTitle}</title>`));
+    assert.doesNotMatch(html, /%SITE_TITLE%/);
+});
+
+test("CMS-edited labels and menu text render across public pages", () => {
+    const original = {
+        homeHeading: websiteText.home.servicesHeading,
+        homeDescription: websiteText.home.servicesDescription,
+        contactTitle: websiteText.contact.title,
+        contactSubtitle: websiteText.contact.subtitle,
+        footerHeading: websiteText.footer.contactHeading,
+        navigationLabel: navigation.groups[0].label,
+        clientLabel: websiteText.home.clients[0].label,
+        openMenu: websiteText.accessibility.openMenu,
+    };
+    try {
+        websiteText.home.servicesHeading = "Edited service heading";
+        websiteText.home.servicesDescription = "Edited service introduction";
+        websiteText.contact.title = "Edited contact heading";
+        websiteText.contact.subtitle = "Contact {companyName} today.";
+        websiteText.footer.contactHeading = "Edited footer heading";
+        navigation.groups[0].label = "Edited home link";
+        websiteText.home.clients[0].label = "Edited client logo description";
+        websiteText.accessibility.openMenu = "Edited navigation control";
+
+        const home = render("/", "/", React.createElement(HomePage));
+        const contact = render("/contact", "/contact", React.createElement(ContactPage));
+        assert.match(home, /Edited service heading/);
+        assert.match(home, /Edited service introduction/);
+        assert.match(home, /Edited home link/);
+        assert.match(home, /Edited footer heading/);
+        assert.match(home, /alt="Edited client logo description"/);
+        assert.match(home, /aria-label="Edited navigation control"/);
+        assert.match(contact, /Edited contact heading/);
+        assert.match(contact, /Contact PrimaSoft Inc today\./);
+    } finally {
+        websiteText.home.servicesHeading = original.homeHeading;
+        websiteText.home.servicesDescription = original.homeDescription;
+        websiteText.contact.title = original.contactTitle;
+        websiteText.contact.subtitle = original.contactSubtitle;
+        websiteText.footer.contactHeading = original.footerHeading;
+        navigation.groups[0].label = original.navigationLabel;
+        websiteText.home.clients[0].label = original.clientLabel;
+        websiteText.accessibility.openMenu = original.openMenu;
+    }
+});
+
+test("CMS-edited shared labels render on detail and login pages", () => {
+    const original = {
+        focus: websiteText.catalog.highlightsHeading,
+        contact: websiteText.catalog.contactDescription,
+        username: websiteText.login.usernamePlaceholder,
+        button: websiteText.login.submitLabel,
+    };
+    try {
+        websiteText.catalog.highlightsHeading = "Edited focus heading";
+        websiteText.catalog.contactDescription = "Ask {companyName} about {title}.";
+        websiteText.login.usernamePlaceholder = "Edited username hint";
+        websiteText.login.submitLabel = "Edited login button";
+
+        const detail = render("/services/consulting", "/services/:slug", React.createElement(DetailPage, {
+            category: "services", backPath: "/services",
+        }));
+        const login = render("/login", "/login", React.createElement(LoginPage));
+        assert.match(detail, /Edited focus heading/);
+        assert.match(detail, /Ask PrimaSoft Inc about consulting\./);
+        assert.match(login, /placeholder="Edited username hint"/);
+        assert.match(login, /Edited login button/);
+    } finally {
+        websiteText.catalog.highlightsHeading = original.focus;
+        websiteText.catalog.contactDescription = original.contact;
+        websiteText.login.usernamePlaceholder = original.username;
+        websiteText.login.submitLabel = original.button;
+    }
 });
 
 test("about pages use SubPages banners and keep headings in content", () => {

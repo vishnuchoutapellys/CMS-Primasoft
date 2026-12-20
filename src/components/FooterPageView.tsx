@@ -1,3 +1,4 @@
+import websiteText from "../data/content/website-text.json";
 import React from "react";
 import { Link, useLocation } from "react-router-dom";
 import { useSiteContent } from "../context/SiteContentContext";
@@ -28,17 +29,21 @@ export const FooterPageView: React.FC<FooterPageViewProps> = ({
                     <section className="max-w-4xl mx-auto px-6 py-16">
                         <div className="rounded-2xl bg-white border border-slate-200 p-8 space-y-4">
                             <h1 className="text-2xl font-bold text-slate-900">
-                                Page Not Found
+                                {websiteText.notFound.heading}
                             </h1>
                             <p className="text-sm text-slate-600">
-                                No page content is configured for{" "}
-                                <code className="text-sky-700">{routeKey}</code>.
+                                {websiteText.notFound.missingPage.split("{route}").map((part, index) => (
+                                    <React.Fragment key={index}>
+                                        {index > 0 && <code className="text-sky-700">{routeKey}</code>}
+                                        {part}
+                                    </React.Fragment>
+                                ))}
                             </p>
                             <Link
                                 to="/"
                                 className="inline-block rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-semibold px-4 py-2"
                             >
-                                Back to Home
+                                {websiteText.notFound.backHome}
                             </Link>
                         </div>
                     </section>

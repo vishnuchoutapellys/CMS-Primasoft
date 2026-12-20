@@ -10,6 +10,7 @@ let HeroSlider;
 let slides;
 let marqueeMessage;
 let resolveHeroSlides;
+let websiteText;
 const originalWindow = globalThis.window;
 
 before(async () => {
@@ -18,6 +19,7 @@ before(async () => {
     const homeData = await server.ssrLoadModule("/src/data/homeData.ts");
     const { HERO_SLIDES, HERO_MARQUEE_MESSAGE } = homeData;
     resolveHeroSlides = homeData.resolveHeroSlides;
+    ({ default: websiteText } = await server.ssrLoadModule("/src/data/content/website-text.json"));
     slides = HERO_SLIDES.slice(0, 2);
     marqueeMessage = HERO_MARQUEE_MESSAGE;
 });
@@ -76,4 +78,19 @@ test("uploaded slide images override existing URLs without losing the fallback",
     assert.equal(resolved[1].imageUrl, "/uploads/replacement.jpg");
     assert.equal(resolved[2].imageUrl, original.imageUrl);
     assert.match(render([resolved[1]], false), /\/uploads\/replacement\.jpg/);
+});
+
+test("carousel accessibility labels use editable text and slide values", () => {
+    const position = websiteText.accessibility.slidePosition;
+    const goToSlide = websiteText.accessibility.goToSlide;
+    try {
+        websiteText.accessibility.slidePosition = "Slide {number} out of {total}";
+        websiteText.accessibility.goToSlide = "Open {number}: {headline}";
+        const html = render(slides, false);
+        assert.match(html, /aria-label="Slide 1 out of 2"/);
+        assert.match(html, /aria-label="Open 1: Most Successful/);
+    } finally {
+        websiteText.accessibility.slidePosition = position;
+        websiteText.accessibility.goToSlide = goToSlide;
+    }
 });

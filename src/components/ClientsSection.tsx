@@ -1,23 +1,8 @@
+import websiteText from "../data/content/website-text.json";
 import React, { useState } from "react";
 import { PlaybackIcon } from "./PlaybackIcon";
 
-const CLIENTS = [
-    "AIG",
-    "Amerigroup Corporation",
-    "CAI",
-    "Covance",
-    "FedEx",
-    "Fulton County Schools",
-    "HCA",
-    "HCL",
-    "Kforce",
-    "Modis",
-    "Quest Diagnostics",
-    "Randstad Technologies",
-    "State Farm",
-    "TracFone Wireless",
-    "Wipro",
-];
+const CLIENTS = websiteText.home.clients.map((client) => client.name);
 
 export const ClientsSection: React.FC = () => {
     const [isPlaying, setIsPlaying] = useState(true);
@@ -27,13 +12,13 @@ export const ClientsSection: React.FC = () => {
             <div className="clients-section__inner max-w-7xl mx-auto px-6">
                 <div className="clients-section__header">
                     <div>
-                        <span className="clients-section__eyebrow">Our partnerships</span>
-                        <h2 id="clients-heading">Our Clients</h2>
+                        <span className="clients-section__eyebrow">{websiteText.home.clientsEyebrow}</span>
+                        <h2 id="clients-heading">{websiteText.home.clientsHeading}</h2>
                     </div>
                     <button
                         type="button"
                         className="clients-section__toggle"
-                        aria-label={isPlaying ? "Pause client logo scrolling" : "Resume client logo scrolling"}
+                        aria-label={isPlaying ? websiteText.accessibility.pauseClients : websiteText.accessibility.resumeClients}
                         onClick={() => setIsPlaying(!isPlaying)}
                     >
                         <PlaybackIcon playing={isPlaying} />
@@ -51,7 +36,7 @@ export const ClientsSection: React.FC = () => {
                                     <li key={name} className="clients-section__card">
                                         <img
                                             src={`${import.meta.env.BASE_URL}clients/${name.replaceAll(" ", "_")}.png`}
-                                            alt={duplicate ? "" : name}
+                                            alt={duplicate ? "" : (websiteText.home.clients.find((client) => client.name === name)?.label ?? name)}
                                             width="150"
                                             height="64"
                                             loading="lazy"

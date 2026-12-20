@@ -1,3 +1,4 @@
+import websiteText from "../data/content/website-text.json";
 import React, { useRef, useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 import { NAV_GROUPS } from "../data/navigation";
@@ -27,7 +28,7 @@ export const Navbar: React.FC = () => {
                 <Link to="/" className="site-brand flex flex-col" onClick={closeMenu}>
                     <PrimaSoftBrandMark className="site-brand__logo" />
                     <span className="site-brand__tagline text-[10px] ml-2">
-                        IT Consulting & Manpower Staffing
+                        {websiteText.header.tagline}
                     </span>
                 </Link>
 
@@ -35,7 +36,7 @@ export const Navbar: React.FC = () => {
                     ref={menuButtonRef}
                     type="button"
                     className="site-menu-toggle"
-                    aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+                    aria-label={menuOpen ? websiteText.accessibility.closeMenu : websiteText.accessibility.openMenu}
                     aria-expanded={menuOpen}
                     aria-controls="primary-navigation"
                     onClick={() => {
@@ -49,7 +50,7 @@ export const Navbar: React.FC = () => {
                 <nav
                     id="primary-navigation"
                     className="site-nav text-sm"
-                    aria-label="Main navigation"
+                    aria-label={websiteText.accessibility.mainNavigation}
                     data-open={menuOpen}
                 >
                     {NAV_GROUPS.map((group) => (
@@ -73,7 +74,7 @@ export const Navbar: React.FC = () => {
                                     <button
                                         type="button"
                                         className="site-nav__expand"
-                                        aria-label={`${openGroup === group.label ? "Hide" : "Show"} ${group.label} submenu`}
+                                        aria-label={(openGroup === group.label ? websiteText.accessibility.hideSubmenu : websiteText.accessibility.showSubmenu).replace("{group}", group.label)}
                                         aria-expanded={openGroup === group.label}
                                         aria-controls={`submenu-${group.label.replace(/\s+/g, "-").toLowerCase()}`}
                                         onClick={() => setOpenGroup(openGroup === group.label ? null : group.label)}

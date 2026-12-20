@@ -1,0 +1,177 @@
+{
+  "header": {
+    "tagline": "IT Consulting & Manpower Staffing",
+    "logoAlt": "PrimaSoft",
+    "browserTitle": "Primasoft Consulting"
+  },
+  "home": {
+    "heroTagline": "Ideas. Expertise. Impact.",
+    "overviewLabel": "Overview",
+    "servicesHeading": "Services",
+    "servicesDescription": "End-to-end IT delivery and staffing across technology domains.",
+    "servicesLink": "Explore services",
+    "solutionsHeading": "Solutions",
+    "solutionsDescription": "Enterprise platforms, data, portals, and business applications.",
+    "solutionsLink": "Explore solutions",
+    "industriesHeading": "Industries",
+    "industriesDescription": "Domain-aligned solutions across banking, retail, healthcare, and more.",
+    "industriesLink": "Explore industries",
+    "testimonialsEyebrow": "Client & Consultant Voices",
+    "testimonialsHeading": "Testimonials",
+    "clientsEyebrow": "Our partnerships",
+    "clientsHeading": "Our Clients",
+    "imageFallback": "PrimaSoft featured media",
+    "videoFallback": "PrimaSoft Video",
+    "clients": [
+      {
+        "name": "AIG",
+        "label": "AIG"
+      },
+      {
+        "name": "Amerigroup Corporation",
+        "label": "Amerigroup Corporation"
+      },
+      {
+        "name": "CAI",
+        "label": "CAI"
+      },
+      {
+        "name": "Covance",
+        "label": "Covance"
+      },
+      {
+        "name": "FedEx",
+        "label": "FedEx"
+      },
+      {
+        "name": "Fulton County Schools",
+        "label": "Fulton County Schools"
+      },
+      {
+        "name": "HCA",
+        "label": "HCA"
+      },
+      {
+        "name": "HCL",
+        "label": "HCL"
+      },
+      {
+        "name": "Kforce",
+        "label": "Kforce"
+      },
+      {
+        "name": "Modis",
+        "label": "Modis"
+      },
+      {
+        "name": "Quest Diagnostics",
+        "label": "Quest Diagnostics"
+      },
+      {
+        "name": "Randstad Technologies",
+        "label": "Randstad Technologies"
+      },
+      {
+        "name": "State Farm",
+        "label": "State Farm"
+      },
+      {
+        "name": "TracFone Wireless",
+        "label": "TracFone Wireless"
+      },
+      {
+        "name": "Wipro",
+        "label": "Wipro"
+      }
+    ]
+  },
+  "catalog": {
+    "servicesTitle": "Services",
+    "servicesSubtitle": "Comprehensive IT consulting, application delivery, testing, data, and staffing solutions.",
+    "solutionsTitle": "Solutions",
+    "solutionsSubtitle": "Enterprise platforms, portals, collaboration, data, and business management solutions.",
+    "industriesTitle": "Industries",
+    "industriesSubtitle": "Domain-focused IT consulting and staffing across global business verticals.",
+    "moreLink": "more..",
+    "highlightsHeading": "Key Focus Areas",
+    "rolesHeading": "Capabilities & Roles",
+    "contactHeading": "Get in Touch",
+    "contactDescription": "Connect with {companyName} regarding {title}, consulting engagements, or staffing requirements.",
+    "contactLink": "Contact Us"
+  },
+  "contact": {
+    "title": "Contact Us",
+    "subtitle": "Reach out to {companyName} for IT consulting, solutions, and staffing inquiries.",
+    "phoneLabel": "Phone :",
+    "faxLabel": "Fax :",
+    "emailLabel": "email :",
+    "formHeading": "Send an Inquiry",
+    "nameLabel": "Your Name",
+    "emailFieldLabel": "Email Address",
+    "messageLabel": "Requirement / Message",
+    "submitLabel": "Submit Inquiry",
+    "successMessage": "Thank you. Your inquiry has been recorded locally for this preview."
+  },
+  "footer": {
+    "socialHeading": "FOLLOW US",
+    "contactHeading": "CONTACT",
+    "phoneLabel": "Phone :",
+    "faxLabel": "Fax :",
+    "emailLabel": "email :",
+    "privacyLink": "Privacy",
+    "termsLink": "Terms of Use",
+    "developerLabel": "Developed By:",
+    "developerName": "VRCoders",
+    "facebookLabel": "PrimaSoft on Facebook",
+    "twitterLabel": "PrimaSoft on Twitter",
+    "linkedinLabel": "PrimaSoft on LinkedIn"
+  },
+  "login": {
+    "eyebrow": "PRIMASOFT • Client & Admin Access",
+    "backLink": "← Back to Website",
+    "heading": "LogIn",
+    "usernameLabel": "Username",
+    "passwordLabel": "Password",
+    "usernamePlaceholder": "Enter Username",
+    "passwordPlaceholder": "Enter Password",
+    "submitLabel": "LogIn",
+    "missingCredentials": "Please enter both Username and Password.",
+    "previewMessage": "Login request captured for \"{username}\" (frontend preview ready for auth/dashboard wiring)."
+  },
+  "accessibility": {
+    "openMenu": "Open navigation menu",
+    "closeMenu": "Close navigation menu",
+    "mainNavigation": "Main navigation",
+    "showSubmenu": "Show {group} submenu",
+    "hideSubmenu": "Hide {group} submenu",
+    "featuredContent": "Featured content",
+    "pauseMarquee": "Pause scrolling message",
+    "resumeMarquee": "Resume scrolling message",
+    "pauseSlideshow": "Pause slideshow",
+    "playSlideshow": "Play slideshow",
+    "previousSlide": "Previous slide",
+    "nextSlide": "Next slide",
+    "chooseSlide": "Choose a slide",
+    "slidePosition": "{number} of {total}",
+    "goToSlide": "Go to slide {number}: {headline}",
+    "pauseClients": "Pause client logo scrolling",
+    "resumeClients": "Resume client logo scrolling",
+    "eVerify": "E-Verify"
+  },
+  "dashboard": {
+    "label": "PrimaSoft content editor",
+    "heading": "Opening Pages CMS…",
+    "description": "The live editor is hosted by Pages CMS and commits approved content changes to the GitHub repository. If the redirect does not start, use the project link below.",
+    "projectLink": "Open the PrimaSoft Pages CMS project",
+    "setupBeforeLink": "Repository managers must first sign in at",
+    "setupAfterLink": "and connect this GitHub repository."
+  },
+  "notFound": {
+    "heading": "Page Not Found",
+    "returnHome": "Return to Home",
+    "backHome": "Back to Home",
+    "missingCatalog": "The requested {category} item was not found.",
+    "backToCategory": "Back to {category}",
+    "missingPage": "No page content is configured for {route}."
+  }
+}

@@ -1,3 +1,4 @@
+import websiteText from "../data/content/website-text.json";
 import React from "react";
 import { Link } from "react-router-dom";
 import { useSiteContent } from "../context/SiteContentContext";
@@ -58,14 +59,14 @@ export const Footer: React.FC = () => {
                 <div className="site-footer__details">
                     <div className="site-footer__social">
                         <h3 className=" text-sm font-bold uppercase tracking-wider text-white footer-links">
-                            FOLLOW US
+                            {websiteText.footer.socialHeading}
                         </h3>
                         <div className="mt-3.5 flex flex-wrap items-center gap-2.5">
                             <a
                                 href="https://www.facebook.com"
                                 target="_blank"
                                 rel="noreferrer"
-                                aria-label="PrimaSoft on Facebook"
+                                aria-label={websiteText.footer.facebookLabel}
                                 className="h-9 w-9 rounded-md bg-blue-700 hover:bg-blue-600 text-white font-bold text-sm flex items-center justify-center shadow-xs transition"
                             >
                                 f
@@ -74,7 +75,7 @@ export const Footer: React.FC = () => {
                                 href="https://twitter.com"
                                 target="_blank"
                                 rel="noreferrer"
-                                aria-label="PrimaSoft on Twitter"
+                                aria-label={websiteText.footer.twitterLabel}
                                 className="h-9 w-9 rounded-md bg-sky-500 hover:bg-sky-400 text-white font-bold text-sm flex items-center justify-center shadow-xs transition"
                             >
                                 t
@@ -83,7 +84,7 @@ export const Footer: React.FC = () => {
                                 href="https://www.linkedin.com/company/primasoftinc/posts/"
                                 target="_blank"
                                 rel="noreferrer"
-                                aria-label="PrimaSoft on LinkedIn"
+                                aria-label={websiteText.footer.linkedinLabel}
                                 className="h-9 w-9 rounded-md bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm flex items-center justify-center shadow-xs transition"
                             >
                                 in
@@ -93,7 +94,7 @@ export const Footer: React.FC = () => {
 
                     <div className="site-footer__contact">
                         <h3 className="text-sm font-bold uppercase tracking-wider text-white footer-links">
-                            CONTACT
+                            {websiteText.footer.contactHeading}
                         </h3>
                         <address className="not-italic mt-3.5 text-xs sm:text-sm text-slate-300 space-y-1 leading-relaxed">
                             <p className="font-medium text-white">{contactInfo.companyName}</p>
@@ -109,7 +110,7 @@ export const Footer: React.FC = () => {
                         <div className="text-xs sm:text-sm text-slate-300 space-y-1">
                             {contactInfo.phone && (
                                 <p>
-                                    <span>Phone : </span>
+                                    <span>{websiteText.footer.phoneLabel} </span>
                                     <a
                                         href={`tel:${contactInfo.phone}`}
                                         className="hover:text-sky-400 transition"
@@ -120,13 +121,13 @@ export const Footer: React.FC = () => {
                             )}
                             {contactInfo.fax && (
                                 <p>
-                                    <span>Fax : </span>
+                                    <span>{websiteText.footer.faxLabel} </span>
                                     <span>{contactInfo.fax}</span>
                                 </p>
                             )}
                             {contactInfo.email && (
                                 <p>
-                                    <span>email : </span>
+                                    <span>{websiteText.footer.emailLabel} </span>
                                     <a
                                         href={`mailto:${contactInfo.email}`}
                                         className="text-sky-400 hover:underline"
@@ -145,16 +146,16 @@ export const Footer: React.FC = () => {
                     <div className="site-footer__legal">
                         <span>{contactInfo.copyright.replace(/\s*\|\s*Privacy\s*\|\s*Terms of Use\s*$/i, "")}</span>
                         <Link to="/privacy-policy" onClick={scrollToTop} className="hover:text-sky-400 transition">
-                            Privacy
+                            {websiteText.footer.privacyLink}
                         </Link>
                         <Link to="/terms-of-use" onClick={scrollToTop} className="hover:text-sky-400 transition">
-                            Terms of Use
+                            {websiteText.footer.termsLink}
                         </Link>
                     </div>
                     <span>
-                        Developed By: {" "}
+                        {websiteText.footer.developerLabel}{" "}
                         <a href="https://www.vrcoders.in/" target="_blank" rel="noreferrer" className="site-footer__credit">
-                            VRCoders
+                            {websiteText.footer.developerName}
                         </a>
                     </span>
                 </div>

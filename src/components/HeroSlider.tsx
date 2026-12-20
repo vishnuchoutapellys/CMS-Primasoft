@@ -1,3 +1,4 @@
+import websiteText from "../data/content/website-text.json";
 import React, { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import type { SliderSlide } from "../types/site";
@@ -54,7 +55,7 @@ export const HeroSlider: React.FC<HeroSliderProps> = ({
     return (
         <section
             className="hero-carousel"
-            aria-label="Featured content"
+            aria-label={websiteText.accessibility.featuredContent}
             aria-roledescription="carousel"
             onMouseEnter={() => setIsHovered(true)}
             onMouseLeave={() => setIsHovered(false)}
@@ -94,7 +95,7 @@ export const HeroSlider: React.FC<HeroSliderProps> = ({
                 <button
                     type="button"
                     className="hero-marquee__toggle"
-                    aria-label={isMarqueePlaying ? "Pause scrolling message" : "Resume scrolling message"}
+                    aria-label={isMarqueePlaying ? websiteText.accessibility.pauseMarquee : websiteText.accessibility.resumeMarquee}
                     onClick={() => setIsMarqueePlaying(!isMarqueePlaying)}
                 >
                     <PlaybackIcon playing={isMarqueePlaying} />
@@ -120,7 +121,7 @@ export const HeroSlider: React.FC<HeroSliderProps> = ({
                                 setIsPlaying(!wasPlaying);
                                 playingBeforePointerFocus.current = null;
                             }}
-                            aria-label={isPlaying ? "Pause slideshow" : "Play slideshow"}
+                            aria-label={isPlaying ? websiteText.accessibility.pauseSlideshow : websiteText.accessibility.playSlideshow}
                             className="hero-carousel__play"
                         >
                             <PlaybackIcon playing={isPlaying} />
@@ -128,7 +129,7 @@ export const HeroSlider: React.FC<HeroSliderProps> = ({
                         <button
                             type="button"
                             onClick={() => setActiveIndex((displayedIndex - 1 + slides.length) % slides.length)}
-                            aria-label="Previous slide"
+                            aria-label={websiteText.accessibility.previousSlide}
                             className="hero-carousel__arrow hero-carousel__arrow--previous"
                         >
                             <span aria-hidden="true">←</span>
@@ -136,7 +137,7 @@ export const HeroSlider: React.FC<HeroSliderProps> = ({
                         <button
                             type="button"
                             onClick={() => setActiveIndex((displayedIndex + 1) % slides.length)}
-                            aria-label="Next slide"
+                            aria-label={websiteText.accessibility.nextSlide}
                             className="hero-carousel__arrow hero-carousel__arrow--next"
                         >
                             <span aria-hidden="true">→</span>
@@ -147,14 +148,14 @@ export const HeroSlider: React.FC<HeroSliderProps> = ({
                 <div className="hero-carousel__content">
                     <div className="hero-carousel__eyebrow">
                         {/* <span className="hero-carousel__eyebrow-line" aria-hidden="true" /> */}
-                        <span>Ideas. Expertise. Impact.</span>
+                        <span>{websiteText.home.heroTagline}</span>
                         {/* <span className="hero-carousel__badge">{current.badge}</span> */}
                     </div>
 
                     <div
                         role="group"
                         aria-roledescription="slide"
-                        aria-label={`${displayedIndex + 1} of ${slides.length}`}
+                        aria-label={websiteText.accessibility.slidePosition.replace("{number}", String(displayedIndex + 1)).replace("{total}", String(slides.length))}
                         aria-live={isRotating ? "off" : "polite"}
                         aria-atomic="true"
                     >
@@ -168,13 +169,13 @@ export const HeroSlider: React.FC<HeroSliderProps> = ({
                     </Link>
                 </div>
 
-                {slides.length > 1 && <div className="hero-carousel__slides" role="group" aria-label="Choose a slide">
+                {slides.length > 1 && <div className="hero-carousel__slides" role="group" aria-label={websiteText.accessibility.chooseSlide}>
                     {slides.map((slide, index) => (
                         <button
                             key={slide.id}
                             type="button"
                             onClick={() => setActiveIndex(index)}
-                            aria-label={`Go to slide ${index + 1}: ${slide.headline}`}
+                            aria-label={websiteText.accessibility.goToSlide.replace("{number}", String(index + 1)).replace("{headline}", slide.headline)}
                             aria-current={index === displayedIndex ? "true" : undefined}
                             className={`hero-carousel__slide-link ${index === displayedIndex ? "is-active" : ""}`}
                         >

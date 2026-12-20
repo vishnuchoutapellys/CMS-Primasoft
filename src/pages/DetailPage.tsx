@@ -1,3 +1,4 @@
+import websiteText from "../data/content/website-text.json";
 import React from "react";
 import { Link, Navigate, useLocation, useParams } from "react-router-dom";
 import { PageLayout } from "../templates/PageLayout";
@@ -36,15 +37,15 @@ export const DetailPage: React.FC<DetailPageProps> = ({
                 <DomainDetailTemplate entry={entry} />
             ) : (
                 <div className="max-w-4xl mx-auto px-6 py-16 text-center space-y-4">
-                    <h1 className="text-2xl font-bold text-slate-900">Page Not Found</h1>
+                    <h1 className="text-2xl font-bold text-slate-900">{websiteText.notFound.heading}</h1>
                     <p className="text-sm text-slate-600">
-                        The requested {category} item was not found.
+                        {websiteText.notFound.missingCatalog.replace("{category}", category)}
                     </p>
                     <Link
                         to={backPath}
                         className="inline-block text-sm font-semibold text-sky-700 hover:underline"
                     >
-                        Back to {category}
+                        {websiteText.notFound.backToCategory.replace("{category}", category)}
                     </Link>
                 </div>
             )}

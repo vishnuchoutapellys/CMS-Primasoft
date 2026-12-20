@@ -1,3 +1,4 @@
+import websiteText from "../data/content/website-text.json";
 import React from "react";
 import { Link } from "react-router-dom";
 import type { CatalogEntry } from "../types/site";
@@ -66,7 +67,7 @@ export const DomainDetailTemplate: React.FC<DomainDetailTemplateProps> = ({
 
                 {entry.highlights.length > 0 && (
                     <div className="bg-slate-50 rounded-xl border border-slate-200 p-5">
-                        <h2 className="font-bold text-slate-900 mb-3">Key Focus Areas</h2>
+                        <h2 className="font-bold text-slate-900 mb-3">{websiteText.catalog.highlightsHeading}</h2>
                         <ul className="list-disc list-inside space-y-1.5 text-sm text-slate-700">
                             {entry.highlights.map((point) => (
                                 <li key={point}>{point}</li>
@@ -78,7 +79,7 @@ export const DomainDetailTemplate: React.FC<DomainDetailTemplateProps> = ({
                 {entry.rolesOrFocus.length > 0 && (
                     <div>
                         <h2 className="font-bold text-slate-900 mb-3">
-                            Capabilities & Roles
+                            {websiteText.catalog.rolesHeading}
                         </h2>
                         <div className="flex flex-wrap gap-2">
                             {entry.rolesOrFocus.map((role) => (
@@ -96,16 +97,17 @@ export const DomainDetailTemplate: React.FC<DomainDetailTemplateProps> = ({
 
             <aside className="lg:col-span-4 space-y-4">
                 <div className="rounded-xl border border-slate-200 p-5 bg-slate-50">
-                    <h3 className="font-bold text-slate-900">Get in Touch</h3>
+                    <h3 className="font-bold text-slate-900">{websiteText.catalog.contactHeading}</h3>
                     <p className="text-xs text-slate-600 mt-2 leading-relaxed">
-                        Connect with {contactInfo.companyName} regarding {entry.title.toLowerCase()},
-                        consulting engagements, or staffing requirements.
+                        {websiteText.catalog.contactDescription
+                            .replace("{companyName}", contactInfo.companyName)
+                            .replace("{title}", entry.title.toLowerCase())}
                     </p>
                     <Link
                         to="/contact"
                         className="mt-4 inline-block bg-sky-700 hover:bg-sky-600 text-white text-xs font-semibold px-4 py-2 rounded-lg"
                     >
-                        Contact Us
+                        {websiteText.catalog.contactLink}
                     </Link>
                 </div>
             </aside>

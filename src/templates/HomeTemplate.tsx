@@ -1,3 +1,4 @@
+import websiteText from "../data/content/website-text.json";
 import React from "react";
 import { Link } from "react-router-dom";
 import { HeroSlider } from "../components/HeroSlider";
@@ -28,7 +29,7 @@ export const HomeTemplate: React.FC = () => {
                 <div className="home-welcome-card rounded-2xl bg-white border border-slate-200 p-6 sm:p-8 shadow-xs">
                     <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-sky-700 mb-2">
                         {/* <span className="h-2 w-2 rounded-full bg-sky-600" /> */}
-                        <span>Overview</span>
+                        <span>{websiteText.home.overviewLabel}</span>
                     </div>
 
                     <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
@@ -62,10 +63,10 @@ export const HomeTemplate: React.FC = () => {
                                         <path d="m4 12 8 4.5 8-4.5M4 16.5l8 4.5 8-4.5" />
                                     </svg>
                                 </span>
-                                <h3 className="font-bold text-slate-900 text-lg">Services</h3>
+                                <h3 className="font-bold text-slate-900 text-lg">{websiteText.home.servicesHeading}</h3>
                             </div>
                             <p className="text-xs text-slate-600 mt-1">
-                                End-to-end IT delivery and staffing across technology domains.
+                                {websiteText.home.servicesDescription}
                             </p>
                             <ul className="mt-4 space-y-1.5 text-sm">
                                 {featuredServices.map((item) => (
@@ -84,7 +85,7 @@ export const HomeTemplate: React.FC = () => {
                             to="/services"
                             className="home-pillar-card__more inline-block mt-5 pt-3 border-t border-slate-100 text-xs font-semibold text-slate-800 hover:text-sky-700 transition"
                         >
-                            Explore services
+                            {websiteText.home.servicesLink}
                         </Link>
                     </div>
 
@@ -99,10 +100,10 @@ export const HomeTemplate: React.FC = () => {
                                         <path d="M17.5 14v7M14 17.5h7" />
                                     </svg>
                                 </span>
-                                <h3 className="font-bold text-slate-900 text-lg">Solutions</h3>
+                                <h3 className="font-bold text-slate-900 text-lg">{websiteText.home.solutionsHeading}</h3>
                             </div>
                             <p className="text-xs text-slate-600 mt-1">
-                                Enterprise platforms, data, portals, and business applications.
+                                {websiteText.home.solutionsDescription}
                             </p>
                             <ul className="mt-4 space-y-1.5 text-sm">
                                 {featuredSolutions.map((item) => (
@@ -121,7 +122,7 @@ export const HomeTemplate: React.FC = () => {
                             to="/solutions"
                             className="home-pillar-card__more inline-block mt-5 pt-3 border-t border-slate-100 text-xs font-semibold text-slate-800 hover:text-sky-700 transition"
                         >
-                            Explore solutions
+                            {websiteText.home.solutionsLink}
                         </Link>
                     </div>
 
@@ -134,11 +135,10 @@ export const HomeTemplate: React.FC = () => {
                                         <path d="M7.5 10v.01M7.5 13.5v.01M7.5 17v.01M15.5 12v.01M15.5 15.5v.01" />
                                     </svg>
                                 </span>
-                                <h3 className="font-bold text-slate-900 text-lg">Industries</h3>
+                                <h3 className="font-bold text-slate-900 text-lg">{websiteText.home.industriesHeading}</h3>
                             </div>
                             <p className="text-xs text-slate-600 mt-1">
-                                Domain-aligned solutions across banking, retail, healthcare, and
-                                more.
+                                {websiteText.home.industriesDescription}
                             </p>
                             <ul className="mt-4 space-y-1.5 text-sm">
                                 {featuredIndustries.map((item) => (
@@ -157,7 +157,7 @@ export const HomeTemplate: React.FC = () => {
                             to="/industries"
                             className="home-pillar-card__more inline-block mt-5 pt-3 border-t border-slate-100 text-xs font-semibold text-slate-800 hover:text-sky-700 transition"
                         >
-                            Explore industries
+                            {websiteText.home.industriesLink}
                         </Link>
                     </div>
                 </div>
@@ -178,7 +178,7 @@ export const HomeTemplate: React.FC = () => {
                                 {block.type === "image" ? (
                                     <img
                                         src={block.url}
-                                        alt={block.title || "PrimaSoft featured media"}
+                                        alt={block.title || websiteText.home.imageFallback}
                                         className="w-full h-60 object-cover rounded-xl border border-slate-100"
                                     />
                                 ) : (
@@ -187,7 +187,7 @@ export const HomeTemplate: React.FC = () => {
                                             <iframe
                                                 className="w-full h-full"
                                                 src={`https://www.youtube-nocookie.com/embed/${block.youtubeId}`}
-                                                title={block.title || "PrimaSoft Video"}
+                                                title={block.title || websiteText.home.videoFallback}
                                                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                                                 allowFullScreen
                                             />
