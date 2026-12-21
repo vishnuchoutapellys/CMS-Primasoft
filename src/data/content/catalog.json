@@ -112,13 +112,13 @@
       ],
       "highlightsHeading": "We offer Training in various technologies mentioned below",
       "highlights": [
-        "Microsoft Technologies: \n\nC#, ASP.NET, VB.NET, Advanced.NET, WPF, WCF, Ajax, SharePoint 2007, SharePoint 2010, SharePoint Administration SQL server ,SQL Tuning, SQL server DBA, SQL Server BI(SSRS,SSAS,SSIS), Microsoft Dynamics, Silverlight3.0, BizTalk server",
-        "JAVA:\n\nCore JAVA, Advanced JAVA, J2EE, JSF, JNDI, JMS, EJB, Ice faces Spring and Hibernate, Struts, JBOSS, GWT",
-        "Administration:\n\nUNIX , SOLARIS, LINUX, SAN, Tivoli Storage Manager (TSM), VMWARE, System Administrator, Server Administrator, Microsoft Exchange 2010 Administration, Web sphere, Web logic, Oracle DBA",
-        "Data warehousing:\n\nData warehousing Data stage, Informatica, Teradata, Teradata DBA, Cognos , CognosTM1, Cognos Planning Business Objects, BODI, OBIEE, OWB MS-BI, AB Initio, Micro Strategy Business Intelligence, Business Analyst, Oracle Data Integrator (ODI)",
-        "Hyperion:\n\nHyperion ESS Base, Hyperion Planning, Hyperion Financial Management (HFM) Hyperion Financial Reporting (HFR) , Hyperion Interactive Reporting (Brio) Hyperion Web Analysis, Hyperion Spread Services, Hyperion Master Data Management (HMDM)",
-        "Sales force:\n\nSales force, Sales Force CRM, Sales force Advanced",
-        "ERP:\n\nPeopleSoft , SAP, Oracle Apps, Siebel"
+        "C#, ASP.NET, VB.NET, Advanced.NET, WPF, WCF, Ajax, SharePoint 2007, SharePoint 2010, SharePoint Administration SQL server ,SQL Tuning, SQL server DBA, SQL Server BI(SSRS,SSAS,SSIS), Microsoft Dynamics, Silverlight3.0, BizTalk server",
+        "Core JAVA, Advanced JAVA, J2EE, JSF, JNDI, JMS, EJB, Ice faces Spring and Hibernate, Struts, JBOSS, GWT",
+        "UNIX , SOLARIS, LINUX, SAN, Tivoli Storage Manager (TSM), VMWARE, System Administrator, Server Administrator, Microsoft Exchange 2010 Administration, Web sphere, Web logic, Oracle DBA",
+        "Data warehousing Data stage, Informatica, Teradata, Teradata DBA, Cognos , CognosTM1, Cognos Planning Business Objects, BODI, OBIEE, OWB MS-BI, AB Initio, Micro Strategy Business Intelligence, Business Analyst, Oracle Data Integrator (ODI)",
+        "Hyperion ESS Base, Hyperion Planning, Hyperion Financial Management (HFM) Hyperion Financial Reporting (HFR) , Hyperion Interactive Reporting (Brio) Hyperion Web Analysis, Hyperion Spread Services, Hyperion Master Data Management (HMDM)",
+        "Sales force, Sales Force CRM, Sales force Advanced",
+        "PeopleSoft , SAP, Oracle Apps, Siebel"
       ],
       "rolesOrFocus": [
         "Microsoft Technologies",
