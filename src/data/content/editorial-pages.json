@@ -12,7 +12,8 @@
             "PRIMASOFT is an IT and Management consulting firm that offers a broad portfolio of technology and manpower staffing solutions. Our fundamental goal is to utilize our proven business expertise, industry knowledge and niche technology capabilities for the mutual benefit of our customers and partners through understanding and collaboration. We also endeavor to ensure better, faster sustainable and profitable business value and long-term growth. PRIMASOFT is committed to delivering innovation in new markets, increasing revenues in existing markets and keeping our customers ahead of their competitors",
             "PRIMASOFT is differentiated by its tradition of unsurpassed technology expertise; its strong track record of delivery; and its experienced, enthusiastic people. We, at PRIMASOFT, measure our success by the success of our clients. PRIMASOFT has the solution for our client’s business problems through the use of advanced proven software technologies.",
             "PRIMASOFT's leadership in client and employee satisfaction has been recognized nationwide today."
-          ]
+          ],
+          "bullets": []
         }
       ]
     },
@@ -25,15 +26,23 @@
         {
           "heading": "Mission",
           "paragraphs": [
-            "Deliver innovative technology solutions that enable our customers to achieve and sustain business value.",
-            "We combine technical depth with responsive support so both client teams and placed consultants succeed throughout every engagement."
+            "Deliver innovative technology solutions that enable our customers to achieve and sustain business value.\n\n"
+          ],
+          "bullets": [
+            "Be Progressive Always pursue better ways to create business value.",
+            "Be Committed Be completely dedicated until the job is done right.",
+            "Be Adaptive Provide the right products, the right services, at the right time.",
+            "Be Independent Deliver across platforms, technologies and vendors.",
+            "Be Clear Offer straight talk, straightforward solutions and solid process.",
+            "Be Focused Be in the business of helping clients succeed."
           ]
         },
         {
           "heading": "Vision",
           "paragraphs": [
             "PRIMASOFT’s, vision is to continuously improve on our skills, in our specialized areas of expertise, and embrace our clients to accelerate the knowledge transfer rate and insure successful implementations of projects we engage. It is this Trusted Adviser role that will allow us to act as a true partner throughout these initiatives."
-          ]
+          ],
+          "bullets": []
         }
       ]
     },
@@ -44,15 +53,11 @@
       "menuGroup": "About Us",
       "sections": [
         {
-          "heading": "How We Work With Clients & Consultants",
+          "heading": "We base our business philosophy on four key components:",
           "paragraphs": [
-            "Clients and consultants highlight PrimaSoft's professionalism, prompt responsiveness, attentive nature, and supportive guidance throughout consulting contracts and career milestones."
+            "Strategy:\nThey always say it’s about the journey, not the destination, and we’d like to think they have a point. We believe in outcomes – but we also feel that said outcomes are a result of the decisions and processes you employ on the way to your destination. We’ll help you create a plan, stick to it, and execute it with precision.\n\nAdaptability:\nYour place in the world is defined by the ability to fit into different molds. What worked yesterday might not work today. We’ll provide you with services and solutions that can be easily modified to meet your constantly changing needs and goals.\n\nSolutions:\nWe’ll help you get to where you’re going – and do it the right way.\n\nResults:\nBusiness should be a win-win relationship. We win. You win. We all win."
           ],
-          "bullets": [
-            "Dedicated assistance across consulting engagements",
-            "Prompt communication and professional attitude",
-            "Focus on long-term technology partnerships"
-          ]
+          "bullets": []
         }
       ]
     },
@@ -67,7 +72,8 @@
           "paragraphs": [
             "PrimaSoft Inc recruits technology and consulting professionals across software development, analysis, architecture, quality assurance, data warehousing, and database administration.",
             "To inquire about openings or send your resume, reach out to info@primasoftus.com or call 281-940-2800."
-          ]
+          ],
+          "bullets": []
         }
       ]
     },
@@ -82,7 +88,8 @@
           "paragraphs": [
             "Labor Condition Application (LCA) postings and compliance inquiries for PrimaSoft Inc (10701 Corporate Drive, Suite 132, Stafford, TX 77477).",
             "For questions or documentation requests, contact info@primasoftus.com or call 281-940-2800."
-          ]
+          ],
+          "bullets": []
         }
       ]
     }
