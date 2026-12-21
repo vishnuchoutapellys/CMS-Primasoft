@@ -100,16 +100,34 @@
       "title": "Corporate Training",
       "shortLabel": "Corp Training",
       "summary": "Technical enablement and skill development for enterprise teams.",
-      "overview": "Equips technical and business staff with practical skills across modern platforms and workflows.",
-      "sections": [],
+      "overview": "We provide Classroom and Online Training to corporate companies in various software technologies. Our training programs help corporates keep their staff abreast of all the latest technologies and also help students enhance their technical skills.",
+      "sections": [
+        {
+          "heading": "Training Highlights",
+          "paragraphs": [
+            "We have state - of - the - art - training centers with well equipped Labs, High Definition Projectors providing real time environment.\nOur Trainers are best in the industry who have worked with various Fortune 500 companies and have deep knowledge of their core subjects.\nExtensive Course Material provided to all our trainees and Assignments after every session.\nPlacement Assistance for students."
+          ],
+          "bullets": []
+        }
+      ],
+      "highlightsHeading": "We offer Training in various technologies mentioned below",
       "highlights": [
-        "Tailored to enterprise delivery standards and domain needs.",
-        "Supports onboarding and capability uplift."
+        "Microsoft Technologies: \n\nC#, ASP.NET, VB.NET, Advanced.NET, WPF, WCF, Ajax, SharePoint 2007, SharePoint 2010, SharePoint Administration SQL server ,SQL Tuning, SQL server DBA, SQL Server BI(SSRS,SSAS,SSIS), Microsoft Dynamics, Silverlight3.0, BizTalk server",
+        "JAVA:\n\nCore JAVA, Advanced JAVA, J2EE, JSF, JNDI, JMS, EJB, Ice faces Spring and Hibernate, Struts, JBOSS, GWT",
+        "Administration:\n\nUNIX , SOLARIS, LINUX, SAN, Tivoli Storage Manager (TSM), VMWARE, System Administrator, Server Administrator, Microsoft Exchange 2010 Administration, Web sphere, Web logic, Oracle DBA",
+        "Data warehousing:\n\nData warehousing Data stage, Informatica, Teradata, Teradata DBA, Cognos , CognosTM1, Cognos Planning Business Objects, BODI, OBIEE, OWB MS-BI, AB Initio, Micro Strategy Business Intelligence, Business Analyst, Oracle Data Integrator (ODI)",
+        "Hyperion:\n\nHyperion ESS Base, Hyperion Planning, Hyperion Financial Management (HFM) Hyperion Financial Reporting (HFR) , Hyperion Interactive Reporting (Brio) Hyperion Web Analysis, Hyperion Spread Services, Hyperion Master Data Management (HMDM)",
+        "Sales force:\n\nSales force, Sales Force CRM, Sales force Advanced",
+        "ERP:\n\nPeopleSoft , SAP, Oracle Apps, Siebel"
       ],
       "rolesOrFocus": [
-        "Systems Analysts",
-        "Software Developers",
-        "Project Managers"
+        "Microsoft Technologies",
+        "JAVA",
+        "Administration",
+        "Data warehousing",
+        "Hyperion",
+        "Sales force",
+        "ERP"
       ]
     },
     {
