@@ -136,8 +136,16 @@
       "title": "Testing Services",
       "shortLabel": "Testing Services",
       "summary": "Quality assurance and verification across business applications and enterprise systems.",
-      "overview": "Ensures software reliability, functional accuracy, and readiness before production rollout.",
-      "sections": [],
+      "overview": "The Testing phase comprises of nearly 30% of the total software development lifecycle and has emerged as a strategic function. Every defect found early in the software development lifecycle saves millions of dollars of revenues for the companies. A recent analyst study stated that “finding and repairing software defects post-production, costs the average American company upward of $22 million and that 80% of software development dollars go to defect repair.”\n\n",
+      "sections": [
+        {
+          "heading": "PrimaSoft dedicated Testing Services business unit has a comprehensive solution portfolio comprising of",
+          "paragraphs": [
+            "Business models like Testing as Managed Services which assures measurable business outcomes through improved quality processes.\n\nInvestments in Specialized Testing practices comprising of Automation, Performance Testing & SOA Testing etc. for transforming critical processes.\n\nHome grown innovative solutions like Virtualization in Testing, Software as a Service (SaaS), services on lab-on-hire model and cutting edge Next Generation Testing IPs and frameworks.\n\nIndependent Verification and Validation Services with clear focus on entire Testing Life Cycle Management.\n\nPrimaSoft Testing Services focus on deployment readiness for applications/products to ensure the client has a competitive advantage in the market by delivering Functional Assurance, Better Quality & Enhanced Performance in addition to recurring higher cost savings on the testing efforts."
+          ],
+          "bullets": []
+        }
+      ],
       "highlights": [
         "Dedicated QA specialists integrated into project lifecycles.",
         "Reduces defect risk across complex enterprise releases."
