@@ -26,13 +26,23 @@ image. To replace it, choose **Replacement slide image** and upload an image;
 that upload takes precedence. Remove the replacement to return to the existing
 URL. Uploads are stored in `public/uploads` and served from `/uploads`.
 
-Use **Main navigation** for menu labels and **Page headings, buttons & labels**
-for shared headings, page introductions, contact form labels, and button text.
-Use **Home page content**, **Editorial & careers pages**, and the catalog and
-footer sections for their respective paragraphs and entries. Fields containing
-tokens such as `{companyName}` or `{title}` use those tokens to insert the
-current name; retain them when editing if that information should appear.
-Editorial and catalog text is plain text, not Markdown.
+To edit an About Us page, open **About Us & Careers pages**, expand
+**Select a page**, and select **Company Profile**, **Our Mission & Vision**, or
+**PRIMASOFT Culture**. Expand **Page headings and paragraphs**, then a section
+to edit its H2 heading, paragraphs, and optional bullet points. Add a section
+to add another heading and paragraphs; existing sections can also be reordered.
+
+For Services, Solutions, or Industries, open the matching entry under
+**Services, Solutions & Industries**. Edit its existing overview and lists,
+or add **Additional page sections** with H2 headings and paragraphs. Optional
+per-page highlight and role headings override the shared headings. Hub-page
+introductions and other shared headings are under **Page headings &
+descriptions**. Use **Home page content** and **Footer menus & pages** for their
+respective content. Button and link-routing fields are hidden in the editor;
+the existing buttons and routes remain unchanged. Fields containing tokens
+such as `{companyName}` or `{title}` insert the current name; retain the
+tokens if that information should appear. Editorial and catalog text is plain
+text, not Markdown.
 Text embedded inside existing images, including logos and the E-Verify graphic,
 is part of the image rather than editable text. Replacing such artwork requires
 an appropriate replacement image. The contact and login forms remain frontend

@@ -33,8 +33,11 @@ export interface CatalogEntry {
     shortLabel: string;
     summary: string;
     overview: string;
+    sections?: EditorialSection[];
     highlights: string[];
+    highlightsHeading?: string;
     rolesOrFocus: string[];
+    rolesHeading?: string;
 }
 
 export interface EditorialSection {

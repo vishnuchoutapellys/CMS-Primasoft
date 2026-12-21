@@ -20,6 +20,8 @@ let Footer;
 let LoginPage;
 let websiteText;
 let navigation;
+let editorialPages;
+let catalogEntries;
 const originalWindow = globalThis.window;
 
 before(async () => {
@@ -36,6 +38,8 @@ before(async () => {
     ({ LoginPage } = await server.ssrLoadModule("/src/pages/LoginPage.tsx"));
     ({ default: websiteText } = await server.ssrLoadModule("/src/data/content/website-text.json"));
     ({ default: navigation } = await server.ssrLoadModule("/src/data/content/navigation.json"));
+    ({ EDITORIAL_PAGES: editorialPages } = await server.ssrLoadModule("/src/data/pagesData.ts"));
+    ({ CATALOG_ENTRIES: catalogEntries } = await server.ssrLoadModule("/src/data/catalogData.ts"));
     globalThis.window = {};
 });
 
@@ -181,6 +185,62 @@ test("about pages use SubPages banners and keep headings in content", () => {
     assertHeadingBelowBanner(profile);
     assert.ok(mission.includes("SubPages/mission.png"));
     assert.ok(culture.includes("SubPages/culture.png"));
+});
+
+test("each About Us page renders independently edited section headings and paragraphs", () => {
+    const routes = ["/about/company-profile", "/about/mission-vision", "/about/culture"];
+    for (const route of routes) {
+        const page = editorialPages[route];
+        const originalSections = page.sections;
+        try {
+            page.sections = [
+                { heading: "First edited heading", paragraphs: ["First edited paragraph", "Second edited paragraph"] },
+                { heading: "Second edited heading", paragraphs: ["Another edited paragraph"] },
+            ];
+            const markup = render(route, route, React.createElement(EditorialPage, { routeKey: route }));
+            assert.match(markup, /<h2[^>]*>First edited heading<\/h2>/);
+            assert.match(markup, /First edited paragraph/);
+            assert.match(markup, /Second edited paragraph/);
+            assert.match(markup, /<h2[^>]*>Second edited heading<\/h2>/);
+            assert.match(markup, /Another edited paragraph/);
+            assert.match(markup, /href="\/about\/company-profile"/);
+        } finally {
+            page.sections = originalSections;
+        }
+    }
+});
+
+test("catalog pages render per-page headings and multiple editable paragraphs", () => {
+    for (const category of ["services", "solutions", "industries"]) {
+        const entry = catalogEntries.find((item) => item.category === category);
+        const original = {
+            sections: entry.sections,
+            highlightsHeading: entry.highlightsHeading,
+            rolesHeading: entry.rolesHeading,
+        };
+        try {
+            entry.sections = [
+                { heading: "Custom section heading", paragraphs: ["Custom first paragraph", "Custom second paragraph"], bullets: ["Custom bullet"] },
+            ];
+            entry.highlightsHeading = "Custom highlights";
+            entry.rolesHeading = "Custom roles";
+            const path = `/${category}/${entry.slug}`;
+            const markup = render(path, `/${category}/:slug`, React.createElement(DetailPage, {
+                category, backPath: `/${category}`,
+            }));
+            assert.match(markup, /<h2[^>]*>Custom section heading<\/h2>/);
+            assert.match(markup, /Custom first paragraph/);
+            assert.match(markup, /Custom second paragraph/);
+            assert.match(markup, /Custom bullet/);
+            assert.match(markup, /Custom highlights/);
+            assert.match(markup, /Custom roles/);
+            assert.match(markup, /href="\/contact"/);
+        } finally {
+            entry.sections = original.sections;
+            entry.highlightsHeading = original.highlightsHeading;
+            entry.rolesHeading = original.rolesHeading;
+        }
+    }
 });
 
 test("careers pages use SubPages banners and keep headings in content", () => {

@@ -7,16 +7,11 @@
       "menuGroup": "About Us",
       "sections": [
         {
-          "heading": "Who We Are",
+          "heading": "",
           "paragraphs": [
-            "PRIMASOFT is an IT and Management consulting firm that offers a broad portfolio of technology and manpower staffing solutions. PRIMASOFT is differentiated by its tradition of unsurpassed technology expertise; its strong track record of delivery; and its experienced, enthusiastic people.",
+            "PRIMASOFT is an IT and Management consulting firm that offers a broad portfolio of technology and manpower staffing solutions. Our fundamental goal is to utilize our proven business expertise, industry knowledge and niche technology capabilities for the mutual benefit of our customers and partners through understanding and collaboration. We also endeavor to ensure better, faster sustainable and profitable business value and long-term growth. PRIMASOFT is committed to delivering innovation in new markets, increasing revenues in existing markets and keeping our customers ahead of their competitors",
+            "PRIMASOFT is differentiated by its tradition of unsurpassed technology expertise; its strong track record of delivery; and its experienced, enthusiastic people. We, at PRIMASOFT, measure our success by the success of our clients. PRIMASOFT has the solution for our client’s business problems through the use of advanced proven software technologies.",
             "PRIMASOFT's leadership in client and employee satisfaction has been recognized nationwide today."
-          ]
-        },
-        {
-          "heading": "Our Approach",
-          "paragraphs": [
-            "A leader in partnering with clients to deliver right manpower and technology solutions. PRIMASOFT's indepth knowledge of various technology and services domain enables us to provide the best end-to-end solutions and services to our clients. With our tried and tested problem solving approach we maximize the benefits of our clients."
           ]
         }
       ]

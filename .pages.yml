@@ -2,43 +2,11 @@ media:
   input: public/uploads
   output: /uploads
 
-content:
-  - name: navigation
-    label: Main navigation
-    type: file
-    path: src/data/content/navigation.json
-    fields:
-      - name: groups
-        label: Menu items
-        type: object
-        list:
-          collapsible:
-            collapsed: true
-            summary: "{label}"
-        fields:
-          - name: label
-            label: Menu label
-            type: string
-          - name: to
-            label: Existing route
-            type: string
-            readonly: true
-          - name: children
-            label: Submenu items
-            type: object
-            list:
-              collapsible:
-                collapsed: true
-                summary: "{label}"
-            fields:
-              - name: label
-                label: Menu label
-                type: string
-              - name: to
-                label: Existing route
-                type: string
-                readonly: true
+settings:
+  content:
+    merge: true
 
+content:
   - name: home-content
     label: Home page content
     type: file
@@ -59,9 +27,11 @@ content:
           - name: ctaLabel
             label: Button label
             type: string
+            hidden: true
           - name: ctaTo
             label: Button route
             type: string
+            hidden: true
       - name: slides
         label: Hero slides
         type: object
@@ -94,9 +64,11 @@ content:
           - name: ctaLabel
             label: Button label
             type: string
+            hidden: true
           - name: ctaTo
             label: Button route
             type: string
+            hidden: true
       - name: marqueeMessage
         label: Scrolling announcement
         type: text
@@ -140,7 +112,7 @@ content:
             type: string
 
   - name: website-text
-    label: Page headings, buttons & labels
+    label: Page headings & descriptions
     type: file
     path: src/data/content/website-text.json
     fields:
@@ -159,13 +131,13 @@ content:
           - { name: overviewLabel, label: Welcome section label, type: string }
           - { name: servicesHeading, label: Services heading, type: string }
           - { name: servicesDescription, label: Services description, type: text }
-          - { name: servicesLink, label: Services link text, type: string }
+          - { name: servicesLink, label: Services link text, type: string, hidden: true }
           - { name: solutionsHeading, label: Solutions heading, type: string }
           - { name: solutionsDescription, label: Solutions description, type: text }
-          - { name: solutionsLink, label: Solutions link text, type: string }
+          - { name: solutionsLink, label: Solutions link text, type: string, hidden: true }
           - { name: industriesHeading, label: Industries heading, type: string }
           - { name: industriesDescription, label: Industries description, type: text }
-          - { name: industriesLink, label: Industries link text, type: string }
+          - { name: industriesLink, label: Industries link text, type: string, hidden: true }
           - { name: testimonialsEyebrow, label: Testimonials section label, type: string }
           - { name: testimonialsHeading, label: Testimonials heading, type: string }
           - { name: clientsEyebrow, label: Clients section label, type: string }
@@ -197,7 +169,7 @@ content:
           - { name: solutionsSubtitle, label: Solutions page introduction, type: text }
           - { name: industriesTitle, label: Industries page title, type: string }
           - { name: industriesSubtitle, label: Industries page introduction, type: text }
-          - { name: moreLink, label: Card link text, type: string }
+          - { name: moreLink, label: Card link text, type: string, hidden: true }
           - { name: highlightsHeading, label: Focus areas heading, type: string }
           - { name: rolesHeading, label: Capabilities heading, type: string }
           - { name: contactHeading, label: Contact section heading, type: string }
@@ -205,7 +177,7 @@ content:
             label: Contact section description
             description: Keep {companyName} and {title} to include the company and page names.
             type: text
-          - { name: contactLink, label: Contact button text, type: string }
+          - { name: contactLink, label: Contact button text, type: string, hidden: true }
       - name: contact
         label: Contact page
         type: object
@@ -222,7 +194,7 @@ content:
           - { name: nameLabel, label: Name field label, type: string }
           - { name: emailFieldLabel, label: Email field label, type: string }
           - { name: messageLabel, label: Message field label, type: string }
-          - { name: submitLabel, label: Submit button, type: string }
+          - { name: submitLabel, label: Submit button, type: string, hidden: true }
           - { name: successMessage, label: Preview confirmation, type: text }
       - name: footer
         label: Footer labels
@@ -233,10 +205,10 @@ content:
           - { name: phoneLabel, label: Phone label, type: string }
           - { name: faxLabel, label: Fax label, type: string }
           - { name: emailLabel, label: Email label, type: string }
-          - { name: privacyLink, label: Privacy link, type: string }
-          - { name: termsLink, label: Terms link, type: string }
+          - { name: privacyLink, label: Privacy link, type: string, hidden: true }
+          - { name: termsLink, label: Terms link, type: string, hidden: true }
           - { name: developerLabel, label: Developer credit label, type: string }
-          - { name: developerName, label: Developer credit name, type: string }
+          - { name: developerName, label: Developer credit name, type: string, hidden: true }
           - { name: facebookLabel, label: Facebook accessibility label, type: string }
           - { name: twitterLabel, label: Twitter accessibility label, type: string }
           - { name: linkedinLabel, label: LinkedIn accessibility label, type: string }
@@ -245,13 +217,13 @@ content:
         type: object
         fields:
           - { name: eyebrow, label: Introduction, type: string }
-          - { name: backLink, label: Back link, type: string }
+          - { name: backLink, label: Back link, type: string, hidden: true }
           - { name: heading, label: Heading, type: string }
           - { name: usernameLabel, label: Username field label, type: string }
           - { name: passwordLabel, label: Password field label, type: string }
           - { name: usernamePlaceholder, label: Username placeholder, type: string }
           - { name: passwordPlaceholder, label: Password placeholder, type: string }
-          - { name: submitLabel, label: Submit button, type: string }
+          - { name: submitLabel, label: Submit button, type: string, hidden: true }
           - { name: missingCredentials, label: Missing credentials message, type: text }
           - name: previewMessage
             label: Preview confirmation
@@ -260,6 +232,7 @@ content:
       - name: accessibility
         label: Accessibility and carousel controls
         type: object
+        hidden: true
         fields:
           - { name: openMenu, label: Open navigation, type: string }
           - { name: closeMenu, label: Close navigation, type: string }
@@ -298,7 +271,7 @@ content:
           - { name: label, label: Section label, type: string }
           - { name: heading, label: Heading, type: string }
           - { name: description, label: Description, type: text }
-          - { name: projectLink, label: Project link text, type: string }
+          - { name: projectLink, label: Project link text, type: string, hidden: true }
           - { name: setupBeforeLink, label: Setup text before login link, type: string }
           - { name: setupAfterLink, label: Setup text after login link, type: string }
       - name: notFound
@@ -306,8 +279,8 @@ content:
         type: object
         fields:
           - { name: heading, label: Heading, type: string }
-          - { name: returnHome, label: Return home link, type: string }
-          - { name: backHome, label: Back home link, type: string }
+          - { name: returnHome, label: Return home link, type: string, hidden: true }
+          - { name: backHome, label: Back home link, type: string, hidden: true }
           - name: missingCatalog
             label: Missing catalog page message
             description: Keep {category} to include the section name.
@@ -316,6 +289,7 @@ content:
             label: Back to section link
             description: Keep {category} to include the section name.
             type: string
+            hidden: true
           - name: missingPage
             label: Missing page message
             description: Keep {route} to include the requested route.
@@ -328,17 +302,21 @@ content:
     format: json
     fields:
       - name: entries
-        label: Catalog entries
+        label: Select a page
         type: object
-        list: true
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{category}: {title}"
         fields:
           - name: slug
             label: URL slug
             type: string
-            readonly: true
+            hidden: true
           - name: category
             label: Section
             type: select
+            hidden: true
             options:
               values: [services, solutions, industries]
           - name: title
@@ -353,6 +331,32 @@ content:
           - name: overview
             label: Detail page overview
             type: text
+          - name: sections
+            label: Additional page sections
+            description: Add a section for each heading and its paragraphs.
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{index}. {heading}"
+            fields:
+              - name: heading
+                label: Section heading (H2)
+                type: string
+              - name: paragraphs
+                label: Paragraphs
+                type: text
+                required: true
+                list:
+                  min: 1
+              - name: bullets
+                label: Optional bullet points
+                type: string
+                list: true
+          - name: highlightsHeading
+            label: Key highlights heading
+            description: Leave blank to use the shared heading in Page headings & descriptions.
+            type: string
           - name: highlights
             label: Key highlights
             type: text
@@ -361,22 +365,29 @@ content:
             label: Roles or focus areas
             type: string
             list: true
+          - name: rolesHeading
+            label: Roles and focus areas heading
+            description: Leave blank to use the shared heading in Page headings & descriptions.
+            type: string
 
   - name: editorial-content
-    label: Editorial & careers pages
+    label: About Us & Careers pages
     type: file
     path: src/data/content/editorial-pages.json
     format: json
     fields:
       - name: pages
-        label: Pages
+        label: Select a page
         type: object
-        list: true
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{title}"
         fields:
           - name: slug
             label: Route
             type: string
-            readonly: true
+            hidden: true
           - name: title
             label: Page title
             type: string
@@ -389,17 +400,23 @@ content:
             options:
               values: [About Us, Services, Solutions, Industries, Careers, Contact Us]
           - name: sections
-            label: Content sections
+            label: Page headings and paragraphs
+            description: Open each section to edit its heading, paragraphs and optional bullet points.
             type: object
-            list: true
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{index}. {heading}"
             fields:
               - name: heading
-                label: Section heading
+                label: Section heading (H2)
                 type: string
               - name: paragraphs
                 label: Paragraphs
                 type: text
-                list: true
+                required: true
+                list:
+                  min: 1
               - name: bullets
                 label: Optional bullet points
                 type: string
@@ -426,6 +443,7 @@ content:
           - name: links
             label: Menu links
             type: object
+            hidden: true
             list: true
             fields:
               - name: id
@@ -446,6 +464,7 @@ content:
           - name: slug
             label: Route
             type: string
+            hidden: true
           - name: title
             label: Page title
             type: string

@@ -65,9 +65,29 @@ export const DomainDetailTemplate: React.FC<DomainDetailTemplateProps> = ({
 
                 <p className="text-slate-700 leading-relaxed">{entry.overview}</p>
 
+                {entry.sections?.map((section, index) => (
+                    <section key={index} className="space-y-3">
+                        {section.heading && (
+                            <h2 className="text-xl font-bold text-slate-900">{section.heading}</h2>
+                        )}
+                        {section.paragraphs.map((paragraph, paragraphIndex) => (
+                            <p key={paragraphIndex} className="text-slate-700 leading-relaxed">
+                                {paragraph}
+                            </p>
+                        ))}
+                        {section.bullets && section.bullets.length > 0 && (
+                            <ul className="list-disc list-inside space-y-1.5 text-sm text-slate-700">
+                                {section.bullets.map((bullet, bulletIndex) => (
+                                    <li key={bulletIndex}>{bullet}</li>
+                                ))}
+                            </ul>
+                        )}
+                    </section>
+                ))}
+
                 {entry.highlights.length > 0 && (
                     <div className="bg-slate-50 rounded-xl border border-slate-200 p-5">
-                        <h2 className="font-bold text-slate-900 mb-3">{websiteText.catalog.highlightsHeading}</h2>
+                        <h2 className="font-bold text-slate-900 mb-3">{entry.highlightsHeading || websiteText.catalog.highlightsHeading}</h2>
                         <ul className="list-disc list-inside space-y-1.5 text-sm text-slate-700">
                             {entry.highlights.map((point) => (
                                 <li key={point}>{point}</li>
@@ -79,7 +99,7 @@ export const DomainDetailTemplate: React.FC<DomainDetailTemplateProps> = ({
                 {entry.rolesOrFocus.length > 0 && (
                     <div>
                         <h2 className="font-bold text-slate-900 mb-3">
-                            {websiteText.catalog.rolesHeading}
+                            {entry.rolesHeading || websiteText.catalog.rolesHeading}
                         </h2>
                         <div className="flex flex-wrap gap-2">
                             {entry.rolesOrFocus.map((role) => (
