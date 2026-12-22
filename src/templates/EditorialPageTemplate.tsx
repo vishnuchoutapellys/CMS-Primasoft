@@ -7,6 +7,7 @@ interface EditorialPageTemplateProps {
     heroImage?: string;
     afterSectionId?: string;
     sectionContent?: React.ReactNode;
+    wideContent?: boolean;
 }
 
 export const EditorialPageTemplate: React.FC<EditorialPageTemplateProps> = ({
@@ -14,6 +15,7 @@ export const EditorialPageTemplate: React.FC<EditorialPageTemplateProps> = ({
     heroImage,
     afterSectionId,
     sectionContent,
+    wideContent,
 }) => {
     return (
         <div
@@ -23,7 +25,7 @@ export const EditorialPageTemplate: React.FC<EditorialPageTemplateProps> = ({
             {heroImage ? (
                 <>
                     <PageBanner image={heroImage} />
-                    <div className="border-b border-slate-200 pb-5 editorial-banner-content page-banner-heading">
+                    <div className={`border-b border-slate-200 pb-5 editorial-banner-content page-banner-heading${wideContent ? " careers-banner-content" : ""}`}>
                         <span className="text-xs font-bold uppercase tracking-wider text-sky-700">
                             {page.menuGroup}
                         </span>
@@ -41,7 +43,7 @@ export const EditorialPageTemplate: React.FC<EditorialPageTemplateProps> = ({
                 </div>
             )}
 
-            <div className={`space-y-8${heroImage ? " editorial-banner-content" : ""}`}>
+            <div className={`space-y-8${heroImage ? " editorial-banner-content" : ""}${wideContent ? " careers-banner-content" : ""}`}>
                 {page.sections.map((sec, index) => (
                     <React.Fragment key={sec.id ?? index}>
                     <section className="space-y-3">

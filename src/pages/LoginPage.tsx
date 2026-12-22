@@ -38,7 +38,7 @@ export const LoginPage: React.FC = () => {
                 if (!data || typeof data !== "object" || !("authenticated" in data) || data.authenticated !== true) {
                     throw new Error("Login response was invalid.");
                 }
-                navigate("/careers");
+                navigate("/dashboard", { replace: true });
             }
         } catch (error) {
             console.error("Jobs login request failed.", error);

@@ -258,10 +258,12 @@ test("careers pages use SubPages banners and keep headings in content", () => {
 
     assert.ok(jobs.includes("SubPages/Careers.jpg"));
     assert.match(jobs, /Job Postings/);
+    assert.match(jobs, /editorial-banner-content careers-banner-content/);
     assertHeadingBelowBanner(jobs);
     assert.match(lca, /src="\/SubPages\/LCA\.jpg"/);
     assert.match(lca, /class="page-banner__image"/);
     assert.match(lca, /Labor Condition Application Information/);
+    assert.doesNotMatch(lca, /careers-banner-content/);
 });
 
 test("job postings are public and render the CMS fields on the careers route", () => {
@@ -277,6 +279,22 @@ test("job postings are public and render the CMS fields on the careers route", (
         assert.ok(markup.includes(value));
     }
     assert.match(renderToStaticMarkup(React.createElement(JobPostingsView, { ...props, jobs: [] })), /no job postings/i);
+    const longDescription = `Intro ${"a".repeat(200)}\nFull details here.`;
+    const longMarkup = renderToStaticMarkup(React.createElement(JobPostingsView, {
+        ...props,
+        jobs: [{ ...props.jobs[0], description: longDescription }],
+    }));
+    const preview = longMarkup.match(/<p class="break-words text-slate-600">([^<]*)<\/p>/)?.[1];
+    assert.ok(preview && Array.from(preview).length === 160 && preview.endsWith("..."));
+    assert.match(longMarkup, /aria-expanded="false"/);
+    assert.match(longMarkup, /hidden="" class="job-posting-details/);
+    assert.ok(longMarkup.includes(longDescription));
+    const exactDescription = "x".repeat(160);
+    const exactMarkup = renderToStaticMarkup(React.createElement(JobPostingsView, {
+        ...props,
+        jobs: [{ ...props.jobs[0], description: exactDescription }],
+    }));
+    assert.ok(exactMarkup.includes(`>${exactDescription}</p>`));
 
     jobContent.jobs.push(props.jobs[0]);
     try {
@@ -464,7 +482,8 @@ test("mobile navigation exposes collapsed menu and submenu controls", () => {
     assert.match(markup, /aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-navigation"/);
     assert.match(markup, /aria-label="Show Services submenu" aria-expanded="false" aria-controls="submenu-services"/);
     assert.match(markup, /id="submenu-services"[^>]*>.*href="\/services\/consulting"/);
-    assert.match(markup, /href="\/dashboard"[^>]*>Dashboard<\/a>/);
+    assert.doesNotMatch(markup, /href="\/dashboard"/);
+    assert.match(markup, /href="\/login"[^>]*>Login<\/a>/);
 });
 
 test("footer preserves committed copyright and links alongside developer credit", () => {

@@ -55,7 +55,8 @@ empty-list message, and add, edit, reorder, or delete postings. Enter a Job ID,
 created date, location, and description, then save. The Vercel deployment
 connected to `main` will rebuild from that commit.
 On `/careers` the jobs table appears after the Join section for every visitor,
-without signing in; the empty list shows a message instead.
+without signing in. Select a Job ID or **View details** to show the full posting;
+the empty list shows a message instead.
 
 **The jobs are public:** they are committed to this public repository and
 included in the site's build. Do not enter private information.
@@ -76,7 +77,9 @@ The repository owner must complete these Vercel steps before login will work:
    Vercel tracks limits per region, so the rule is not a global brute-force
    guarantee. Use a strong password.
 3. Redeploy after setting the variables. Open `/login` to sign in or sign out.
-   Viewing job postings does not require login. Sessions last
+   Successful login opens `/dashboard`, which redirects to Pages CMS; Pages CMS
+   requires its own sign-in and repository permissions. Viewing job postings
+   does not require login. Sessions last
    eight hours; changing `JOBS_SESSION_SECRET` and redeploying invalidates
    existing sessions. `npm run dev` alone does not run Vercel Functions.
 

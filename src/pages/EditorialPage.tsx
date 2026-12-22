@@ -30,6 +30,7 @@ export const EditorialPage: React.FC<EditorialPageProps> = ({ routeKey }) => {
                     heroImage={HERO_IMAGES[routeKey]}
                     afterSectionId={routeKey === "/careers" ? "careers-join" : undefined}
                     sectionContent={routeKey === "/careers" ? <CareerJobPostings /> : undefined}
+                    wideContent={routeKey === "/careers"}
                 />
             ) : (
                 <div className="max-w-4xl mx-auto px-6 py-16 text-center space-y-4">

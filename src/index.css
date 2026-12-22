@@ -290,6 +290,59 @@ main.flex-1 > div.page-banner-layout {
   margin-right: 0;
 }
 
+.editorial-banner-content.careers-banner-content {
+  width: 100%;
+  max-width: none;
+  margin-inline: 0;
+  padding-inline: clamp(1rem, 3vw, 3rem);
+}
+
+.job-posting-details[hidden] {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .job-postings-table,
+  .job-postings-table tbody,
+  .job-postings-table tr,
+  .job-postings-table td {
+    display: block;
+  }
+
+  .job-postings-table thead,
+  .job-postings-table colgroup {
+    display: none;
+  }
+
+  .job-postings-table .job-posting-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    padding: 1.25rem;
+  }
+
+  .job-posting-row td {
+    min-width: 0;
+    padding: 0;
+  }
+
+  .job-posting-row td::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 0.25rem;
+    color: #64748b;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .job-posting-summary {
+    grid-column: 1 / -1;
+  }
+
+}
+
 main.flex-1 .grid > .rounded-xl,
 main.flex-1 .grid > .rounded-2xl,
 main.flex-1 .grid > article,
