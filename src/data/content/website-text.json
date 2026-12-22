@@ -110,7 +110,7 @@
     "emailFieldLabel": "Email Address",
     "messageLabel": "Requirement / Message",
     "submitLabel": "Submit Inquiry",
-    "successMessage": "Thank you. Your inquiry has been recorded locally for this preview."
+    "successMessage": "Thank you. Your inquiry has been submitted."
   },
   "footer": {
     "socialHeading": "FOLLOW US",

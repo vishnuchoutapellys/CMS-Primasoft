@@ -1,5 +1,5 @@
 import websiteText from "../data/content/website-text.json";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { PrimaSoftBrandMark } from "../components/PrimaSoftBrandMark";
 import { useSiteContent } from "../context/SiteContentContext";
@@ -11,6 +11,28 @@ export const LoginPage: React.FC = () => {
     const [password, setPassword] = useState("");
     const [statusMessage, setStatusMessage] = useState<string | null>(null);
     const [submitting, setSubmitting] = useState(false);
+    const [signedIn, setSignedIn] = useState(false);
+
+    useEffect(() => {
+        const controller = new AbortController();
+        const checkSession = async () => {
+            try {
+                const result = await fetch("/api/auth", { signal: controller.signal, cache: "no-store" });
+                if (!result.ok) throw new Error(`Session request failed: ${result.status}`);
+                const data: unknown = await result.json();
+                if (!data || typeof data !== "object" || !("authenticated" in data) || typeof data.authenticated !== "boolean") {
+                    throw new Error("Session response was invalid.");
+                }
+                setSignedIn(data.authenticated);
+            } catch (error) {
+                if (controller.signal.aborted) return;
+                console.error("Unable to check the login session.", error);
+                setStatusMessage((message) => message ?? "Unable to check your sign-in status. Please refresh and try again.");
+            }
+        };
+        void checkSession();
+        return () => controller.abort();
+    }, []);
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
@@ -54,9 +76,11 @@ export const LoginPage: React.FC = () => {
         try {
             const result = await fetch("/api/auth", { method: "DELETE", cache: "no-store" });
             if (!result.ok) throw new Error(`Sign-out request failed: ${result.status}`);
-            setUsername("");
-            setPassword("");
-            setStatusMessage("You have signed out.");
+            const data: unknown = await result.json();
+            if (!data || typeof data !== "object" || !("authenticated" in data) || data.authenticated !== false) {
+                throw new Error("Sign-out response was invalid.");
+            }
+            navigate("/", { replace: true, state: { signedOut: true } });
         } catch (error) {
             console.error("Unable to sign out.", error);
             setStatusMessage("Could not sign out. Please try again.");
@@ -143,16 +167,18 @@ export const LoginPage: React.FC = () => {
                             </button>
                         </div>
                     </form>
-                    <div className="mt-4 text-center">
-                        <button
-                            type="button"
-                            onClick={() => void handleSignOut()}
-                            disabled={submitting}
-                            className="text-xs font-semibold text-sky-400 hover:underline disabled:opacity-50"
-                        >
-                            Sign out
-                        </button>
-                    </div>
+                    {signedIn && (
+                        <div className="mt-4 text-center">
+                            <button
+                                type="button"
+                                onClick={() => void handleSignOut()}
+                                disabled={submitting}
+                                className="text-xs font-semibold text-sky-400 hover:underline disabled:opacity-50"
+                            >
+                                Sign out
+                            </button>
+                        </div>
+                    )}
                 </div>
             </div>
 

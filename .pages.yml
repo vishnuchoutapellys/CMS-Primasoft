@@ -132,7 +132,7 @@ content:
             label: Fax
             type: string
           - name: email
-            label: Email
+            label: Contact email and inquiry recipient
             type: string
           - name: copyright
             label: Copyright text
@@ -222,7 +222,7 @@ content:
           - { name: emailFieldLabel, label: Email field label, type: string }
           - { name: messageLabel, label: Message field label, type: string }
           - { name: submitLabel, label: Submit button, type: string, hidden: true }
-          - { name: successMessage, label: Preview confirmation, type: text }
+          - { name: successMessage, label: Inquiry submission confirmation, type: text }
       - name: footer
         label: Footer labels
         type: object

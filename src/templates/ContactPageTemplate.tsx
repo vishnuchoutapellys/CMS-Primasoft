@@ -8,15 +8,45 @@ export const ContactPageTemplate: React.FC = () => {
     const [name, setName] = useState("");
     const [email, setEmail] = useState("");
     const [message, setMessage] = useState("");
-    const [submitted, setSubmitted] = useState(false);
+    const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
 
-    const handleSubmit = (e: React.FormEvent) => {
+    const updateField = (setter: (value: string) => void, value: string) => {
+        setter(value);
+        if (status !== "idle") setStatus("idle");
+    };
+
+    const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
-        if (!name.trim() || !email.trim() || !message.trim()) return;
-        setSubmitted(true);
-        setName("");
-        setEmail("");
-        setMessage("");
+        if (!name.trim() || !email.trim() || !message.trim()) {
+            setStatus("error");
+            return;
+        }
+        setStatus("sending");
+        try {
+            const response = await fetch("/api/contact", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ name, email, message }),
+            });
+            if (!response.ok) {
+                console.error(`Contact inquiry failed (status ${response.status}).`);
+                setStatus("error");
+                return;
+            }
+            const result: unknown = await response.json();
+            if (!result || typeof result !== "object" || !("sent" in result) || result.sent !== true) {
+                console.error("Contact inquiry returned an unexpected response.");
+                setStatus("error");
+                return;
+            }
+            setStatus("success");
+            setName("");
+            setEmail("");
+            setMessage("");
+        } catch (error) {
+            console.error("Contact inquiry could not be confirmed.", error);
+            setStatus("error");
+        }
     };
 
     return (
@@ -54,60 +84,77 @@ export const ContactPageTemplate: React.FC = () => {
                 <div className="lg:col-span-7">
                     <form
                         onSubmit={handleSubmit}
+                        aria-busy={status === "sending"}
                         className="rounded-xl border border-slate-200 p-6 bg-white space-y-4"
                     >
                         <h2 className="text-lg font-bold text-slate-900">{websiteText.contact.formHeading}</h2>
 
-                        {submitted && (
-                            <div className="rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm px-4 py-3">
+                        {status === "success" && (
+                            <div role="status" className="rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm px-4 py-3">
                                 {websiteText.contact.successMessage}
+                            </div>
+                        )}
+                        {status === "error" && (
+                            <div role="alert" className="rounded-lg bg-red-50 border border-red-200 text-red-800 text-sm px-4 py-3">
+                                We could not confirm your inquiry. Please check your details and try again, or email{" "}
+                                <a href={`mailto:${contactInfo.email}`} className="underline">{contactInfo.email}</a>.
                             </div>
                         )}
 
                         <div>
-                            <label className="block text-xs font-semibold text-slate-700 mb-1">
+                            <label htmlFor="contact-name" className="block text-xs font-semibold text-slate-700 mb-1">
                                 {websiteText.contact.nameLabel}
                             </label>
                             <input
                                 type="text"
+                                id="contact-name"
                                 required
+                                maxLength={100}
+                                disabled={status === "sending"}
                                 value={name}
-                                onChange={(e) => setName(e.target.value)}
+                                onChange={(e) => updateField(setName, e.target.value)}
                                 className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
                             />
                         </div>
 
                         <div>
-                            <label className="block text-xs font-semibold text-slate-700 mb-1">
+                            <label htmlFor="contact-email" className="block text-xs font-semibold text-slate-700 mb-1">
                                 {websiteText.contact.emailFieldLabel}
                             </label>
                             <input
                                 type="email"
+                                id="contact-email"
                                 required
+                                maxLength={254}
+                                disabled={status === "sending"}
                                 value={email}
-                                onChange={(e) => setEmail(e.target.value)}
+                                onChange={(e) => updateField(setEmail, e.target.value)}
                                 className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
                             />
                         </div>
 
                         <div>
-                            <label className="block text-xs font-semibold text-slate-700 mb-1">
+                            <label htmlFor="contact-message" className="block text-xs font-semibold text-slate-700 mb-1">
                                 {websiteText.contact.messageLabel}
                             </label>
                             <textarea
+                                id="contact-message"
                                 rows={4}
                                 required
+                                maxLength={5000}
+                                disabled={status === "sending"}
                                 value={message}
-                                onChange={(e) => setMessage(e.target.value)}
+                                onChange={(e) => updateField(setMessage, e.target.value)}
                                 className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
                             />
                         </div>
 
                         <button
                             type="submit"
-                            className="bg-sky-700 hover:bg-sky-600 text-white text-sm font-semibold px-5 py-2.5 rounded-lg"
+                            disabled={status === "sending"}
+                            className="bg-sky-700 hover:bg-sky-600 disabled:opacity-60 text-white text-sm font-semibold px-5 py-2.5 rounded-lg"
                         >
-                            {websiteText.contact.submitLabel}
+                            {status === "sending" ? "Sending..." : websiteText.contact.submitLabel}
                         </button>
                     </form>
                 </div>

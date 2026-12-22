@@ -45,8 +45,44 @@ tokens if that information should appear. Editorial and catalog text is plain
 text, not Markdown.
 Text embedded inside existing images, including logos and the E-Verify graphic,
 is part of the image rather than editable text. Replacing such artwork requires
-an appropriate replacement image. The contact form remains a frontend preview;
-editing its labels does not add message delivery.
+an appropriate replacement image.
+
+### Contact inquiries
+
+The contact form sends the visitor's name, email, and message through a Vercel
+Function and Resend. Its recipient is the **Home page content → Contact
+details → Email** value in Pages CMS, currently `info@primasoftus.com`. A CMS
+change to that email also changes the recipient after the resulting deployment.
+The visitor's email is used as the reply-to address. The confirmation means
+Resend accepted the message; it does not guarantee delivery to the mailbox.
+
+Before using the form, the owner must:
+
+1. Create a Resend account on its free plan and
+   [verify a domain](https://resend.com/docs/add-a-domain) they control. Do not
+   enable billing. Resend's free plan currently allows 100 emails per day and
+   3,000 per month; verify the [current limits](https://resend.com/pricing).
+2. Create a Resend API key and, in the existing Vercel project's Production
+   environment variables, set `RESEND_API_KEY` to that key and
+   `CONTACT_FROM_EMAIL` to a sender on the verified domain, such as
+   `website@your-verified-domain.com`. The sender and recipient may differ.
+   Never commit the key or use a `VITE_` prefix. Add the variables to Preview
+   separately only if preview deployments should send real emails.
+3. Before enabling the public form, configure and publish an IP-based Vercel
+   Firewall rate limit for `POST /api/contact` returning 429, alongside the
+   existing login protection described below. Consult
+   [Vercel's rate-limiting documentation](https://vercel.com/docs/vercel-firewall/vercel-waf/rate-limiting).
+   Hobby projects have a limited number of custom rate-limit rules: if the
+   login rule uses the available rule, combine both POST paths in that rule
+   with an appropriate shared limit, or use another suitable protection.
+   Limits are per region and cannot prevent distributed abuse or guarantee
+   that the free email quota will not be exhausted.
+4. Redeploy after setting the variables. Submit a test inquiry to confirm it
+   arrives, and check Vercel Function logs and Resend activity if it does not.
+   A failed or unconfirmed submission leaves the visitor's entries in the form.
+   `npm run dev` alone does not run Vercel Functions.
+
+No Resend or Vercel account settings are changed by this repository.
 
 ### Jobs and login
 
@@ -77,6 +113,9 @@ The repository owner must complete these Vercel steps before login will work:
    Vercel tracks limits per region, so the rule is not a global brute-force
    guarantee. Use a strong password.
 3. Redeploy after setting the variables. Open `/login` to sign in or sign out.
+   The sign-out control appears when the site session is active. Signing out
+   returns to the home page and does not sign you out of Pages CMS; use the
+   Pages CMS account menu to end that separate session.
    Successful login opens `/dashboard`, which redirects to Pages CMS; Pages CMS
    requires its own sign-in and repository permissions. Viewing job postings
    does not require login. Sessions last

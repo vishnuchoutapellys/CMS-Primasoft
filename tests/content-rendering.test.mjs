@@ -55,9 +55,9 @@ after(async () => {
     await server?.close();
 });
 
-function render(path, route, element) {
+function render(path, route, element, state) {
     return renderToStaticMarkup(
-        React.createElement(MemoryRouter, { initialEntries: [path] },
+        React.createElement(MemoryRouter, { initialEntries: [{ pathname: path, state }] },
             React.createElement(SiteContentProvider, null,
                 React.createElement(Routes, null,
                     React.createElement(Route, { path: route, element })
@@ -149,6 +149,17 @@ test("CMS-edited labels and menu text render across public pages", () => {
         websiteText.home.clients[0].label = original.clientLabel;
         websiteText.accessibility.openMenu = original.openMenu;
     }
+});
+
+test("contact form renders accessible, bounded fields without a preview-only confirmation", () => {
+    const contact = render("/contact", "/contact", React.createElement(ContactPage));
+    assert.match(contact, /<label for="contact-name"/);
+    assert.match(contact, /<label for="contact-email"/);
+    assert.match(contact, /<label for="contact-message"/);
+    assert.match(contact, /id="contact-name"[^>]*maxlength="100"/i);
+    assert.match(contact, /id="contact-email"[^>]*maxlength="254"/i);
+    assert.match(contact, /id="contact-message"[^>]*maxlength="5000"/i);
+    assert.doesNotMatch(contact, /recorded locally for this preview/);
 });
 
 test("CMS-edited shared labels render on detail and login pages", () => {
@@ -496,11 +507,21 @@ test("footer preserves committed copyright and links alongside developer credit"
     assert.match(markup, /href="https:\/\/www\.vrcoders\.in\/"[^>]*>VRCoders<\/a>/);
 });
 
-test("login retains its branding and provides sign-out", () => {
+test("login retains its branding and hides sign-out until a session is verified", () => {
     const markup = render("/login", "/login", React.createElement(LoginPage));
 
     assert.match(markup, /<img[^>]*src="\/pslogo\.png"[^>]*alt="PrimaSoft"/);
     assert.match(markup, /href="\/"[^>]*>← Back to Website<\/a>/);
     assert.match(markup, /SubPages\/Login\.jpg/);
-    assert.match(markup, />Sign out<\/button>/);
+    assert.doesNotMatch(markup, />Sign out<\/button>/);
+    assert.doesNotMatch(markup, /You have signed out/);
+});
+
+test("the home page only shows the sign-out confirmation after sign-out", () => {
+    const normal = render("/", "/", React.createElement(HomePage));
+    const signedOut = render("/", "/", React.createElement(HomePage), { signedOut: true });
+    assert.doesNotMatch(normal, /You have signed out/);
+    assert.match(signedOut, /role="status"/);
+    assert.match(signedOut, /You have signed out/);
+    assert.match(signedOut, />Dismiss<\/button>/);
 });
