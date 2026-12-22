@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import { PageLayout } from "../templates/PageLayout";
 import { EditorialPageTemplate } from "../templates/EditorialPageTemplate";
 import { useSiteContent } from "../context/SiteContentContext";
+import { CareerJobPostings } from "../components/CareerJobPostings";
 
 interface EditorialPageProps {
     routeKey: string;
@@ -27,6 +28,8 @@ export const EditorialPage: React.FC<EditorialPageProps> = ({ routeKey }) => {
                 <EditorialPageTemplate
                     page={record}
                     heroImage={HERO_IMAGES[routeKey]}
+                    afterSectionId={routeKey === "/careers" ? "careers-join" : undefined}
+                    sectionContent={routeKey === "/careers" ? <CareerJobPostings /> : undefined}
                 />
             ) : (
                 <div className="max-w-4xl mx-auto px-6 py-16 text-center space-y-4">

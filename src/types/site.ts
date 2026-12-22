@@ -41,9 +41,17 @@ export interface CatalogEntry {
 }
 
 export interface EditorialSection {
+    id?: string;
     heading: string;
     paragraphs: string[];
     bullets?: string[];
+}
+
+export interface JobPosting {
+    jobId: string;
+    createdDate: string;
+    location: string;
+    description: string;
 }
 
 export interface PageRecord {

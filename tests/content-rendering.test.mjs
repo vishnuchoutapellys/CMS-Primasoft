@@ -18,10 +18,14 @@ let TestimonialsSection;
 let Navbar;
 let Footer;
 let LoginPage;
+let CareerJobPostings;
+let JobPostingsView;
+let EditorialPageTemplate;
 let websiteText;
 let navigation;
 let editorialPages;
 let catalogEntries;
+let jobContent;
 const originalWindow = globalThis.window;
 
 before(async () => {
@@ -36,8 +40,11 @@ before(async () => {
     ({ Navbar } = await server.ssrLoadModule("/src/components/Navbar.tsx"));
     ({ Footer } = await server.ssrLoadModule("/src/components/Footer.tsx"));
     ({ LoginPage } = await server.ssrLoadModule("/src/pages/LoginPage.tsx"));
+    ({ CareerJobPostings, JobPostingsView } = await server.ssrLoadModule("/src/components/CareerJobPostings.tsx"));
+    ({ EditorialPageTemplate } = await server.ssrLoadModule("/src/templates/EditorialPageTemplate.tsx"));
     ({ default: websiteText } = await server.ssrLoadModule("/src/data/content/website-text.json"));
     ({ default: navigation } = await server.ssrLoadModule("/src/data/content/navigation.json"));
+    ({ default: jobContent } = await server.ssrLoadModule("/src/data/content/jobs.json"));
     ({ EDITORIAL_PAGES: editorialPages } = await server.ssrLoadModule("/src/data/pagesData.ts"));
     ({ CATALOG_ENTRIES: catalogEntries } = await server.ssrLoadModule("/src/data/catalogData.ts"));
     globalThis.window = {};
@@ -257,6 +264,53 @@ test("careers pages use SubPages banners and keep headings in content", () => {
     assert.match(lca, /Labor Condition Application Information/);
 });
 
+test("job postings are public and render the CMS fields on the careers route", () => {
+    assert.ok(renderToStaticMarkup(React.createElement(CareerJobPostings)).includes(jobContent.heading));
+    const props = {
+        jobs: [{ jobId: "JOB-123", createdDate: "2026-03-20", location: "Remote", description: "Build useful software." }],
+        heading: "Edited job heading",
+        emptyMessage: "No job postings available.",
+    };
+    const markup = renderToStaticMarkup(React.createElement(JobPostingsView, props));
+    assert.match(markup, /Edited job heading/);
+    for (const value of ["Job ID", "Created Date", "Location", "Job Description", "JOB-123", "2026-03-20", "Remote", "Build useful software."]) {
+        assert.ok(markup.includes(value));
+    }
+    assert.match(renderToStaticMarkup(React.createElement(JobPostingsView, { ...props, jobs: [] })), /no job postings/i);
+
+    jobContent.jobs.push(props.jobs[0]);
+    try {
+        const careers = render("/careers", "/careers", React.createElement(EditorialPage, { routeKey: "/careers" }));
+        assert.ok(careers.indexOf("Join Our Consulting &amp; Delivery Team") < careers.indexOf("JOB-123"));
+        assert.match(careers, /JOB-123/);
+        assert.match(careers, /Build useful software\./);
+        assert.doesNotMatch(careers, /Job postings are unavailable/);
+    } finally {
+        jobContent.jobs.pop();
+    }
+});
+
+test("career job content follows the editable join section even when it is renamed or reordered", () => {
+    const page = {
+        title: "Careers",
+        subtitle: "Careers subtitle",
+        menuGroup: "Careers",
+        sections: [
+            { heading: "Another section", paragraphs: ["Other text"] },
+            { id: "careers-join", heading: "Edited join heading", paragraphs: ["Edited join paragraph"] },
+            { heading: "Final section", paragraphs: ["Final text"] },
+        ],
+    };
+    const markup = renderToStaticMarkup(React.createElement(EditorialPageTemplate, {
+        page,
+        afterSectionId: "careers-join",
+        sectionContent: React.createElement("div", null, "Job table marker"),
+    }));
+    assert.ok(markup.indexOf("Edited join paragraph") < markup.indexOf("Job table marker"));
+    assert.ok(markup.indexOf("Job table marker") < markup.indexOf("Final section"));
+    assert.match(markup, /Other text/);
+});
+
 test("main catalog pages and contact keep headings below their banners", () => {
     const categories = [
         ["services", "Services.jpg"],
@@ -423,10 +477,11 @@ test("footer preserves committed copyright and links alongside developer credit"
     assert.match(markup, /href="https:\/\/www\.vrcoders\.in\/"[^>]*>VRCoders<\/a>/);
 });
 
-test("login displays the same PrimaSoft logo and retains the home link", () => {
+test("login retains its branding and provides sign-out", () => {
     const markup = render("/login", "/login", React.createElement(LoginPage));
 
     assert.match(markup, /<img[^>]*src="\/pslogo\.png"[^>]*alt="PrimaSoft"/);
     assert.match(markup, /href="\/"[^>]*>← Back to Website<\/a>/);
     assert.match(markup, /SubPages\/Login\.jpg/);
+    assert.match(markup, />Sign out<\/button>/);
 });

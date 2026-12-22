@@ -1,24 +1,68 @@
 import websiteText from "../data/content/website-text.json";
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { PrimaSoftBrandMark } from "../components/PrimaSoftBrandMark";
 import { useSiteContent } from "../context/SiteContentContext";
 
 export const LoginPage: React.FC = () => {
     const { content: { contactInfo } } = useSiteContent();
+    const navigate = useNavigate();
     const [username, setUsername] = useState("");
     const [password, setPassword] = useState("");
     const [statusMessage, setStatusMessage] = useState<string | null>(null);
+    const [submitting, setSubmitting] = useState(false);
 
-    const handleSubmit = (e: React.FormEvent) => {
+    const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
         if (!username.trim() || !password.trim()) {
             setStatusMessage(websiteText.login.missingCredentials);
             return;
         }
-        setStatusMessage(
-            websiteText.login.previewMessage.replace("{username}", username.trim())
-        );
+        setSubmitting(true);
+        setStatusMessage(null);
+        try {
+            const result = await fetch("/api/auth", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ username: username.trim(), password }),
+            });
+            if (result.status === 401) {
+                setStatusMessage("Incorrect username or password.");
+            } else if (result.status === 429) {
+                setStatusMessage("Too many attempts. Please wait and try again.");
+            } else if (!result.ok) {
+                console.error("Jobs login failed.", result.status);
+                setStatusMessage("Login is unavailable. Please contact the site owner.");
+            } else {
+                const data: unknown = await result.json();
+                if (!data || typeof data !== "object" || !("authenticated" in data) || data.authenticated !== true) {
+                    throw new Error("Login response was invalid.");
+                }
+                navigate("/careers");
+            }
+        } catch (error) {
+            console.error("Jobs login request failed.", error);
+            setStatusMessage("Login is unavailable. Please try again later.");
+        } finally {
+            setSubmitting(false);
+        }
+    };
+
+    const handleSignOut = async () => {
+        setSubmitting(true);
+        setStatusMessage(null);
+        try {
+            const result = await fetch("/api/auth", { method: "DELETE", cache: "no-store" });
+            if (!result.ok) throw new Error(`Sign-out request failed: ${result.status}`);
+            setUsername("");
+            setPassword("");
+            setStatusMessage("You have signed out.");
+        } catch (error) {
+            console.error("Unable to sign out.", error);
+            setStatusMessage("Could not sign out. Please try again.");
+        } finally {
+            setSubmitting(false);
+        }
     };
 
     return (
@@ -53,12 +97,12 @@ export const LoginPage: React.FC = () => {
                     </h1>
 
                     {statusMessage && (
-                        <div className="mt-4 rounded-lg border border-sky-500/40 bg-sky-950/60 px-3.5 py-2.5 text-xs text-sky-200">
+                        <div role="alert" className="mt-4 rounded-lg border border-sky-500/40 bg-sky-950/60 px-3.5 py-2.5 text-xs text-sky-200">
                             {statusMessage}
                         </div>
                     )}
 
-                    <form onSubmit={handleSubmit} className="mt-5 space-y-4">
+                    <form onSubmit={(event) => void handleSubmit(event)} className="mt-5 space-y-4">
                         <div>
                             <label htmlFor="login-username" className="sr-only">
                                 {websiteText.login.usernameLabel}
@@ -66,6 +110,7 @@ export const LoginPage: React.FC = () => {
                             <input
                                 id="login-username"
                                 type="text"
+                                autoComplete="username"
                                 placeholder={websiteText.login.usernamePlaceholder}
                                 value={username}
                                 onChange={(e) => setUsername(e.target.value)}
@@ -80,6 +125,7 @@ export const LoginPage: React.FC = () => {
                             <input
                                 id="login-password"
                                 type="password"
+                                autoComplete="current-password"
                                 placeholder={websiteText.login.passwordPlaceholder}
                                 value={password}
                                 onChange={(e) => setPassword(e.target.value)}
@@ -90,12 +136,23 @@ export const LoginPage: React.FC = () => {
                         <div className="pt-2 flex justify-center">
                             <button
                                 type="submit"
+                                disabled={submitting}
                                 className="w-full sm:w-auto rounded-lg bg-cyan-600 hover:bg-cyan-500 active:bg-cyan-700 text-white text-sm font-semibold px-6 py-2.5 shadow-sm transition cursor-pointer"
                             >
                                 {websiteText.login.submitLabel}
                             </button>
                         </div>
                     </form>
+                    <div className="mt-4 text-center">
+                        <button
+                            type="button"
+                            onClick={() => void handleSignOut()}
+                            disabled={submitting}
+                            className="text-xs font-semibold text-sky-400 hover:underline disabled:opacity-50"
+                        >
+                            Sign out
+                        </button>
+                    </div>
                 </div>
             </div>
 

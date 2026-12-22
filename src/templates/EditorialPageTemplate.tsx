@@ -5,11 +5,15 @@ import { PageBanner } from "../components/PageBanner";
 interface EditorialPageTemplateProps {
     page: PageRecord;
     heroImage?: string;
+    afterSectionId?: string;
+    sectionContent?: React.ReactNode;
 }
 
 export const EditorialPageTemplate: React.FC<EditorialPageTemplateProps> = ({
     page,
     heroImage,
+    afterSectionId,
+    sectionContent,
 }) => {
     return (
         <div
@@ -38,8 +42,9 @@ export const EditorialPageTemplate: React.FC<EditorialPageTemplateProps> = ({
             )}
 
             <div className={`space-y-8${heroImage ? " editorial-banner-content" : ""}`}>
-                {page.sections.map((sec) => (
-                    <section key={sec.heading} className="space-y-3">
+                {page.sections.map((sec, index) => (
+                    <React.Fragment key={sec.id ?? index}>
+                    <section className="space-y-3">
                         <h2 className="text-xl font-bold text-slate-900">{sec.heading}</h2>
                         {sec.paragraphs.map((para, idx) => (
                             <p key={idx} className="text-slate-700 leading-relaxed">
@@ -54,7 +59,10 @@ export const EditorialPageTemplate: React.FC<EditorialPageTemplateProps> = ({
                             </ul>
                         )}
                     </section>
+                    {sec.id === afterSectionId && afterSectionId && sectionContent}
+                    </React.Fragment>
                 ))}
+                {afterSectionId && !page.sections.some((section) => section.id === afterSectionId) && sectionContent}
             </div>
         </div>
     );

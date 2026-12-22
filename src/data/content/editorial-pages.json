@@ -71,6 +71,7 @@
       "menuGroup": "Careers",
       "sections": [
         {
+          "id": "careers-join",
           "heading": "Join Our Consulting & Delivery Team",
           "paragraphs": [
             "PrimaSoft Inc recruits technology and consulting professionals across software development, analysis, architecture, quality assurance, data warehousing, and database administration.",

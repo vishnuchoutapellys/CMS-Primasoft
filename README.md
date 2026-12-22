@@ -45,12 +45,46 @@ tokens if that information should appear. Editorial and catalog text is plain
 text, not Markdown.
 Text embedded inside existing images, including logos and the E-Verify graphic,
 is part of the image rather than editable text. Replacing such artwork requires
-an appropriate replacement image. The contact and login forms remain frontend
-previews; editing their labels does not add message delivery or authentication.
+an appropriate replacement image. The contact form remains a frontend preview;
+editing its labels does not add message delivery.
 
-This repository had no checked-in GitHub Actions or hosting configuration, so
-the owner must confirm the existing external host is connected to the `main`
-branch. No hosting provider was changed here.
+### Jobs and login
+
+The **Job postings** sidebar in Pages CMS lets editors change the heading and
+empty-list message, and add, edit, reorder, or delete postings. Enter a Job ID,
+created date, location, and description, then save. The Vercel deployment
+connected to `main` will rebuild from that commit.
+On `/careers` the jobs table appears after the Join section for every visitor,
+without signing in; the empty list shows a message instead.
+
+**The jobs are public:** they are committed to this public repository and
+included in the site's build. Do not enter private information.
+
+The repository owner must complete these Vercel steps before login will work:
+
+1. In the existing Vercel project, add server-only Production environment
+   variables `JOBS_LOGIN_USERNAME`, `JOBS_LOGIN_PASSWORD`, and
+   `JOBS_SESSION_SECRET`. Do not use the `VITE_` prefix. Choose a new, long,
+   unique password rather than one previously shared in chat. Generate a
+   random session secret of at least 32 bytes, for example by running
+   `node -e "console.log(require('node:crypto').randomBytes(32).toString('base64url'))"`
+   privately. Never commit or share the generated values.
+2. Before enabling login, configure and publish a Vercel Firewall rate-limit
+   rule for `POST /api/auth`, keyed by IP, returning 429 (for example, five
+   requests per ten minutes). Consult
+   [Vercel's rate-limiting documentation](https://vercel.com/docs/vercel-firewall/vercel-waf/rate-limiting).
+   Vercel tracks limits per region, so the rule is not a global brute-force
+   guarantee. Use a strong password.
+3. Redeploy after setting the variables. Open `/login` to sign in or sign out.
+   Viewing job postings does not require login. Sessions last
+   eight hours; changing `JOBS_SESSION_SECRET` and redeploying invalidates
+   existing sessions. `npm run dev` alone does not run Vercel Functions.
+
+The included Vercel rewrite supports direct navigation to website routes while
+excluding `/api/` requests. No external account settings were changed.
+[Vercel's Hobby terms](https://vercel.com/legal/terms#hobby-plan) restrict that
+free plan to personal or non-commercial use; the owner must verify the
+existing plan is permitted for this business. No paid plan was enabled.
 
 ### Preserving old local preview edits
 
@@ -64,7 +98,7 @@ repository manager to merge them). The old localStorage editor is no longer a
 publishing path and is not read by the deployed app.
 
 Run the regression tests with
-`node --test tests/content-rendering.test.mjs tests/hero-slider.test.mjs`.
+`node --test tests/*.test.mjs`.
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 

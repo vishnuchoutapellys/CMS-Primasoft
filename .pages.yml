@@ -7,6 +7,33 @@ settings:
     merge: true
 
 content:
+  - name: job-postings
+    label: Job postings
+    type: file
+    path: src/data/content/jobs.json
+    format: json
+    fields:
+      - { name: heading, label: Job postings heading, type: string, required: true }
+      - { name: emptyMessage, label: Message when there are no jobs, type: text, required: true }
+      - name: jobs
+        label: Job postings
+        description: These entries are public in the GitHub repository. Do not enter confidential information.
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{jobId} - {location}"
+        fields:
+          - { name: jobId, label: Job ID, type: string, required: true }
+          - name: createdDate
+            label: Created date
+            type: date
+            required: true
+            options:
+              format: yyyy-MM-dd
+          - { name: location, label: Location, type: string, required: true }
+          - { name: description, label: Job description, type: text, required: true }
+
   - name: home-content
     label: Home page content
     type: file
@@ -225,10 +252,7 @@ content:
           - { name: passwordPlaceholder, label: Password placeholder, type: string }
           - { name: submitLabel, label: Submit button, type: string, hidden: true }
           - { name: missingCredentials, label: Missing credentials message, type: text }
-          - name: previewMessage
-            label: Preview confirmation
-            description: Keep {username} to include the entered name.
-            type: text
+          - { name: previewMessage, label: Old preview confirmation, type: text, hidden: true }
       - name: accessibility
         label: Accessibility and carousel controls
         type: object
@@ -408,6 +432,7 @@ content:
                 collapsed: true
                 summary: "{index}. {heading}"
             fields:
+              - { name: id, label: Section identifier, type: string, hidden: true }
               - name: heading
                 label: Section heading (H2)
                 type: string
