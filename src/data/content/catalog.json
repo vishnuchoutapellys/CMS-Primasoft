@@ -507,15 +507,8 @@
           "bullets": []
         }
       ],
-      "highlights": [
-        "Connects operational execution with business outcomes.",
-        "Supports agility across multi-step workflows."
-      ],
-      "rolesOrFocus": [
-        "Business Analysts",
-        "Project Managers",
-        "Systems Analysts"
-      ]
+      "highlights": [],
+      "rolesOrFocus": []
     },
     {
       "slug": "customer-relationship-management",
