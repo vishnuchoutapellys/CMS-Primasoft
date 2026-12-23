@@ -256,12 +256,24 @@
       "category": "solutions",
       "title": "ERP Solutions",
       "shortLabel": "ERP Solutions",
-      "summary": "Enterprise resource planning implementation, integration, and operational support.",
-      "overview": "Helps organizations streamline core business operations, financials, and resource planning.",
-      "sections": [],
+      "summary": "",
+      "overview": "",
+      "sections": [
+        {
+          "heading": "ERP Solutions",
+          "paragraphs": [
+            "Enterprise Resource Planning (ERP) has become the foundation for managing and integrating key e-Business functions. It has increased the productivity of companies, and streamlined their operations with the vision to plan for growth. The supply chain, customer relationships and all aspects of the enterprise may now be managed with even greater levels of efficiency, combining a sound ERP foundation with today's e-Business services.\n\nWe focus heavily on up-front planning and consistent monitoring to minimize project duration, cost, and risks. Each implementation effort is coupled with a detailed project plan formulation.\n\nOur ERP solution offerings, range from product selection through implementation, education and support. Built on our experience gained from several of successful projects, we have developed a knowledgebase of techniques to speed your project to success. Your satisfaction is guaranteed.\n\nTo achieve timely and cost-effective project completion, we utilize an implementation methodology that ensures successful integration of new Applications into the existing environment with proven and economical project work plans and controls like"
+          ],
+          "bullets": [
+            "Business process analysis for application fit and function",
+            "System build to configure, convert legacy data, interface to foreign systems, and customize or extend the applications",
+            "Transition planning and support while migrating to the new Applications",
+            "Post launch support for the user group and the IS organization"
+          ]
+        }
+      ],
       "highlights": [
-        "Improves process consistency across departments.",
-        "Supports enterprise modernization and integration."
+        "Our team applies experience and knowledge gained from a vast number of successful ERP Application implementations using Oracle Applications, People Soft, SAP, BaaN and JD-Edwards, for all your enterprise needs."
       ],
       "rolesOrFocus": [
         "Business Analysts",
