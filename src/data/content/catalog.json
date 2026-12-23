@@ -315,9 +315,31 @@
       "category": "solutions",
       "title": "Cloud Solutions",
       "shortLabel": "Cloud Solutions",
-      "summary": "Cloud adoption, infrastructure agility, and scalable service delivery.",
-      "overview": "Enables organizations to modernize infrastructure and respond faster to shifting business demands.",
-      "sections": [],
+      "summary": "",
+      "overview": "",
+      "sections": [
+        {
+          "heading": "Cloud strategy and planning",
+          "paragraphs": [
+            "The promise of the cloud is everywhere. From public to private to hybrids, cloud computing offers organizations compelling economic advantages through cost reduction, improved service levels, and greater business agility. Identifying and properly evaluating those opportunities—and developing a realistic strategy and model for seizing them—can be a real challenge. When improperly applied or implemented, cloud computing can introduce as many new risks as benefits."
+          ],
+          "bullets": []
+        },
+        {
+          "heading": "Cloud migration services",
+          "paragraphs": [
+            "Whether it’s moving from on-premise to the cloud, or from a legacy cloud to a modern solution, Primasoft can find the ideal solution for your business. We’ve migrated many customers from Microsoft Business Productivity Online Services (BPOS) to Microsoft Office 365, using our familiarity with Microsoft to navigate a sometimes difficult process. With migration services that can take as little as 50 hours, Primasoft’s expertise helps take the pain off your organization."
+          ],
+          "bullets": []
+        },
+        {
+          "heading": "Cloud application development",
+          "paragraphs": [
+            "Microsoft Office 365 is a SaaS cloud platform that includes products like Office Professional Plus, Exchange Online, SharePoint online, and Lync online. Microsoft provides a framework to extend and customize all the components based on a business’s specific needs.\n\nPrimaSoft consulting team can help with the customization of SharePoint sites and brand for each customer. We’ll quickly pinpoint your organization’s requirements, whether that includes custom workflows, complex forms, or simply providing an impressive user interface. Our deep understanding of object models sets us apart from the competition."
+          ],
+          "bullets": []
+        }
+      ],
       "highlights": [
         "Supports agile and flexible IT operations.",
         "Balances performance, cost efficiency, and reliability."
