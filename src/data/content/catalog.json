@@ -822,18 +822,38 @@
       "category": "industries",
       "title": "Public Sector",
       "shortLabel": "Public Sector",
-      "summary": "Dependable IT services and staffing for public-sector initiatives.",
-      "overview": "Supports public-sector programs with structured delivery, reporting, and qualified technical personnel.",
-      "sections": [],
+      "summary": "",
+      "overview": "",
+      "sections": [
+        {
+          "heading": "Public Sector",
+          "paragraphs": [
+            "All governments share the competing responsibilities of serving taxpayers while ensuring that they achieve value for money. Our experts understand the unique challenges of operating efficiently at all levels of government. Our Public Sector clients count on us to help reduce the cost of running public services while increasing customer satisfaction. The PrimaSoft approach delivers the maximum returns while transforming existing operations into customer- and performance-driven services.\n\n",
+            "Public Sector organizations in the United States are charged with providing reliable, high-quality, accessible public services — without increasing cost.\n\n",
+            "PrimaSoft senior consultants provide expertise in the following to a wide variety of Public Sector organizations.\n\n"
+          ],
+          "bullets": [
+            "IT service performance",
+            "Cost assessment/benchmarking",
+            "Procurement, and project management",
+            "Sourcing strategy development",
+            "Cloud computing assessments and procurement",
+            "ERP administration systems business case and budget development",
+            "Outsourcing"
+          ]
+        },
+        {
+          "paragraphs": [
+            "Clients look to PrimaSoft for unique insights in designing and implementing the latest in hardware and software technology and creating innovative solutions to leverage it.\n\n"
+          ],
+          "bullets": []
+        }
+      ],
       "highlights": [
         "Clear governance and reliable project execution.",
         "Multi-disciplinary IT consulting teams."
       ],
-      "rolesOrFocus": [
-        "Project Managers",
-        "Systems Analysts",
-        "DBA's"
-      ]
+      "rolesOrFocus": []
     },
     {
       "slug": "manufacturing",
