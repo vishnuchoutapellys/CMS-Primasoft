@@ -384,11 +384,7 @@
         "Improves visibility across stakeholders and projects.",
         "Integrates with enterprise applications and content."
       ],
-      "rolesOrFocus": [
-        "Web Developers",
-        "Business Analysts",
-        "Project Managers"
-      ]
+      "rolesOrFocus": []
     },
     {
       "slug": "big-data-hadoop",
