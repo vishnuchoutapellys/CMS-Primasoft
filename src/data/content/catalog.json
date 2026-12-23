@@ -193,19 +193,45 @@
       "title": "Staffing",
       "shortLabel": "Staffing",
       "summary": "Technology and manpower staffing solutions with strong client and consultant support.",
-      "overview": "Connects clients with qualified IT and consulting professionals across diverse domain and technical needs.",
-      "sections": [],
-      "highlights": [
-        "Recognized nationwide for client and employee satisfaction.",
-        "Hands-on support for consultants throughout client engagements."
+      "overview": "PrimaSoft offers Staffing Services to various IT Multinational organizations. We recruit for Contract, Contract to hire and Permanent positions in all skills from Entry level to Top Management for a broad range of clients across all industry verticals. We have a dedicated team who follow the best hiring practices and use the latest tools to search candidates for our clients in the least possible time.",
+      "sections": [
+        {
+          "heading": "Contract Staffing",
+          "paragraphs": [
+            "Our Contract Staffing service helps our clients quickly ramp up project teams with as few or many qualified consultants to fill short term or long term needs. We employ innovative techniques to access the best talent on the current skill sets, emerging technologies and next generation trends.\n\nOne important part of Contract staffing is Project Based Staffing. PrimaSoft takes the complete responsibility for the total recruitment, screening, interview, and placement of all consultants on the project while the client maintains the day to day project management responsibilities."
+          ],
+          "bullets": [
+            "Internet Recruiting Job • posting on Various Job • Portals Sourcing from our Internal database ",
+            "Incentive/Referral Programs  • Searches through various Networking Sites like LinkedIn, Facebook, Twitter ",
+            "Internal Networking and Redeployment • By getting in to alliance with our preferred partners."
+          ]
+        },
+        {
+          "heading": "Contract to Hire Staffing",
+          "paragraphs": [
+            "PrimaSoft's Contract-to-Hire program enables our clients to fill a full-time position after an on-the-job performance evaluation.\n\nContract-to-Hire services benefit both a client and the temporary employee who is seeking long-term employment. The process for candidate interviews, screening and recruitment is similar to that for a temporary employee, however the candidate will have different long-term goals and interest and involvement in the company."
+          ],
+          "bullets": []
+        },
+        {
+          "heading": "Permanent Staffing / Direct Hire",
+          "paragraphs": [
+            "As the economy becomes more volatile, the only certainty is uncertainty. As lot of our clients have expressed interest in hiring permanent employees we have made a separate division for permanent placements.\n\nWe go through an in-depth understanding of client’s job requirements, and then match that requirement with the skills of a candidate. We spend as much time as required in understanding each position before we begin our candidate search. We treat each search like process and not as an event, expanding the candidate pool and providing greater selection to clients.\n\nWe have an extensive database of candidates that we use to do search in Direct Hire Placements. We just don’t rely on job boards or external sources but we do lot of passive recruiting when it comes to critical search for our clients.\n\nEvery candidate hired by our client has to go through a rigorous background check for which we have hired dedicated agencies who specialize in it."
+          ],
+          "bullets": []
+        }
       ],
-      "rolesOrFocus": [
-        "Project Managers",
-        "Business Analysts",
-        "Software Developers",
-        "QA Testers",
-        "DBA's"
-      ]
+      "highlightsHeading": "Our Differentiators",
+      "highlights": [
+        "Ability to source the right candidate in the shortest possible time through a wide network of pre-screened candidates.",
+        "Staffing process designed in consultation with some of the renowned technology staffing industry coaches in the world and professional technology consultants.",
+        "Consistent and professional approach towards recruiting.\n",
+        "Ability to develop and implement customizable engagement processes to meet client's needs.\n",
+        "Industry leading recruiting methodology training and technical understanding in the development of recruiters.",
+        "Access to high end technology consultants to understand complex requirements.\n",
+        "Process and Resource Capability to do high volume staffing\n"
+      ],
+      "rolesOrFocus": []
     },
     {
       "slug": "mobile-services",
