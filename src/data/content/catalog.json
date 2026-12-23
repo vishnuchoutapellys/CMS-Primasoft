@@ -860,18 +860,39 @@
       "category": "industries",
       "title": "Manufacturing",
       "shortLabel": "Manufacturing",
-      "summary": "Operations, supply/value-chain, and enterprise systems support for manufacturers.",
-      "overview": "Helps manufacturers improve operational visibility, application support, and data workflows.",
-      "sections": [],
+      "summary": "",
+      "overview": "",
+      "sections": [
+        {
+          "heading": "Manufacturing",
+          "paragraphs": [
+            "Being fast, flexible and focused are the three keys to success in the manufacturing industry. Today’s manufacturers compete on a global scale and must have the ability to respond quickly to any shifts in their markets. Producing too much of a product wastes resources, saturates the market and drops demand. Producing too little results in lost sales and potentially disenfranchises customers.\n\n",
+            "PrimaSoft specializes in customized solutions to avoid these common pitfalls manufacturers face. PrimaSoft’s manufacturing clients depend on our speed and scalable resources. We continue to restructure our account management procedures as needed; this flexible approach enables us to help clients to reach their goals faster by delivering consultants with unmatched speed and effectiveness.\n\n",
+            "Staffing services and solutions PrimaSoft is providing for our manufacturing clients include:\n\n"
+          ],
+          "bullets": [
+            "AutoCAD",
+            "Oracle Database Support",
+            "Siebel Upgrades",
+            "SAS Development",
+            "Custom Application Development",
+            "Knowledgebase Creation",
+            "MS Access",
+            "Web-application Development"
+          ]
+        },
+        {
+          "paragraphs": [
+            "These services and solutions have been very successful propelling our manufacturing clients to new levels of success. It’s the new reality for the manufacturing industry. Through a broad range of manufacturing IT services and solutions, PrimaSoft can make you fleet-footed, nimble and more competitive.\n\n"
+          ],
+          "bullets": []
+        }
+      ],
       "highlights": [
         "Aligns IT systems with plant and enterprise operations.",
         "Supports reporting and process efficiency."
       ],
-      "rolesOrFocus": [
-        "Business Analysts",
-        "ERP Specialists",
-        "Systems Analysts"
-      ]
+      "rolesOrFocus": []
     },
     {
       "slug": "government",
