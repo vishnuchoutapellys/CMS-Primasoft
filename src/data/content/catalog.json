@@ -355,9 +355,31 @@
       "category": "solutions",
       "title": "Portals and Collaboration",
       "shortLabel": "Portals",
-      "summary": "Connected portals and collaboration platforms for teams, partners, and customers.",
-      "overview": "Centralizes information access, workflows, and team coordination across distributed organizations.",
-      "sections": [],
+      "summary": "",
+      "overview": "",
+      "sections": [
+        {
+          "heading": "SharePoint assessment and planning",
+          "paragraphs": [
+            "Versatile and easy for end users to learn, Microsoft SharePoint 2010 provides powerful team collaboration, content management, workflows, and enterprise search. But the planning, designing, architecture and deployment of SharePoint solutions require significant expertise to ensure they’re configured for the needs of your business.\n\nWe have a core SharePoint team with deep proficiency in both development and utilization. An in-depth understanding built on experience with SharePoint helps them accurately assess your current environment and create a logical plan to solve business problems and maximize the value of your investment. After interviewing key client executives, managers, and users, the Primasoft team will document your business challenges, analyze functional business needs and current technology investments, determine the gaps between your current state to your goals, and provide recommendations for a full SharePoint implementation effort."
+          ],
+          "bullets": []
+        },
+        {
+          "heading": "Corporate and collaboration portals",
+          "paragraphs": [
+            "Retaining and sharing information is one of the biggest challenges companies face today. With Microsoft SharePoint, you can provide end users with training and tools to help them collaborate and share knowledge with coworkers, clients, and partners—all without losing control of security and content. It also provides workflows, reporting, and dashboard capabilities to help everyone make well-informed decisions.\n\nWith guided recommendations for corporate and collaboration portals, PrimaSoft consultants can provide significant business value by automating and integrating your business processes while establishing organization standards and guidelines. We help with the scope and business value of the portal and structure all content based on requirements. Our strategy is to stay highly focused on ease-of-use while keeping your different business audiences in mind."
+          ],
+          "bullets": []
+        },
+        {
+          "heading": "SharePoint migration",
+          "paragraphs": [
+            "Businesses that have implemented solutions with older versions of SharePoint—or with competitive technologies like Lotus Notes and Documentum—may over time face capability, support and talent challenges for these legacy products. In these situations, it can quickly become difficult to keep up with changing markets and your competition.\n\nAs a SharePoint solution provider, PrimaSoft has the right experience to help organizations migrate to the latest versions of SharePoint and consolidate their data to Microsoft’s technology stack. From third-party migration tools to custom solutions, our team can help ensure a successful migration project by taking advantage of existing assets and utilizing the latest capabilities of SharePoint."
+          ],
+          "bullets": []
+        }
+      ],
       "highlights": [
         "Improves visibility across stakeholders and projects.",
         "Integrates with enterprise applications and content."
