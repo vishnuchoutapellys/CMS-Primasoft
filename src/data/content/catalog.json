@@ -625,18 +625,44 @@
       "category": "industries",
       "title": "Health Care",
       "shortLabel": "Health Care",
-      "summary": "Technology and staffing support for healthcare organizations and systems.",
-      "overview": "Supports healthcare providers and organizations with reliable IT delivery, data management, and skilled technical talent.",
-      "sections": [],
-      "highlights": [
-        "Focus on reliability, security, and operational continuity.",
-        "Experienced consulting and engineering teams."
+      "summary": "",
+      "overview": "",
+      "sections": [
+        {
+          "heading": "Healthcare",
+          "paragraphs": [
+            "The global healthcare industry is undergoing a change with focus firmly on improving the quality of care delivered. There is an increased focus on an integrated healthcare ecosystem with collaboration between various stakeholders.",
+            "The mega trends driving healthcare are:\n\n"
+          ],
+          "bullets": [
+            "Complying with regulatory changes",
+            "Meaningful use of existing mandates",
+            "Improving clinical outcomes",
+            "Transformation and modernization of legacy systems",
+            "Increased focus on the customer",
+            "Increasing operational efficiency",
+            "Integrated care management",
+            "Bending the cost curve of healthcare"
+          ]
+        },
+        {
+          "paragraphs": [
+            "Healthcare is a very strategic industry segment for Primasoft. Primasoft has a comprehensive presence in the healthcare industry across payers, providers, healthcare distribution, healthcare services, e-health and government-funded programs. Primasoft helps its customers to do business better by transformation through innovation.",
+            "Some of our focus areas include:\n\n"
+          ],
+          "bullets": [
+            "HIPAA 5010/ICD-10",
+            "Legacy system modernization",
+            "Remote health monitoring",
+            "E-health initiatives",
+            "Payer CRM initiatives",
+            "Health insurance exchanges",
+            "Health information exchanges"
+          ]
+        }
       ],
-      "rolesOrFocus": [
-        "Business Analysts",
-        "QA Testers",
-        "Systems Analysts"
-      ]
+      "highlights": [],
+      "rolesOrFocus": []
     },
     {
       "slug": "insurance",
