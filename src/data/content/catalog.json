@@ -462,9 +462,51 @@
       "category": "solutions",
       "title": "Value Chain Management",
       "shortLabel": "V C Management",
-      "summary": "End-to-end coordination across supply, operations, and customer delivery workflows.",
-      "overview": "Aligns operational processes so organizations deliver greater value with lower friction.",
-      "sections": [],
+      "summary": "",
+      "overview": "",
+      "sections": [
+        {
+          "heading": "Value Chain Management",
+          "paragraphs": [
+            "As companies redefine cross-functional processes, as well as collaborative processes with trading partners, they need a successful e-business transformation.",
+            "In order to enable a smooth transformation, our consultants, have the required expertise, proven methodology and implementation experience in effectively managing the entire Supply Chain of any enterprise. We have served numerous industries, enterprises offering a vast array of choices for building closer relationships with customers and suppliers using our Supplier Relationship Management experience resulting in delivery of better products to customers faster and cheaper. We have participated in expanding value chain benefits, streamlining business processes, evolving point solutions into end-to-end solutions and simplifying their complex logistics.",
+            "At PrimaSoft, we follow a formal methodology, to drive repeatable successful engagements. The methodology has 4 major stages namely Analysis, Design, Construction, Implementation with a formal approval process of project plan and deliverables built into the methodology at each stage of the project. Tracking status and key metrics to manage progress is done by"
+          ],
+          "bullets": [
+            "Status reports and meetings",
+            "Tracking of status against plan",
+            "High visibility reporting of issues",
+            "Benefits realization"
+          ]
+        },
+        {
+          "heading": "Collaboration Value Chain",
+          "paragraphs": [
+            "At PrimaSoft, we prepare the enterprises to gain visibility into the entire supply chain such as spikes in demand or supply shortages thereby improving the customer service levels. Bringing in buyers and suppliers usually complicates the supply chain relationships and our methodology and expertise addresses the challenges commonly faced by the enterprises. The key driver to unlocking the benefits and delivering return on investment is through collaboration; businesses will create value through new and innovative ways of working with trading partners."
+          ],
+          "bullets": []
+        },
+        {
+          "heading": "Supply Chain Solutions",
+          "paragraphs": [
+            "We have worked with independent organizations that make up a supply chain facilitating in efficient flow of materials, services and information among all parties involved. PrimaSoft Supply Chain Solutions helps clients optimize their supply chains from their suppliers to customers providing an end-to-end solution. Our services recognize the need for an efficient and manageable supply chain solutions for companies that must revise their operations. PrimaSoft solutions target the following aspects of supply chain:"
+          ],
+          "bullets": [
+            "Demand Planning",
+            "Factory Planning",
+            "Procurement",
+            "Logistics and Distribution",
+            "Integrated Supply Chain Planning",
+            "Product Life Cycle Management"
+          ]
+        },
+        {
+          "paragraphs": [
+            "The combination of supply chain software, wide expertise and a broad implementation methodology of PrimaSoft can provide consistent solutions for complex and multi-disciplinary projects tailored to meet unique requirements of clients."
+          ],
+          "bullets": []
+        }
+      ],
       "highlights": [
         "Connects operational execution with business outcomes.",
         "Supports agility across multi-step workflows."
