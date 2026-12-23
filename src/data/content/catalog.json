@@ -604,21 +604,36 @@
       "category": "industries",
       "title": "Retail",
       "shortLabel": "Retail",
-      "summary": "Driving growth and profits in the age of customer participation across channels.",
-      "overview": "Shoppers habits are evolving and their expectations of experience and personalization are rising faster than many retailers can react. In the past the customer's path to purchase was linear. Now this journey is dynamic and continuous across smartphones, tablets, or PCs. PrimaSoft helps global retailers deliver a 'greater than' experience that engages customers, enhances value and relevance, and builds a competitive advantage.",
-      "sections": [],
-      "highlights": [
-        "Big Data and Advanced Analytics",
-        "Digital and Multichannel Excellence",
-        "Emerging Markets & Merchandising",
-        "Marketing Operations, Organization Strategy, and Technology"
+      "summary": "",
+      "overview": "",
+      "sections": [
+        {
+          "heading": "Driving Growth and Profits in the Age of Customer Participation",
+          "paragraphs": [
+            "Shoppers habits are evolving and their expectations of experience and personalization are rising faster than many retailers can react. In the past the customer's path to purchase was linear. Now this journey is dynamic and continuous. Customers no longer enter a channel. Instead, they are continuously in the channel. As long as consumers are in arm's length of a smartphone, tablet or PC, they are able to participate in any and all components of the channels at the time and place of their choosing. This shift in consumer habits and expectations affects both business-to-business and business-to-consumer relationships, and has strategic implications for driving growth.\n\n",
+            "PrimaSoft helps global retailers deliver a \"greater than\" experience that engages customers, enhances value and relevance, and builds a competitive advantage. We do this with tailored strategies and expert teams in the areas of:\n\n"
+          ],
+          "bullets": [
+            "Big Data and Advanced Analytics",
+            "Digital and Multichannel Excellence",
+            "Emerging Markets",
+            "Merchandising"
+          ]
+        },
+        {
+          "paragraphs": [
+            "As a leading strategic partner to the retail industry, we at PrimaSoft help our clients around the world and across all retail formats increase efficiency and drive growth by refining the retail offer and developing new organizational and technological capabilities.\n\n"
+          ],
+          "bullets": [
+            "Marketing",
+            "Operations and Organization",
+            "Strategy",
+            "Technology"
+          ]
+        }
       ],
-      "rolesOrFocus": [
-        "B2B & B2C Retail Formats",
-        "Business Analysts",
-        "Data warehouse Consultants",
-        "Web Developers"
-      ]
+      "highlights": [],
+      "rolesOrFocus": []
     },
     {
       "slug": "health-care",
