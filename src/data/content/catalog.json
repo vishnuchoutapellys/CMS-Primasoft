@@ -548,15 +548,8 @@
           "bullets": []
         }
       ],
-      "highlights": [
-        "Supports attentive, consistent client service.",
-        "Aligns customer data with sales and support teams."
-      ],
-      "rolesOrFocus": [
-        "Business Analysts",
-        "Software Developers",
-        "QA Testers"
-      ]
+      "highlights": [],
+      "rolesOrFocus": []
     },
     {
       "slug": "banking-financial-services",
