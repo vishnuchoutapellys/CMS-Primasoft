@@ -748,18 +748,28 @@
       "category": "industries",
       "title": "Pharmaceutical & Life Sciences",
       "shortLabel": "Pharmaceutical & Life Sciences",
-      "summary": "Structured IT and data solutions for life sciences and pharma enterprises.",
-      "overview": "Provides disciplined engineering, data handling, and technical staffing for regulated life sciences environments.",
-      "sections": [],
-      "highlights": [
-        "Emphasis on quality, documentation discipline, and reliability.",
-        "Skilled analysts, developers, and QA specialists."
+      "summary": "",
+      "overview": "",
+      "sections": [
+        {
+          "heading": "Pharmaceuticals & Life Sciences",
+          "paragraphs": [
+            "The life sciences industry today is facing major challenges in the form of patent expiry, shift to Biotechs, changing government regulations, increasing competition from generics, shift in product demand from developed nations to emerging markets and increasing focus on patient centricity. With increasing M&As in the industry, there is an urgent need for the companies with disparate systems to have synergies and speak the same language. The industry is now looking at new business models and solutions that will deliver superior business outcomes while at the same time optimize costs, reduce time to market for a drug and meet the regulatory requirements. As these factors are dependent on IT collaboration, the life sciences industry is gradually bracing up to face the challenges and meet its requirements through partnership with IT companies."
+          ],
+          "bullets": []
+        },
+        {
+          "heading": "Delivering Solutions that Transform Lives",
+          "paragraphs": [
+            "Strong, centralized, scalable and high quality software delivery capability coupled with domain knowledge helps PrimaSoft provide innovative solutions which enable our partners to produce products faster and at lower costs. Our gamut of services and solutions covers the entire life sciences value chain from corporate to back office operations.\n\n",
+            "PrimaSoft has substantial experience in supporting global supply chain initiatives implementing ERP applications like SAP, JDE, MES, CAPA, PLM tools like Agile, enterprise compliance management applications like Trackwise, lab-automation applications like LIMS, CDS, SDMS, ELN and controlled records management solutions through Documentum and Siebel CRM in a validated environment. PrimaSoft has expertise in application decommissioning services which addressed large scale requirements of both validated/ non validated applications and associated infrastructure.\n\n",
+            "Primasoft has vast experience in enabling clients to meet stringent quality standards and regulatory mandates such as FDA, HIPAA, 21 CFR Part 11, SoX and the ISO standards and has worked with clients in the areas of independent verification & validation.\n\n"
+          ],
+          "bullets": []
+        }
       ],
-      "rolesOrFocus": [
-        "Business Analysts",
-        "QA Testers",
-        "Data warehouse Consultants"
-      ]
+      "highlights": [],
+      "rolesOrFocus": []
     },
     {
       "slug": "technology",
