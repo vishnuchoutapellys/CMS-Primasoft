@@ -173,12 +173,13 @@
       "category": "services",
       "title": "Data Warehousing",
       "shortLabel": "Data Warehousing",
-      "summary": "Centralized enterprise data architecture, warehousing, and database administration.",
-      "overview": "Consolidates enterprise information to support reliable reporting, analytics, and data governance.",
+      "summary": "",
+      "overview": "Quite often the true key to a company's success is how efficiently it handles its Data Warehousing. The main purpose behind designing the Data Warehouses is to facilitate any organization with data for analysis and future predictions.\n\nPrimaSoft recognizes that every company has unique needs when it comes to Data Warehousing, and provides custom solutions in this most crucial area that will work for your company and no other.\n\nBased on your reporting and functional requirements, PrimaSoft develops a sound framework for collecting and organizing the data assets that reflect your unique business model and definitions.",
       "sections": [],
+      "highlightsHeading": "Custom Data Warehousing makes sense when presented as such:",
       "highlights": [
-        "Experienced data warehouse consultants and database administrators.",
-        "Designed for performance, consistency, and growth."
+        "Gathering of Raw Data • Optimization of Information • Data Mining and Query generation.\n",
+        "Making Strategically Business Decisions • Business Performance Tracking"
       ],
       "rolesOrFocus": [
         "Data warehouse Consultants",
