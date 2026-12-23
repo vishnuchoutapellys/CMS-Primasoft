@@ -286,12 +286,23 @@
       "category": "solutions",
       "title": "Microsoft Practice",
       "shortLabel": "Microsoft Practice",
-      "summary": "Enterprise solutions and application delivery built on Microsoft technologies.",
-      "overview": "Delivers business applications, collaboration, and data solutions across the Microsoft ecosystem.",
-      "sections": [],
+      "summary": "",
+      "overview": "",
+      "sections": [
+        {
+          "heading": "Microsoft Practice",
+          "paragraphs": [
+            "PrimaSoft has deep skills in Microsoft-based application development. We work with our clients in requirements definition, interface design, construction, analytics, testing, hosting, and ongoing management of key business applications. We create applications that are intuitive, functional, and meet the business requirements of our clients. Our Business Application services include:"
+          ],
+          "bullets": [
+            "Requirements Analysis and Definition • Database Modeling and Architecture • Interface Design",
+            "Application Construction  • Business Intelligence, Dashboards, and Analytics  • Quality Assurance Testing",
+            "Infrastructure Sizing, Configuration, and Hosting  • Implementation of On Demand/Cloud Solutions  • Solution Management"
+          ]
+        }
+      ],
       "highlights": [
-        "Fits enterprise IT environments and governance standards.",
-        "Backed by experienced developers, architects, and administrators."
+        "Our certified Microsoft consultants use on and off-shore delivery models to help customers deploy and integrate Microsoft-based solutions into their enterprise"
       ],
       "rolesOrFocus": [
         "Software Developers",
