@@ -669,18 +669,38 @@
       "category": "industries",
       "title": "Insurance",
       "shortLabel": "Insurance",
-      "summary": "Application, analytics, and consulting support for insurance carriers.",
-      "overview": "Helps insurance organizations modernize workflows, manage data, and scale technical delivery.",
-      "sections": [],
+      "summary": "",
+      "overview": "",
+      "sections": [
+        {
+          "heading": "Insurance",
+          "paragraphs": [
+            "Every day, top-performing insurers are delivering high-quality service and innovative new products in a complex and changing regulatory environment. But for many of these companies, cumbersome legacy systems continue to pose a challenge. What's the best path forward that ensures a smooth transition to optimized processes and rationalized systems, whether it's in IT infrastructure, applications, desktop computing or network management, or in critical business processes such as Finance & Accounting, Procurement or Human Resources? PrimaSoft can apply our sourcing expertise and insurance industry experience to craft a strategy that maximizes results and manages risk and gets your organization closer to true operational excellence.",
+            "With a strong business focus and technical expertise across the Insurance domain, we align ourselves with our clients to:\n\n"
+          ],
+          "bullets": [
+            "Achieve operational excellence",
+            "Streamline processes",
+            "Improve cost efficiency",
+            "Measure operational effectiveness",
+            "Provide a scalable workforce",
+            "Increase overall quality and customer satisfaction",
+            "Improve time-to-market for new products and capabilities",
+            "Create Business Intelligence (BI) Strategies and Roadmaps that enable visibility to critical business information"
+          ]
+        },
+        {
+          "paragraphs": [
+            "Our Insurance Solutions are business-driven, while leveraging our years of technology integration expertise. At PrimaSoft, we strive to partner with our clients to find the right balance between using their existing assets and driving competitive differentiators by introducing new business concepts, processes and technologies.\n\n"
+          ],
+          "bullets": []
+        }
+      ],
       "highlights": [
         "Supports policy, claims, and reporting modernization.",
         "Flexible staffing and project delivery models."
       ],
-      "rolesOrFocus": [
-        "Programmer Analysts",
-        "Data warehouse Consultants",
-        "QA Testers"
-      ]
+      "rolesOrFocus": []
     },
     {
       "slug": "media",
