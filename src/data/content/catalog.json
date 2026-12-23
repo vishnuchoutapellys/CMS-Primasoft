@@ -791,19 +791,31 @@
       "category": "industries",
       "title": "Technology",
       "shortLabel": "Technology",
-      "summary": "Product engineering, testing, and specialized staffing for technology firms.",
-      "overview": "Partners with technology companies to accelerate application delivery, QA, and specialized engineering capacity.",
-      "sections": [],
+      "summary": "",
+      "overview": "",
+      "sections": [
+        {
+          "heading": "Technology",
+          "paragraphs": [
+            "PrimaSoft work with leading technology companies to help them with their strategic plans that addresses the industry’s challenges such as how technical and business model innovations shape the growth of their company’s core business.PrimaSoft has extensive experience in helping technology companies making the right business decisions to stay competitive and manage growth in harsh economical times. We have provided services to a wide range of technology companies helping them with full life cycle of product development. Our client values our flexible business model.\n\n"
+          ],
+          "bullets": []
+        },
+        {
+          "heading": "Why PrimaSoft",
+          "paragraphs": [
+            "State of the art infrastructure which enables us to provide uninterrupted services.\nSHighly reliable IT and Network infrastructure with multiple redundancies.\nSBroad Technology Reach – Proven ability to deliver to a wide spectrum of existing and emerging Technologies.",
+            "SAgility – PrimaSoft have the right blend of qualifications, processes, synergy and commitment to provide world-class service and deliver to our customers’ expectations.\nSMaximize savings through better turn around and reduce defect rates.",
+            "SDeep commitment to our customers defines how we do business and our years of experience working across the industries.\nUnique global engagement model allows the customer to chose the sourcing strategies best suited to their business needs."
+          ],
+          "bullets": []
+        }
+      ],
       "highlights": [
         "Fast ramp-up with experienced technical professionals.",
         "End-to-end software development lifecycle coverage."
       ],
-      "rolesOrFocus": [
-        "Software Developers",
-        "Architects",
-        "QA Testers",
-        "Project Managers"
-      ]
+      "rolesOrFocus": []
     },
     {
       "slug": "public-sector",
