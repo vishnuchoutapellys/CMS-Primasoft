@@ -5,13 +5,30 @@
       "category": "services",
       "title": "Consulting",
       "shortLabel": "Consulting",
-      "summary": "Transforming technology infrastructure from business to e-Business with lifecycle delivery.",
-      "overview": "The e-World has created innumerable opportunities for organizations to exploit their core business competencies by transforming their technology infrastructure from business to e-Business. It is imperative that organizations define the right strategy, adopt a viable business model, and choose wisely among the varied technology options. PrimaSoft's comprehensive e-Business consulting offerings help clients strategize, architect, build and operate their business in the e-World.",
-      "sections": [],
+      "summary": "",
+      "overview": "",
+      "sections": [
+        {
+          "heading": "Consulting",
+          "paragraphs": [
+            "The e-World has created innumerable opportunities for organizations to exploit their core business competencies by transforming their technology infrastructure from business to e-Business. It is imperative that organizations define the right strategy, adopt a viable business model, and choose wisely among the varied technology options."
+          ],
+          "bullets": []
+        },
+        {
+          "heading": "Our Competencies",
+          "paragraphs": [
+            "PrimaSoft's comprehensive e-Business consulting offerings help clients strategize, architect, build and operate their business in the e-World.\n\nPrimaSoft provides solutions to global and Fortune 500 clients. Our IT Services group brings you huge pool of resources with expertise spanning across large number of industry domains with many years of practical experience. Our strategy is to form long-term relationships with our clients and offer quality end-to-end complete lifecycle solutions to our clients. Through a combination of proven candidate qualifications our IT services consulting services group consists of following Technology professionals."
+          ],
+          "bullets": []
+        }
+      ],
+      "highlightsHeading": "",
       "highlights": [
-        "Provides solutions to global and Fortune 500 clients.",
-        "Forms long-term relationships with end-to-end complete lifecycle solutions.",
-        "Broad-based, integrated capabilities across skills, engagement types, and delivery models."
+        "Project Managers • Business Analysts •  Systems Architects",
+        "QA Testers • Programmer Analysts • Systems Analysts ",
+        "Web Developers  • Data warehouse  • Consultants",
+        "DBA’s Architects  • Software Developers"
       ],
       "rolesOrFocus": [
         "Project Managers",
