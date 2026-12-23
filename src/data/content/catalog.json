@@ -899,18 +899,43 @@
       "category": "industries",
       "title": "Government",
       "shortLabel": "Government",
-      "summary": "Structured technology and staffing support for government environments.",
-      "overview": "Delivers dependable technical talent and lifecycle support aligned with formal compliance standards.",
-      "sections": [],
+      "summary": "",
+      "overview": "",
+      "sections": [
+        {
+          "heading": "Government",
+          "paragraphs": [
+            "PrimaSoft has the vertical expertise necessary to meet the Government organizations special needs. We have been providing solutions that can leverage effectively and economically the investments that have already been made in infrastructure technology of a governmental organization. By maximizing current systems, governmental organizations are able to rapidly experience the benefits that our solutions can provide.\n\n",
+            "PrimaSoft recognizes the demands on the governmental organizations are similar to the pressures on the private sector. We have tailored our Government services to pull from our solid foundation of corporate capabilities. We understand the business processes that taxpayers and government leaders alike expect from government agencies in this digital economy. We can help government clients show measurable value for money invested.\n\n",
+            "PrimaSoft is well prepared to help our government client e-enable their services through solutions such as wireless technologies, Internet services, data warehousing, and network integration.\n\n"
+          ],
+          "bullets": []
+        },
+        {
+          "heading": "PrimaSoft's Service offerings to government clients include:",
+          "paragraphs": [
+            " "
+          ],
+          "bullets": [
+            "Enterprise Resource Planning",
+            "Information Systems Planning",
+            "System and Network Integration",
+            "Enterprise Architecture Assessments",
+            "Enterprise Application Development",
+            "Data Warehousing/Business Intelligence Database",
+            "Management Systems",
+            "eCommerce and Web Solutions",
+            "Enterprise Outsourcing",
+            "Financial Information Systems",
+            "Human Resources Systems"
+          ]
+        }
+      ],
       "highlights": [
         "Experienced professionals across development, QA, and data.",
         "Consistent delivery and accountability."
       ],
-      "rolesOrFocus": [
-        "Systems Analysts",
-        "QA Testers",
-        "DBA's"
-      ]
+      "rolesOrFocus": []
     },
     {
       "slug": "telecom",
